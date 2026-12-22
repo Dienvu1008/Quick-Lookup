@@ -25,6 +25,7 @@ Recommendation, Open (needs a decision or a spike).
 - [Roadmap, Phases 01 to 04](planning/roadmap.md)
 - [Phase 01 implementation plan](planning/phase-01-implementation-plan.md)
 - [Spikes S3 and S7: Play Asset Delivery and audio on Android](spikes/s3-s7-android.md)
+- [Spike S1: Windows popup lookup window](spikes/s1-windows-popup.md)
 
 ## Engineering
 

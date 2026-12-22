@@ -38,7 +38,7 @@ depends on operating-system features that Flutter does not provide.
 - The first implementation task is a spike on the riskiest native pieces, before UI work ([Phase 01 plan](../planning/phase-01-implementation-plan.md)).
 
 ## Assumptions
-Flutter Windows can host the popup in the main engine by changing window style and position. Needs a spike (Open Question OQ-4).
+Flutter Windows can host the popup in the main engine by changing window style and position. **Confirmed by [spike S1](../spikes/s1-windows-popup.md)** for Notepad and Edge: a warm, off-screen-parked tool window with a foreground-lock retry met the latency, focus and memory targets. OQ-4 (helper process) is not needed unless the soak test fails.
 
 ## Revisit when
 The Windows spike fails the popup latency or memory targets in [performance requirements](../engineering/performance-requirements.md), or Flutter windowing changes make a second window practical.

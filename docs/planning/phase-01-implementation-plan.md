@@ -12,7 +12,7 @@ Run in this order. Spikes live in `spikes/` branches or the `experiments/` folde
 | S7 TTS and recorded audio audible on both platforms | S | Pronunciation. **Android done, audibility confirmed 2026-12-22** ([results](../spikes/s3-s7-android.md)); Windows not started |
 | S3 Play Asset Delivery with SQLite packs on the Galaxy Note10+ | M | Android dataset design. **Done in local-testing mode; works** ([results](../spikes/s3-s7-android.md)); repeat on a Play internal track |
 | S4 MSIX with packs: installed open, install and update time | M | Windows dataset design |
-| S1 Popup window from one Flutter window | M | Windows UX architecture |
+| S1 Popup window from one Flutter window | M | Windows UX architecture. **Passed** for Notepad and Edge: content p95 175 ms over 200 trials, focus 200/200 ([results](../spikes/s1-windows-popup.md)) |
 | S5 MSIX full-trust certification dry run | M | Windows store path |
 | S2 Middle-click hook | S | Optional feature |
 | S6 Android PROCESS_TEXT, share target, tile, clipboard | S | Android UX |
