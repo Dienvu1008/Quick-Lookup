@@ -1,6 +1,6 @@
 # Spikes S3 and S7: Play Asset Delivery with SQLite packs, and pronunciation audio on Android
 
-Date: 2026-12-22. Status: **partly complete.** What ran is Experimental; what could not be tested is listed in section 5.
+Date: 2026-12-22. Status: **S7 complete for Android; S3 complete in local-testing mode, real Play delivery pending.** What ran is Experimental; what could not be tested is listed in section 5.
 Code: [`experiments/pad-spike`](../../experiments/pad-spike/README.md).
 
 ## 1. Setup
@@ -36,7 +36,7 @@ Code: [`experiments/pad-spike`](../../experiments/pad-spike/README.md).
 | 2 | Does the clip play to the end? | The player reported its completion event 1,191 ms after start. The clip is a 3,239-byte MP3, region "Hà Nội", listed duration 747 ms. `getDuration` returned null |
 | 3 | Does device TTS work? | English (en-US), Vietnamese (vi-VN) and German (de-DE): `isLanguageAvailable` true, `setLanguage` 1, speak completed after 1.25 to 1.56 s, with the Samsung TTS engine (`com.samsung.SMT` 3.5.01.69) |
 | 4 | Chinese TTS | **Not available on this device.** `isLanguageAvailable('zh-CN')` was false and `setLanguage` returned 0, yet my adapter reported success because it ignored that result. The production adapter must check availability and return a failure so the UI can say "no Chinese voice installed" and offer a link to the system settings |
-| 5 | Is it audible? | **Not confirmed by the test.** The test proves events and return codes, not sound. Needs a person to listen (see section 5) |
+| 5 | Is it audible? | **Yes, confirmed by the device owner on 2026-12-22**: the recorded clip for "nhà" and the device voice for "hello", "xin chào" and "Haus" were heard. The automated test itself only proves events and return codes. Chinese was not audible because no voice is installed (row 4) |
 
 ## 4. Consequences for the documents
 
@@ -51,7 +51,7 @@ Code: [`experiments/pad-spike`](../../experiments/pad-spike/README.md).
 | Gap | How to close it |
 |---|---|
 | Real Play delivery (download, patch updates, behavior when the user clears storage or Play moves the files) | Upload to an internal test track in Play Console (needs the developer account). Then re-run this spike |
-| Audibility of recording and TTS | Ask the device owner to listen while the spike runs |
+| ~~Audibility of recording and TTS~~ | Done: confirmed by the device owner |
 | Full 2.94 GB timing and storage on a phone with 8 GB free | Add all four languages to the asset packs |
 | Behavior with a corrupted pack file on the device | Flip a byte in a delivered file via a debug build and observe `packProblems` |
 | Removing the extra permissions | Add `tools:node="remove"` for them and repeat steps 3 to 8 |
