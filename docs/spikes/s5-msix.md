@@ -51,6 +51,7 @@ The package was signed with a self-signed test certificate (`CN=QuickLookupSpike
 | User data and temp | The full-trust packaged app wrote its state file and user database to the normal `%TEMP%` (`C:\Users\<user>\AppData\Local\Temp`), not to a virtualized package folder. The product must use `getApplicationSupportDirectory()` and confirm where that resolves when packaged |
 | Packaged app, hotkey and capture (dev-mode registration, earlier run) | Hotkey, simulated copy, popup and focus return worked. 45 of 50 captures succeeded; the 5 failures were caused by the test file in Notepad having lost its last line, not by packaging |
 | Packaged app memory | 120 to 132 MB working set |
+| Owner hands-on test of the package installed in WindowsApps | **Passed** (2026-12-22): popup works on hotkey |
 
 ## 5. Findings
 
@@ -65,7 +66,6 @@ The package was signed with a self-signed test certificate (`CN=QuickLookupSpike
 | Item | Needs |
 |---|---|
 | Partner Center certification dry run (upload, no publishing) | Owner: reserve the name; give `Package/Identity/Name`, `Package/Identity/Publisher`, `PublisherDisplayName`; upload the package in the browser |
-| Hands-on test of the installed package | Owner: select a word, press Ctrl+Alt+D |
 | Update over an installed version (S4) | Build 0.0.2.0, install over 0.0.1.0, measure time and check that user data survives |
 | Delta size of an update | Only measurable through the Store |
 | Uninstall behavior | `Remove-AppxPackage`, then check what remains in `%TEMP%` and AppData |
