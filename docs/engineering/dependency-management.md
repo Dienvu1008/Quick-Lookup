@@ -22,19 +22,19 @@ The boundary checks (`tool/check_sdk_pin.dart`, import check planned in Phase 01
 
 ## 3. Repository settings to configure
 
-Done by the owner or with `gh api` after the first merge. Nothing here has been changed yet except repository creation (public) and the commits listed in the report.
+Applied with `gh api` on 2026-12-22 unless the status says otherwise.
 
 | Setting | Value | How | Status |
 |---|---|---|---|
 | Visibility | Public | created with `gh repo create --public` | Done |
-| Dependabot alerts and security updates | On | Settings → Advanced Security | To do (owner) |
-| Secret scanning and push protection | On (free for public repositories, Verified) | Settings → Advanced Security | To do (confirm default) |
+| Dependabot alerts and security updates | On | `PUT /vulnerability-alerts`, `PUT /automated-security-fixes` | Done 2026-12-22 (security updates status: enabled) |
+| Secret scanning and push protection | On (free for public repositories, Verified) | Settings → Advanced Security | Done: both reported `enabled` by the API |
 | Code scanning (CodeQL) | Evaluate. CodeQL has no Dart support (confirm on its supported-languages page). It could cover the Kotlin and C++ native modules once they exist | Add `codeql.yml` when native code lands | Deferred |
 | Dependency review action on PRs | Add when the app has a lockfile; it flags new vulnerable or disallowed-license packages | `actions/dependency-review-action` | Deferred to Phase 01 step 1 |
-| Ruleset for `main` | Require pull request, require status check `gate`, block force push and deletion. Do **not** require code-owner review while there is one maintainer (the author cannot approve their own pull request) | `gh api` ruleset (LKP's `phase-gate-ruleset.json` is a template) | To do after the first CI run proves the check name |
+| Ruleset for `main` | Require pull request (0 approvals), require status check `gate`, block force push and deletion. Not requiring code-owner review while there is one maintainer (the author cannot approve their own pull request). Repository admins may bypass only through a pull request. Definition: [`docs/settings/main-ruleset.json`](../settings/main-ruleset.json) | `gh api -X POST repos/.../rulesets` (LKP's ruleset was the template) | Done: ruleset id 30185726, active, after the first CI run proved the check name `gate` |
 | Auto-merge | Off | default | Keep off |
-| Delete branch on merge | On | Settings → General | To do |
-| Private vulnerability reporting | On, plus `SECURITY.md` | Settings → Security | To do |
+| Delete branch on merge | On | `PATCH /repos/...` | Done |
+| Private vulnerability reporting | On, plus `SECURITY.md` | Settings → Security | Done: `SECURITY.md` added and the setting reports `enabled` |
 | Actions permissions | Read-only default token; allow only GitHub-owned and verified actions | Settings → Actions | To do |
 
 ## 4. License checks

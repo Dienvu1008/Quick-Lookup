@@ -34,6 +34,10 @@ Times for planned jobs are **estimates** from the LKP measurements and from loca
 | `release` | Full suite, real-pack verification, signed AAB and MSIX, license and dataset checks, version consistency | version tag, manual approval in `release` environment | Ship gate | Yes | 25 to 40 min | Dataset cached by release id, never downloaded on normal CI |
 | `gate` | Aggregates the above; always reports | every run | One stable required check despite path filters | **The required check** | 5 s | none |
 
+### First measured Quick Lookup run
+
+Run 50966768667 on the Phase 00 pull request (2026-12-22, ubuntu-latest, Flutter 3.47.2): `changes` 4 s, `docs-links` 16 s, `sdk-probe` 66 s (clones LKP at the tag, `pub get`, analyze, pin check), `gate` 3 s. Wall time about 1.5 minutes. This also shows that the git dependency resolves on a clean Linux runner without extra setup.
+
 ### Budgets (to be re-baselined after the first ten runs)
 
 | Metric | Budget |
