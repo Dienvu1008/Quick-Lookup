@@ -1,0 +1,41 @@
+# Dependabot version updates. Security updates are separate and are enabled in
+# repository settings (see docs/engineering/dependency-management.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "03:00"
+      timezone: Asia/Ho_Chi_Minh
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    labels: [dependencies, ci]
+
+  # Dart and Flutter packages. Today only the SDK probe has a pubspec; when the
+  # application is created in Phase 01 step 1, change `directory` to "/".
+  - package-ecosystem: pub
+    directory: /experiments/sdk-consumer-probe
+    schedule:
+      interval: weekly
+      day: monday
+      time: "03:30"
+      timezone: Asia/Ho_Chi_Minh
+    groups:
+      pub-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Major updates are reviewed by hand, never grouped or auto-merged.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # The SDK is a git dependency pinned to an sdk-v* tag and upgraded manually.
+      - dependency-name: lexicon_sdk
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+    labels: [dependencies]

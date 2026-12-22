@@ -1,0 +1,10 @@
+include: package:flutter_lints/flutter.yaml
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - windows/**
+linter:
+  rules:
+    # The probes are command-line scripts that report by printing.
+    avoid_print: false

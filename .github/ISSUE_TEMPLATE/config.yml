@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dictionary data problem (wrong or missing entry)
+    url: https://github.com/Dienvu1008/Language-Knowledge-Platform/issues
+    about: Dictionary content comes from the Language Knowledge Platform datasets. Report data issues there.
