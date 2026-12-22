@@ -1,0 +1,58 @@
+# --- Flutter / Dart ---
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+*.iml
+.idea/
+.vscode/
+windows/flutter/ephemeral/
+linux/flutter/ephemeral/
+android/.gradle/
+android/local.properties
+android/captures/
+**/GeneratedPluginRegistrant.*
+# pubspec.lock is committed for applications, not for experiments/ probes
+experiments/**/pubspec.lock
+
+# --- Secrets and signing material: never commit ---
+*.jks
+*.keystore
+*.pfx
+*.p12
+*.cer
+*.pem
+*.key
+key.properties
+**/key.properties
+.env
+.env.*
+*.secret
+service-account*.json
+google-services.json
+play-publisher*.json
+
+# --- Data: packs and user data live outside this repository ---
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+packs/
+lkp-data/
+bundle_state.json
+pack_check.json
+*.gz
+*.aab
+*.apk
+*.msix
+*.msixupload
+*.msixbundle
+*.appx
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+.kiro/settings/
