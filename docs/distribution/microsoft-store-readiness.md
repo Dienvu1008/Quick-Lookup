@@ -40,7 +40,7 @@ MSIX also confines installation and removal (no stray files) but runs desktop ap
 |---|---|
 | Partner Center individual account (identity verified) | To do. Start early: verification needs ID and selfie |
 | Name reservation | To do (OQ-5) |
-| MSIX built from release CI, WACK clean | To do |
+| MSIX built from release CI, WACK clean | WACK PASS on a hand-built package with all 16 packs (spike S5, 2026-12-22); two optional false positives to explain. CI build to do |
 | `runFullTrust` justification text and test notes for certification | To do |
 | Age rating questionnaire (IARC) | To do (*Unverified*: standard Store flow) |
 | Privacy policy URL (required when the app accesses personal data or the network; provide anyway) | To do |

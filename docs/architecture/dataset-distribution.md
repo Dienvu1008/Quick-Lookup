@@ -56,7 +56,7 @@ Not yet verified (the first part of spike S3 used local-testing mode only): free
 ## 4. Windows
 
 - One MSIX with `packs/` beside the executable. Verified limit: 25 GB per `.msix`/bundle (Microsoft Learn, app package requirements). Download about 1.46 GB, install 2.94 GB.
-- The Microsoft Store installs packages under a read-only `WindowsApps` location. The SDK opens packs read-only, which should work, but SQLite sidecar-file behavior on that location is untested; spike S4 verifies it with an installed MSIX.
+- The Microsoft Store installs packages under a read-only `WindowsApps` location. [Spike S5](../spikes/s5-msix.md) installed a 1,431 MB MSIX with all 16 packs (63 s) and the SDK opened them there in place with no sidecar files.
 - If install or update time is unacceptable, move audio packs to MSIX optional packages or fall back to the core+ext+media profile with audio on request. The decision waits for spike S4 measurements.
 
 ## 5. Versioning

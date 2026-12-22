@@ -34,7 +34,7 @@ bool g_visible = false;
 // QL_VARIANT: unset/"hide" = SW_HIDE; "warm" = keep the window shown but parked
 // off-screen, move it on at the hotkey; "prerender" = warm, and move it on only
 // after Flutter has painted the content.
-int g_variant = 0;
+int g_variant = 1;  // warm by default (spike S1 result)
 bool g_pending = false;
 int g_x = 0, g_y = 0, g_w = 0, g_h = 0;
 constexpr int kParkX = -32000;
@@ -254,7 +254,7 @@ bool FlutterWindow::OnCreate() {
     char v[32] = {0};
     if (GetEnvironmentVariableA("QL_VARIANT", v, sizeof(v)) > 0) {
       std::string s(v);
-      g_variant = s == "warm" ? 1 : s == "prerender" ? 2 : 0;
+      g_variant = s == "hide" ? 0 : s == "prerender" ? 2 : 1;
     }
     Log("variant " + std::to_string(g_variant));
     if (g_variant > 0) {

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spike S5. Identity values are placeholders until the Partner Center
+     product identity is known; they must then match it exactly. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+  <Identity Name="QuickLookup.Spike" Publisher="CN=QuickLookupSpike" Version="0.0.1.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Quick Lookup (spike)</DisplayName>
+    <PublisherDisplayName>QuickLookupSpike</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Applications>
+    <Application Id="QuickLookup" Executable="ql_popup_spike.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Quick Lookup (spike)" Description="Spike S5 package"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <desktop:Extension Category="windows.startupTask" Executable="ql_popup_spike.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="QuickLookupStartup" Enabled="false" DisplayName="Quick Lookup" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

@@ -45,11 +45,11 @@ $popup = [W]::FindPopup((Get-Process ql_popup_spike).Id)
 
 # 2. target window
 if ($Target -eq 'notepad') {
-  $file = Join-Path $env:TEMP 'ql_s1_words.txt'
+  $file = Join-Path $env:TEMP ('ql_s1_words_' + (Get-Date -Format HHmmss) + '.txt')
   [IO.File]::WriteAllText($file, (($words -join "`r`n") + "`r`n"), (New-Object Text.UTF8Encoding $true))
   Start-Process notepad.exe $file | Out-Null
 } else {
-  $file = Join-Path $env:TEMP 'ql_s1_words.html'
+  $file = Join-Path $env:TEMP ('ql_s1_words_' + (Get-Date -Format HHmmss) + '.html')
   $html = '<html><meta charset="utf-8"><body style="font-size:28px">' + (($words | ForEach-Object { "<div>$_</div>" }) -join '') + '</body></html>'
   [IO.File]::WriteAllText($file, $html, (New-Object Text.UTF8Encoding $false))
   Start-Process 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' @('--new-window','--no-first-run','--disable-features=msEdgeSidebarV2', $file) | Out-Null
