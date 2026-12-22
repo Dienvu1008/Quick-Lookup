@@ -48,10 +48,10 @@ Each pack is under 1.5 GB even uncompressed. Total 2.94 GB raw, well under 30 GB
 
 Runtime:
 1. A small Kotlin bridge calls the asset pack manager for each pack's folder and returns paths to Dart.
-2. Dart gathers the folders. `openBundledPacks` takes one directory, so the interim approach is a per-language catalog and one call to open the files with `openPacks` plus the app's own check of size and SHA-256 against `catalog.json`. Proposed LKP task L2 removes this workaround.
+2. Dart gathers the folders. `openBundledPacks` takes one directory, so the app creates a directory of symlinks to the files of all asset-pack folders plus one `catalog.json` and opens that. This worked in [spike S3](../spikes/s3-s7-android.md) without copying data. A catalog that lists packs which are not installed makes the SDK report them as `missing`, so the app filters those by the languages the user chose. Proposed LKP task L2 would still make this cleaner.
 3. Files delivered by PAD may be moved or invalidated after updates; treat them as read-only, re-resolve paths on every start, and show repair when a pack disappears.
 
-Unverified and tested in spike S3: free-space requirement during asset update, behavior when the user clears storage, whether the asset delivery library needs the `INTERNET` permission, behavior on devices without Play services (not a Phase 01 target).
+Not yet verified (the first part of spike S3 used local-testing mode only): free-space requirement during asset update, behavior when the user clears storage, whether the asset delivery library needs the `INTERNET` permission, behavior on devices without Play services (not a Phase 01 target).
 
 ## 4. Windows
 

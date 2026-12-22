@@ -29,6 +29,9 @@ Option 3 on Android, option 1 on Windows for the first release, both **subject t
 - A first-run "preparing dictionary" screen with progress is required (28 s desktop, 45 s phone per LKP).
 - A language manager (install, remove, repair) is in Phase 01 scope for Android.
 
+## Spike evidence (2026-12-22)
+[Spike S3](../spikes/s3-s7-android.md) confirmed on a real phone, in bundletool local-testing mode, that fast-follow and on-demand asset packs holding the real vi packs can be opened in place by `openBundledPacks` through a directory of symlinks, that a missing on-demand pack is reported as `missing` while the rest works, and that the app must call `fetch` itself. It also found a release-build crash that needs R8 keep rules, and extra manifest permissions from the library. Real Play delivery is not yet tested.
+
 ## Assumptions
 Most first users want English plus Vietnamese. Owner confirmation needed (OQ-2).
 

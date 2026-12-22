@@ -7,7 +7,7 @@ Likelihood (L) and impact (I): Low, Medium, High. "Evidence" says whether the ri
 | ID | Risk | L | I | Evidence | Mitigation | Trigger to act |
 |---|---|---|---|---|---|---|
 | R-01 | LKP has no license; Quick Lookup cannot be openly licensed or built by outsiders on top of it | High | High | Observed: no LICENSE file; `license: null` | Owner decides L1 and ADR 0006 before the first release | Before any public release or outside contribution |
-| R-02 | Play Asset Delivery files may not behave like normal files for in-place SQLite (relocation, invalidation after update) | Medium | High | Judgment from PAD docs | Spike S3 on a real device; keep SDK verification on every start; repair flow | S3 fails or updates invalidate packs |
+| R-02 | Play Asset Delivery files may not behave like normal files for in-place SQLite (relocation, invalidation after update) | Low to Medium | High | Spike S3 (local testing, real phone): packs open in place through symlinks. Real Play delivery and updates not yet tested ([results](spikes/s3-s7-android.md)) | Repeat on a Play internal track; keep SDK verification on every start; repair flow | Real Play delivery fails or updates invalidate packs |
 | R-03 | Windows popup cannot meet latency or focus rules from a single Flutter window | Medium | High | Judgment | Spike S1; fallback to native helper process (ADR 0003 option D) | S1 misses P-04 |
 | R-04 | Windows resident memory too high for an always-on tray app | Medium | Medium | Observed: empty Flutter app 154 MB before packs | Spike S1 measures; helper process; lower SQLite cache | P-08 exceeded |
 | R-05 | Store certification rejects or questions `runFullTrust`, `SendInput` or the mouse hook | Medium | High | Unverified | Spike S5; hooks and simulated copy optional and documented; non-Store build as fallback | Certification feedback |
@@ -25,6 +25,9 @@ Likelihood (L) and impact (I): Low, Medium, High. "Evidence" says whether the ri
 | R-17 | Clipboard-based capture exposes text to clipboard history | Medium | Medium | Judgment from platform behavior | UI Automation first; restore clipboard; disclose; setting to turn off | Privacy review |
 | R-18 | Android tested only on one reference phone (Android 12) | Medium | Medium | Observed: one device attached to the LKP checks, none during this phase | Add a low-end and a newer-Android device; Play pre-launch report | Before closed test |
 | R-19 | Policy statements in this repository can go stale (target API level, closed-test rules) | High | Low | Dates recorded | Re-verify at submission; dates on every sourced claim | Each release |
+| R-21 | Release builds using Play Asset Delivery crash at launch without R8 keep rules (WorkManager database) | Certain without the rule | High | Observed in spike S3 | Keep rules in the app; a release-build launch test in CI | Any dependency or AGP upgrade |
+| R-22 | Asset-delivery adds foreground-service, wake-lock and boot permissions; Play may ask for declarations | Medium | Medium | Observed in the merged manifest | Try removing them with `tools:node="remove"` and re-test; prepare the declaration text | Play Console pre-launch report |
+| R-23 | The device voice may lack a language (Chinese was unavailable on the test phone) | Medium | Medium | Observed | Adapter checks availability and returns a failure; UI explains and links to system voice settings | A-05 test |
 | R-20 | Effort for native modules is unknown | High | Medium | No estimate possible before spikes | Step 0 spikes produce estimates | After spikes |
 
 ## 2. Known limitations of the current platform (Observed)

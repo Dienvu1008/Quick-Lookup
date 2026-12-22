@@ -9,8 +9,8 @@ Run in this order. Spikes live in `spikes/` branches or the `experiments/` folde
 
 | Spike | Size | Blocks |
 |---|---|---|
-| S7 TTS and recorded audio audible on both platforms | S | Pronunciation |
-| S3 Play Asset Delivery with SQLite packs on the Galaxy Note10+ | M | Android dataset design |
+| S7 TTS and recorded audio audible on both platforms | S | Pronunciation. **Android done except audibility** ([results](../spikes/s3-s7-android.md)); Windows not started |
+| S3 Play Asset Delivery with SQLite packs on the Galaxy Note10+ | M | Android dataset design. **Done in local-testing mode; works** ([results](../spikes/s3-s7-android.md)); repeat on a Play internal track |
 | S4 MSIX with packs: installed open, install and update time | M | Windows dataset design |
 | S1 Popup window from one Flutter window | M | Windows UX architecture |
 | S5 MSIX full-trust certification dry run | M | Windows store path |

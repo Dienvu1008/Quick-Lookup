@@ -66,7 +66,7 @@ These are working hypotheses to validate with the closed test, not research find
 | N-01 | Offline: all P0 features except store updates and dataset download work with no network | 100 % of P0 UC tests pass in airplane mode |
 | N-02 | Latency and memory | [Performance requirements](../engineering/performance-requirements.md) |
 | N-03 | Privacy: no account, no analytics SDK, no network calls in Phase 01 except store-managed delivery | Verified by a network-traffic test |
-| N-04 | Permissions minimal: Android `INTERNET` not requested in Phase 01 unless Play Asset Delivery requires it (verify in spike S3); no overlay, accessibility, storage-wide or clipboard-background permission | Manifest audit in CI |
+| N-04 | Permissions minimal: Android `INTERNET` not requested in Phase 01 (spike S3: Play Asset Delivery does not add it); other permissions added by libraries are reviewed in the manifest audit; no overlay, accessibility, storage-wide or clipboard-background permission | Manifest audit in CI |
 | N-05 | Data integrity: user database survives app update, crash and pack repair; migrations are all-or-nothing (SDK tests) | Update test from previous build |
 | N-06 | Accessibility: screen reader labels, text scaling to 200 %, contrast, keyboard operation on Windows | Manual checklist plus automated semantics tests |
 | N-07 | Localization: UI in English and Vietnamese at launch; strings externalized | ARB files, no hard-coded strings |
