@@ -12,22 +12,31 @@
 These values are public (they appear in every installed package). The values must match the manifest exactly, case-sensitive.
 Version rule: the first part may not be 0 and the fourth must be 0 (Verified, Microsoft Learn). The spike package uses `1.0.0.0`; real releases use `1.0.BUILD.0` with BUILD ≥ 1.
 
-## Notes for certification (draft, English, paste into the submission)
+## Restricted capability justification (`runFullTrust`)
 
-> Quick Lookup Dictionary is an offline multilingual dictionary (English, Vietnamese, German, Chinese). All dictionary data ships inside the package; the app makes no network connections and has no account or analytics.
->
-> Why the app is a full-trust desktop app (`runFullTrust`): its main feature is system-wide lookup. While the app runs in the notification area, the user selects a word in any application and presses a global shortcut (default Ctrl+Alt+D, registered with `RegisterHotKey`). The app then copies the selection by sending Ctrl+C to the foreground window (`SendInput`), restores the user's previous clipboard content, and shows a small dictionary window next to the cursor. Esc or clicking elsewhere closes it and returns focus to the previous window. These Win32 functions are not available to sandboxed apps.
->
-> Start at sign-in uses a `windows.startupTask` that is disabled by default; the user can enable it in Settings.
->
-> How to test: start the app, open Notepad, type "house", select it with the mouse, press Ctrl+Alt+D. The dictionary window appears with the entry. Press Esc.
->
-> The Windows App Certification Kit reports two optional "Package sanity" warnings: `data\flutter_assets\NOTICES.Z` is the compressed open-source license file of the Flutter framework (not an archive of executables), and the "blocked executables" strings are found in the Flutter engine library and inside the SQLite dictionary data files; the app never starts other processes.
->
-> Dictionary data: Wiktionary (via Kaikki.org), CC-CEDICT, Tatoeba and others under CC BY-SA 4.0 and compatible licenses; full credits are shown in the app.
+Observed 2026-12-23: the justification box truncated the first draft after about 486 characters, so its limit is probably 500 (*not confirmed by documentation*). Use this text (341 characters):
 
-The last two paragraphs must be updated for the real application (Credits screen, Settings, tray icon), which the spike does not have.
+> Offline dictionary with system-wide lookup. The user selects a word in any app and presses a global shortcut (RegisterHotKey, Ctrl+Alt+D). The app copies the selection by sending Ctrl+C (SendInput), restores the clipboard, and shows a small window at the cursor. These Win32 APIs need full trust. No network access, no account, no analytics.
 
+Shorter fallback (250 characters):
+
+> System-wide dictionary lookup: a global hotkey (RegisterHotKey) copies the selected text from any app (SendInput Ctrl+C, clipboard restored) and shows a popup at the cursor. These Win32 APIs need full trust. Offline; no network, account or analytics.
+
+## Notes for certification (separate field in Submission options)
+
+The rest of the explanation goes into the **Notes for certification** field of the submission, not into the capability box (801 characters; the field's limit is *unverified*):
+
+> Offline multilingual dictionary (English, Vietnamese, German, Chinese). All data ships in the package; no network, account or analytics.
+>
+> How to test: start the app (it waits in the background), open Notepad, type "house", select it, press Ctrl+Alt+D. A small dictionary window appears at the cursor. Press Esc to close it; focus returns to Notepad.
+>
+> Start at sign-in uses a startupTask that is disabled by default.
+>
+> WACK reports two optional Package sanity warnings: NOTICES.Z is Flutter's compressed license file, not an archive of executables; the "blocked executables" strings occur in the Flutter engine DLL and in the SQLite dictionary data. The app never starts other processes.
+>
+> Dictionary data: Wiktionary (via Kaikki.org), CC-CEDICT, Tatoeba and others, CC BY-SA 4.0 and compatible licenses.
+
+For the real application, update "How to test" (tray icon, visible main window) and mention the Credits screen.
 ## How to do the dry run without publishing
 
 1. In the product, start a submission. Under **Submission options**, choose that the submission is **not published automatically** after certification ("Publish manually" / do not publish until you select Publish now), and under **Pricing and availability → Visibility** choose a private or hidden option. *Unverified option labels; check the current Partner Center wording.*
