@@ -5,14 +5,47 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quicklookup/app.dart';
 import 'package:quicklookup/core/providers.dart';
+import 'package:quicklookup/core/sdk/lookup_gateway.dart';
+import 'package:quicklookup/core/speech/device_voice.dart';
 import 'package:quicklookup/core/storage/app_paths.dart';
 
+import '../support/fakes.dart';
 import '../support/sample_packs.dart';
 
-Widget _app(AppPaths paths) => ProviderScope(
-  overrides: [appPathsProvider.overrideWith((ref) async => paths)],
-  child: const QuickLookupApp(),
-);
+Widget _app(AppPaths paths, {FakeVoiceEngine? engine, FakeClipPlayer? clips}) {
+  final e = engine ?? FakeVoiceEngine();
+  final c = clips ?? FakeClipPlayer();
+  return ProviderScope(
+    overrides: [
+      appPathsProvider.overrideWith((ref) async => paths),
+      speechSetupProvider.overrideWith(
+        (ref) async => SpeechSetup(voice: DeviceVoice(e), playClip: c.play),
+      ),
+    ],
+    child: const QuickLookupApp(),
+  );
+}
+
+/// Pumps while real I/O (the SDK) runs outside the fake clock.
+Future<void> pumpUntil(
+  WidgetTester tester,
+  Finder finder, {
+  int tries = 60,
+}) async {
+  for (var i = 0; i < tries && finder.evaluate().isEmpty; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pump();
+  }
+}
+
+Future<void> closeScope(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 200)),
+  );
+}
 
 void main() {
   testWidgets('shows the number of ready packs from the real SDK', (
@@ -26,27 +59,40 @@ void main() {
       _app(AppPaths(packDirectory: bundle.packs, dataDirectory: bundle.data)),
     );
     expect(find.text('Preparing the dictionary…'), findsOneWidget);
-
-    // The SDK does real file I/O; let it finish outside the fake clock.
-    for (
-      var i = 0;
-      i < 50 && find.byKey(const Key('dictionary-ready')).evaluate().isEmpty;
-      i++
-    ) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
-      await tester.pump();
-    }
+    await pumpUntil(tester, find.byKey(const Key('dictionary-ready')));
     expect(find.byKey(const Key('dictionary-ready')), findsOneWidget);
     expect(find.textContaining('dictionary packs ready'), findsOneWidget);
-    expect(find.textContaining('en'), findsWidgets);
+    await closeScope(tester);
+  });
 
-    // Dispose the scope so the SDK closes its databases before tearDown.
-    await tester.pumpWidget(const SizedBox());
+  testWidgets('pronunciation plays the recording or explains a missing voice', (
+    tester,
+  ) async {
+    late SampleBundle bundle;
     await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      () async => bundle = await SampleBundle.create(audio: true),
     );
+    addTearDown(bundle.dispose);
+    final clips = FakeClipPlayer();
+
+    await tester.pumpWidget(
+      _app(
+        AppPaths(packDirectory: bundle.packs, dataDirectory: bundle.data),
+        engine: FakeVoiceEngine(available: {'en-US'}),
+        clips: clips,
+      ),
+    );
+    await pumpUntil(tester, find.byKey(const Key('say-en')));
+
+    await tester.tap(find.byKey(const Key('say-en')));
+    await pumpUntil(tester, find.byKey(const Key('pronunciation-result')));
+    expect(find.text('Played a recording'), findsOneWidget);
+    expect(clips.played, hasLength(1));
+
+    await tester.tap(find.byKey(const Key('say-vi')));
+    await pumpUntil(tester, find.textContaining('No voice for this language'));
+    expect(find.textContaining('No voice for this language'), findsOneWidget);
+    await closeScope(tester);
   });
 
   testWidgets('explains when no dictionary is installed', (tester) async {
@@ -60,16 +106,8 @@ void main() {
         ),
       ),
     );
-    for (
-      var i = 0;
-      i < 20 && find.text('No dictionary is installed yet.').evaluate().isEmpty;
-      i++
-    ) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 50)),
-      );
-      await tester.pump();
-    }
+    await pumpUntil(tester, find.text('No dictionary is installed yet.'));
     expect(find.text('No dictionary is installed yet.'), findsOneWidget);
+    await closeScope(tester);
   });
 }

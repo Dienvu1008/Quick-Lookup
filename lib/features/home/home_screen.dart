@@ -27,7 +27,7 @@ class HomeScreen extends ConsumerWidget {
             l: l,
           ),
           data: (outcome) => switch (outcome) {
-            Ready(:final value) => _StatusView(status: value.status, l: l),
+            Ready(:final value) => _StatusView(gateway: value, l: l),
             Unavailable() => _Problem(text: l.noDictionaryInstalled, l: l),
             Failed() => _Problem(
               text: l.dictionaryFailed,
@@ -61,9 +61,10 @@ class _Preparing extends StatelessWidget {
 }
 
 class _StatusView extends StatelessWidget {
-  const _StatusView({required this.status, required this.l});
-  final DictionaryStatus status;
+  const _StatusView({required this.gateway, required this.l});
+  final LookupGateway gateway;
   final AppLocalizations l;
+  DictionaryStatus get status => gateway.status;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,8 +85,73 @@ class _StatusView extends StatelessWidget {
         for (final p in status.problems)
           Text(l.packProblem(p.packId, p.issue.name)),
       ],
+      const SizedBox(height: 24),
+      _PronunciationCheck(gateway: gateway, languages: status.languages),
     ],
   );
+}
+
+/// Temporary manual check of pronunciation (acceptance A-05) until the entry
+/// view of step 3 has a pronunciation button.
+class _PronunciationCheck extends StatefulWidget {
+  const _PronunciationCheck({required this.gateway, required this.languages});
+  final LookupGateway gateway;
+  final List<String> languages;
+
+  static const samples = {'en': 'house', 'vi': 'nhà', 'de': 'Haus', 'zh': '你好'};
+
+  @override
+  State<_PronunciationCheck> createState() => _PronunciationCheckState();
+}
+
+class _PronunciationCheckState extends State<_PronunciationCheck> {
+  String? _message;
+
+  Future<void> _say(String lang, String word, AppLocalizations l) async {
+    final r = await widget.gateway.pronounce(word, lang);
+    if (!mounted) return;
+    setState(
+      () => _message = switch (r) {
+        Ready(value: PronunciationSource.recording) => l.playedRecording,
+        Ready() => l.playedDeviceVoice,
+        Unavailable(reason: 'no-voice') => l.noVoice,
+        _ => l.pronunciationFailed,
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l.pronunciationTitle,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final lang in widget.languages)
+              if (_PronunciationCheck.samples[lang] case final word?)
+                ActionChip(
+                  key: Key('say-$lang'),
+                  avatar: const Icon(Icons.volume_up, size: 18),
+                  label: Text('$word ($lang)'),
+                  onPressed: () => _say(lang, word, l),
+                ),
+          ],
+        ),
+        if (_message != null) ...[
+          const SizedBox(height: 8),
+          Text(_message!, key: const Key('pronunciation-result')),
+        ],
+      ],
+    );
+  }
 }
 
 class _Problem extends StatelessWidget {
