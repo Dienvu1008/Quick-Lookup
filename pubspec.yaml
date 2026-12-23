@@ -16,6 +16,10 @@ dependencies:
   intl: any
   flutter_riverpod: ^3.5.0
   path_provider: ^2.1.7
+  # Device voice (TTS fallback). MIT.
+  flutter_tts: ^4.2.5
+  # Plays audio-pack recordings. MIT.
+  audioplayers: ^6.8.1
   # The only LKP dependency (ADR 0002). Upgrade by changing the tag in a dedicated PR.
   lexicon_sdk:
     git:

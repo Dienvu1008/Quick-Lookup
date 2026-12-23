@@ -14,5 +14,10 @@
   "@packProblem": {"placeholders": {"packId": {"type": "String"}, "issue": {"type": "String"}}},
   "noDictionaryInstalled": "No dictionary is installed yet.",
   "dictionaryFailed": "The dictionary could not be opened.",
-  "retry": "Retry"
+  "retry": "Retry",
+  "pronunciationTitle": "Try pronunciation",
+  "playedRecording": "Played a recording",
+  "playedDeviceVoice": "Played the device voice",
+  "noVoice": "No voice for this language is installed on this device. You can add one in the system's text-to-speech settings.",
+  "pronunciationFailed": "Pronunciation is not available."
 }

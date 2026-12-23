@@ -157,6 +157,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @pronunciationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try pronunciation'**
+  String get pronunciationTitle;
+
+  /// No description provided for @playedRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Played a recording'**
+  String get playedRecording;
+
+  /// No description provided for @playedDeviceVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Played the device voice'**
+  String get playedDeviceVoice;
+
+  /// No description provided for @noVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No voice for this language is installed on this device. You can add one in the system\'s text-to-speech settings.'**
+  String get noVoice;
+
+  /// No description provided for @pronunciationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation is not available.'**
+  String get pronunciationFailed;
 }
 
 class _AppLocalizationsDelegate

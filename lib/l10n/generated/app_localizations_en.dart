@@ -50,4 +50,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get pronunciationTitle => 'Try pronunciation';
+
+  @override
+  String get playedRecording => 'Played a recording';
+
+  @override
+  String get playedDeviceVoice => 'Played the device voice';
+
+  @override
+  String get noVoice =>
+      'No voice for this language is installed on this device. You can add one in the system\'s text-to-speech settings.';
+
+  @override
+  String get pronunciationFailed => 'Pronunciation is not available.';
 }

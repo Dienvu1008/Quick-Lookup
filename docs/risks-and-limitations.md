@@ -31,6 +31,7 @@ Likelihood (L) and impact (I): Low, Medium, High. "Evidence" says whether the ri
 | R-24 | Simulated copy overwrites a non-text clipboard (image, files) because only text is restored | Certain with the spike code | High | Observed in spike S1 code review | UI Automation first, or save and restore all clipboard formats; P0 requirement | Before Phase 01 step 5 |
 | R-25 | Some apps (Adobe Reader) do not offer other apps' text actions, so "Look up" is missing there | Certain | Medium | Observed in spike S6 | Tile + clipboard fallback; say so in the listing | Store listing |
 | R-26 | Automatic language detection from characters picks the wrong language (German without umlauts) | High | Medium | Observed in spikes S1 and S6 | Source-language setting; default "try all installed languages" | Phase 01 step 3 |
+| R-27 | On Windows the user-data folder is derived from CompanyName and ProductName in `Runner.rc` (`%APPDATA%\<Company>\<Product>`); renaming them silently moves the data and the user loses saved words | Medium | High | Observed 2026-12-23: renaming in step 1 moved the data folder | Values pinned in `AppInfo` and by a test; a rename needs a migration step. Check the MSIX location before release | Any rename of the product |
 | R-20 | Effort for native modules is unknown | High | Medium | No estimate possible before spikes | Step 0 spikes produce estimates | After spikes |
 
 ## 2. Known limitations of the current platform (Observed)

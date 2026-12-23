@@ -40,6 +40,8 @@ Status (2026-12-23): app created (`com.dienvu1008.quicklookup`, Dart package `qu
 
 Exit: A-01, A-08, A-09 pass with real packs on both platforms.
 
+Status of step 2, part a (2026-12-23): device voice provider (`DeviceVoice` over `flutter_tts`), recording player (`ClipPlayer` over `audioplayers`) and local log (`AppLogger`, a sanitizing `LkpLogger`) are wired into the gateway. Pronunciation goes through the SDK chain: recording first, device voice otherwise, a missing voice reported as such. Finding: the SDK chain calls the device voice only when `listVoices` is non-empty; the spike adapter returned an empty list, so the device voice would never have been used through the SDK. Part b (Play Asset Delivery, language manager, repair) follows.
+
 ## Step 3: Search and entry view (L)
 
 Search box with scope chips and autocomplete, results list, entry view (senses, translations, examples, forms, IPA, audio, illustration, source link), tap-to-lookup text, candidate chooser. Widget tests with sample packs; golden list tests with real packs.

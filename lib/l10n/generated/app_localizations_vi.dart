@@ -49,4 +49,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get retry => 'Thử lại';
+
+  @override
+  String get pronunciationTitle => 'Thử phát âm';
+
+  @override
+  String get playedRecording => 'Đã phát bản ghi âm';
+
+  @override
+  String get playedDeviceVoice => 'Đã phát bằng giọng đọc của máy';
+
+  @override
+  String get noVoice =>
+      'Máy chưa có giọng đọc cho ngôn ngữ này. Bạn có thể thêm trong phần cài đặt chuyển văn bản thành giọng nói của hệ thống.';
+
+  @override
+  String get pronunciationFailed => 'Không phát âm được.';
 }
