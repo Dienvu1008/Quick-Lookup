@@ -38,6 +38,10 @@ Times for planned jobs are **estimates** from the LKP measurements and from loca
 
 Run 50966768667 on the Phase 00 pull request (2026-12-22, ubuntu-latest, Flutter 3.47.2): `changes` 4 s, `docs-links` 16 s, `sdk-probe` 66 s (clones LKP at the tag, `pub get`, analyze, pin check), `gate` 3 s. Wall time about 1.5 minutes. This also shows that the git dependency resolves on a clean Linux runner without extra setup.
 
+### First application run (PR #7, 2026-12-23)
+
+`changes` 8 s, `docs-links` 6 s, `static` 54 s, `test` 55 s (16 tests, real SDK on sample packs), `native-compile` 238 s (ran because the PR adds `android/` and `windows/`), `gate` 5 s. Wall time about 4.3 minutes, set by `native-compile`; a PR without native changes would take about 1.5 minutes. The `build` matrix runs only on `main`.
+
 ### Budgets (to be re-baselined after the first ten runs)
 
 | Metric | Budget |
