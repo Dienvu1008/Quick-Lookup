@@ -29,6 +29,8 @@ Exit: a one-page result per spike appended to [phase-00-discovery](phase-00-disc
 
 Exit: CI green on an app that opens the SDK with sample packs and shows "N packs".
 
+Status (2026-12-23): app created (`com.dienvu1008.quicklookup`, Dart package `quicklookup`), Riverpod, en/vi localization, SDK gateway with `Outcome` states, boundary check with tests, CI for the app, compatibility table, Apache-2.0 license. 16 tests pass locally (real SDK on sample packs). The Windows release build opened the 16 real packs: first start 44 s including verification, later starts immediate. `go_router` is deferred to step 3, when there is more than one screen.
+
 ## Step 2: SDK gateway and dataset manager (L)
 
 1. `core/sdk` gateway, `Outcome` mapping, logging adapter, TTS adapter and clip player.

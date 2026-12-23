@@ -17,10 +17,9 @@ updates:
       prefix: "ci"
     labels: [dependencies, ci]
 
-  # Dart and Flutter packages. Today only the SDK probe has a pubspec; when the
-  # application is created in Phase 01 step 1, change `directory` to "/".
+  # Dart and Flutter packages of the application.
   - package-ecosystem: pub
-    directory: /experiments/sdk-consumer-probe
+    directory: /
     schedule:
       interval: weekly
       day: monday

@@ -56,3 +56,21 @@ pack_check.json
 .DS_Store
 Thumbs.db
 .kiro/settings/
+
+# --- Flutter template additions ---
+*.class
+*.log
+*.pyc
+*.swp
+.pub-cache/
+.pub/
+**/doc/api/
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release
+.widget_preview/
+migrate_working_dir/
+*.ipr
+*.iws

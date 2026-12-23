@@ -26,7 +26,7 @@ Sources: [research sources](../research-sources.md).
 
 | Item | Plan |
 |---|---|
-| Application ID | Permanent once published. Proposal: `io.github.dienvu1008.quicklookup` (no domain ownership needed) or a domain-based id if the owner has one (OQ-3). The experiment used `dev.dienvu.ql_probe`, which must not be reused |
+| Application ID | **`com.dienvu1008.quicklookup`** (decided 2026-12-23, OQ-3). Permanent once published. The experiments used `dev.dienvu.*` ids, which must not be reused |
 | Signing | Play App Signing (Google holds the app signing key); the project keeps an upload key outside the repository ([release process](../engineering/release-process.md)) |
 | Version | `versionName` from `pubspec.yaml`; `versionCode` strictly increasing |
 | Name | "Quick Lookup" is a generic name. A GTK app named `quick-lookup` exists on GitHub (103 stars) and a PowerToys plugin with a similar name; name availability and trademark need checking in Play Console and Partner Center (OQ-5). Consider a distinctive store title such as "Quick Lookup: Multilingual Dictionary" |

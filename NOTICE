@@ -1,0 +1,15 @@
+Quick Lookup Dictionary
+Copyright 2026 Dien Vu
+
+This product's source code is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+The dictionary data is not part of this repository and is not covered by
+that license. The dictionary packs of the Language Knowledge Platform are
+distributed under the Creative Commons Attribution-ShareAlike 4.0 license
+with the attribution of every data source; recordings and pictures in the
+audio and media packs keep their own licenses. The application shows the
+full credits and license texts on its Credits and Licenses screen.
+
+Third-party Dart and Flutter packages keep their own licenses; they are
+listed in the application's open-source licenses page.

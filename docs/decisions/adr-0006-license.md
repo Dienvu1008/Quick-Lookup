@@ -1,6 +1,6 @@
 # ADR 0006: Project license (recommendation, owner decision pending)
 
-Status: **Proposed. No LICENSE file is committed.** Date: 2026-12-22.
+Status: **Accepted for Quick Lookup** (owner, 2026-12-23): Apache-2.0, `LICENSE` and `NOTICE` committed. The LKP license (task L1) is a separate change in the LKP repository and still needs its own approval. Date: 2026-12-22.
 
 ## Problem
 A public repository without a license grants others no rights, and a license is hard to take back once granted. The choice must fit
@@ -27,8 +27,7 @@ the dependencies, the store distribution model, intended commercial use, and the
 distributed outside the repository. Reasoning: the product is meant to be commercially distributed, the dependencies are permissive, and the data
 license is already isolated from code by LKP's ADR 0016.
 
-This is a recommendation, not a decision. Until the owner approves it and decides about LKP (task L1), the repository contains no LICENSE file
-and the README says so. Also required before publishing the license: a legal review of the CC BY-SA boundary between code and packs
+The owner approved this on 2026-12-23. LKP itself still has no license; until task L1 is done, outside contributors can use Quick Lookup's code under Apache-2.0 but have no license for the LKP SDK it depends on. Also required before publishing the license: a legal review of the CC BY-SA boundary between code and packs
 (Open Question OQ-1), and a trademark check of the name "Quick Lookup" (OQ-5).
 
 ## Revisit when

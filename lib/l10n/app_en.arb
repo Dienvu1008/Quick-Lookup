@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+  "appTitle": "Quick Lookup",
+  "@appTitle": {"description": "Application name shown in the title bar."},
+  "preparingDictionary": "Preparing the dictionary…",
+  "@preparingDictionary": {"description": "Shown while the packs are opened and verified."},
+  "preparingHint": "The first start after an update checks every dictionary file once. This can take up to a minute.",
+  "dictionaryReady": "{count, plural, =1{1 dictionary pack ready} other{{count} dictionary packs ready}}",
+  "@dictionaryReady": {"placeholders": {"count": {"type": "int"}}},
+  "languagesLabel": "Languages: {languages}",
+  "@languagesLabel": {"placeholders": {"languages": {"type": "String"}}},
+  "packProblemsTitle": "Some dictionary files could not be used",
+  "packProblem": "{packId}: {issue}",
+  "@packProblem": {"placeholders": {"packId": {"type": "String"}, "issue": {"type": "String"}}},
+  "noDictionaryInstalled": "No dictionary is installed yet.",
+  "dictionaryFailed": "The dictionary could not be opened.",
+  "retry": "Retry"
+}

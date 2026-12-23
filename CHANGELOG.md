@@ -7,6 +7,11 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Phase 01 step 1: Flutter application `com.dienvu1008.quicklookup` (Android, Windows) with Riverpod, English and Vietnamese UI strings, an SDK gateway that opens the bundled packs and reports pack problems, and a status screen.
+- `tool/check_boundaries.dart`: fails on imports of LKP internal packages, Drift or sqlite3, and on SDK imports outside `lib/core/`.
+- CI for the application: static checks, tests on real sample packs, Android debug compile on native changes, release builds on `main`.
+- Apache-2.0 `LICENSE` and `NOTICE`; `docs/compatibility.md`.
+- Spikes S1, S3, S5, S6 and S7 with results in `docs/spikes/`.
 - Phase 00 documentation set: product, architecture, planning, engineering, distribution and decision records.
 - `experiments/sdk-consumer-probe`: external Flutter consumer of `lexicon_sdk` through a git dependency on `sdk-v0.9.0`.
 - CI foundation: documentation link check, SDK probe analysis, SDK tag pin check, single `gate` job.
