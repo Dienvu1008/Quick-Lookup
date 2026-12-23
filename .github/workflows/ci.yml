@@ -1,0 +1,106 @@
+# Phase 00 CI. It covers what exists today: the documentation set and the SDK
+# consumer probe. Application jobs (analyze, test, Android and Windows builds)
+# are added in Phase 01 step 1 following docs/engineering/ci-cd-strategy.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the obsolete run. Runs on main are never cancelled.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FLUTTER_VERSION: '3.47.2'
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+      docs: ${{ steps.filter.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -eu
+          if [ "$EVENT" = "pull_request" ]; then
+            files=$(git diff --name-only "$BASE_SHA"...HEAD)
+          elif [ "$EVENT" = "push" ]; then
+            files=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || git ls-files)
+          else
+            files=$(git ls-files)
+          fi
+          echo "Changed files:"; echo "$files"
+          code=false; docs=false
+          if echo "$files" | grep -Eq '^(experiments/|lib/|test/|android/|windows/|pubspec|analysis_options|tool/|\.github/workflows/)'; then code=true; fi
+          if echo "$files" | grep -Eq '(\.md$|^docs/|^tool/check_docs_links\.dart$|^\.github/workflows/)'; then docs=true; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "docs=$docs" >> "$GITHUB_OUTPUT"
+
+  docs-links:
+    name: docs-links
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - name: Relative links and anchors resolve
+        run: dart run tool/check_docs_links.dart .
+
+  sdk-probe:
+    name: sdk-probe (git dependency resolves and analyzes)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve dependencies (clones LKP at the pinned tag)
+        working-directory: experiments/sdk-consumer-probe
+        run: flutter pub get
+      - name: Analyze
+        working-directory: experiments/sdk-consumer-probe
+        run: dart analyze --fatal-infos
+      - name: Tag still points to the resolved commit
+        run: dart run tool/check_sdk_pin.dart experiments/sdk-consumer-probe
+
+  # Single required check. It always runs, so path filters never leave it pending.
+  gate:
+    name: gate
+    needs: [changes, docs-links, sdk-probe]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every job that ran to have succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" = "failure" ] || [ "$r" = "cancelled" ]; then
+              echo "A required job did not succeed."; exit 1
+            fi
+          done

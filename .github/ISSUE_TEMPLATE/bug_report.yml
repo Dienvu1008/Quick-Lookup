@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste personal text, signing material or tokens. Redact anything private.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Windows, Android]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App version, SDK tag and dataset release
+      description: Settings → About shows all three.
+      placeholder: "1.0.0+7 / sdk-v1.0.0 / 2026.12.18"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Device, Windows or Android version, and the diagnostic bundle if available

@@ -1,0 +1,88 @@
+# Phase 01 implementation plan
+
+Ordered work packages. Each has an exit test so progress is observable. Effort is relative (S small, M medium, L large) and will be replaced with measured numbers after step 0.
+Work happens on feature branches with pull requests. Do not merge without the required checks.
+
+## Step 0: Spikes (kill or confirm the risky assumptions)
+
+Run in this order. Spikes live in `spikes/` branches or the `experiments/` folder and are deleted or promoted when done. Details of S1 to S7 are in [platform integration](../architecture/platform-integration.md#4-spikes).
+
+| Spike | Size | Blocks |
+|---|---|---|
+| S7 TTS and recorded audio audible on both platforms | S | Pronunciation |
+| S3 Play Asset Delivery with SQLite packs on the Galaxy Note10+ | M | Android dataset design |
+| S4 MSIX with packs: installed open, install and update time | M | Windows dataset design |
+| S1 Popup window from one Flutter window | M | Windows UX architecture |
+| S5 MSIX full-trust certification dry run | M | Windows store path |
+| S2 Middle-click hook | S | Optional feature |
+| S6 Android PROCESS_TEXT, share target, tile, clipboard | S | Android UX |
+
+Exit: a one-page result per spike appended to [phase-00-discovery](phase-00-discovery.md) or a new `docs/spikes/` note, and the ADRs updated.
+
+## Step 1: Project foundation (M)
+
+1. Create the Flutter app (`flutter create`, org and id from OQ-3), `analysis_options.yaml`, localization setup (ARB en, vi), theme.
+2. Add the `lexicon_sdk` git dependency on the chosen tag. Commit `pubspec.lock`.
+3. `tool/check_boundaries.dart` (imports and pubspec rules) with tests.
+4. CI foundation per [CI/CD strategy](../engineering/ci-cd-strategy.md): PR, main, nightly, release workflows, caching, gate jobs, repository ruleset on `main`.
+5. `docs/compatibility.md`.
+
+Exit: CI green on an app that opens the SDK with sample packs and shows "N packs".
+
+## Step 2: SDK gateway and dataset manager (L)
+
+1. `core/sdk` gateway, `Outcome` mapping, logging adapter, TTS adapter and clip player.
+2. Pack directory resolution per platform; first-run preparation screen; `packProblems` UI and Repair.
+3. Android PAD bridge (Kotlin) and the language manager; Windows pack directory beside the executable.
+4. Integration tests with sample packs; a local script runs the same checks against the real packs.
+
+Exit: A-01, A-08, A-09 pass with real packs on both platforms.
+
+## Step 3: Search and entry view (L)
+
+Search box with scope chips and autocomplete, results list, entry view (senses, translations, examples, forms, IPA, audio, illustration, source link), tap-to-lookup text, candidate chooser. Widget tests with sample packs; golden list tests with real packs.
+
+Exit: A-02, A-03, A-04, A-05.
+
+## Step 4: Vocabulary, history, backup (M)
+
+Save, collections, tags, notes, history with switch, backup and restore, orphan display. Migration and restart tests.
+
+Exit: A-06, A-07.
+
+## Step 5: Windows system-wide lookup (L)
+
+Native module (hotkey, tray, selection capture, popup), settings for hotkey and capture method, start at sign-in, optional middle-click (per S2), crash-safe clipboard restore.
+
+Exit: A-11, A-12.
+
+## Step 6: Android intake (M)
+
+Share target, `PROCESS_TEXT`, deep links, optional tile, singleTop launch behavior, Android Auto Backup rules.
+
+Exit: A-13.
+
+## Step 7: Hardening (M)
+
+Performance and memory against [targets](../engineering/performance-requirements.md), accessibility pass, Vietnamese strings review, credits screen and license texts, error states, 8-hour soak, offline pass, permission audit.
+
+Exit: A-10, A-14, A-15 and zero open P0/P1 defects.
+
+## Step 8: Release preparation (M)
+
+Internal tracks first.
+1. Android: internal test, then closed test with at least 12 testers for 14 continuous days (Verified requirement); keep a feedback log (needed for the production-access form).
+2. Windows: Partner Center submission with the MSIX; WACK clean.
+3. Listings, privacy policy page, data safety, content rating, screenshots, icons ([Google Play](../distribution/google-play-readiness.md), [Microsoft Store](../distribution/microsoft-store-readiness.md)).
+4. Release pipeline dry run with real packs and signed artifacts ([release process](../engineering/release-process.md)).
+
+Exit: stage 3 of the definition of done (submission). Approval is stage 4.
+
+## Dependencies on owner
+
+Decisions OQ-1 to OQ-4 before Step 1. Play Console and Partner Center accounts and identity verification take calendar time; open them during Step 1, not Step 8.
+
+## Recommended first task after Phase 00
+
+**Spike S3 + S7 on a real Android device, followed by S1 on Windows.** They test the two assumptions that could change the architecture
+(Play Asset Delivery with in-place SQLite, and the single-window popup), cost the least, and need no UI.
