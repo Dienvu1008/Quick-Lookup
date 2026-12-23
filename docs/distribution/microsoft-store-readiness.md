@@ -38,10 +38,10 @@ MSIX also confines installation and removal (no stray files) but runs desktop ap
 
 | Item | Status |
 |---|---|
-| Partner Center individual account (identity verified) | To do. Start early: verification needs ID and selfie |
-| Name reservation | To do (OQ-5) |
+| Partner Center account | Done (owner, 2026-12-23) |
+| Name reservation | Done: identity `inV.QuickLookupDictionary`, see [identity and notes](microsoft-store-certification-notes.md) |
 | MSIX built from release CI, WACK clean | WACK PASS on a hand-built package with all 16 packs (spike S5, 2026-12-22); two optional false positives to explain. CI build to do |
-| `runFullTrust` justification text and test notes for certification | To do |
+| `runFullTrust` justification text and test notes for certification | Draft in [certification notes](microsoft-store-certification-notes.md) |
 | Age rating questionnaire (IARC) | To do (*Unverified*: standard Store flow) |
 | Privacy policy URL (required when the app accesses personal data or the network; provide anyway) | To do |
 | Listing: description, screenshots (at least one), icons and logos, search keywords, support URL | To do |

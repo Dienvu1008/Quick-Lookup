@@ -41,6 +41,7 @@ Recommendation, Open (needs a decision or a spike).
 
 - [Google Play readiness](distribution/google-play-readiness.md)
 - [Microsoft Store readiness](distribution/microsoft-store-readiness.md)
+- [Microsoft Store identity and certification notes](distribution/microsoft-store-certification-notes.md)
 - [Licensing and attribution](distribution/licensing-and-attribution.md)
 
 ## Decisions

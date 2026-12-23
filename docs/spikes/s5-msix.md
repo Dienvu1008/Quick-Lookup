@@ -53,6 +53,10 @@ The package was signed with a self-signed test certificate (`CN=QuickLookupSpike
 | Packaged app memory | 120 to 132 MB working set |
 | Owner hands-on test of the package installed in WindowsApps | **Passed** (2026-12-22): popup works on hotkey |
 
+### Repack with the Partner Center identity (2026-12-23)
+
+The same layout was repacked with `inV.QuickLookupDictionary` / `CN=6EEFC71B-DF39-4D0E-91FB-8C7C92F84485` / `Điền Vũ`, version `1.0.0.0` ([identity and notes](../distribution/microsoft-store-certification-notes.md)). Two files: an unsigned `.msix` for upload (1,431 MB, makeappx 223 s) and a copy signed with a local test certificate that has the same subject. WACK on the signed copy: **OVERALL PASS**, 22 of 24, the same two optional false positives (489 s). The test certificate was trusted only during the run and removed afterwards.
+
 ## 5. Findings
 
 1. **MSIX with packs inside works on the technical level.** No blocker was found for the Store path recommended in [Microsoft Store readiness](../distribution/microsoft-store-readiness.md). ADR 0004's Windows choice (one MSIX with all 16 packs) stands.
@@ -65,7 +69,7 @@ The package was signed with a self-signed test certificate (`CN=QuickLookupSpike
 
 | Item | Needs |
 |---|---|
-| Partner Center certification dry run (upload, no publishing) | Owner: reserve the name; give `Package/Identity/Name`, `Package/Identity/Publisher`, `PublisherDisplayName`; upload the package in the browser |
+| Partner Center upload validation (no publishing) | Identity received and packaged. Owner uploads `QuickLookupDictionary_1.0.0.0_x64_store.msix` in the browser; full certification is deferred to an early Phase 01 build ([why](../distribution/microsoft-store-certification-notes.md#how-to-do-the-dry-run-without-publishing)) |
 | Update over an installed version (S4) | Build 0.0.2.0, install over 0.0.1.0, measure time and check that user data survives |
 | Delta size of an update | Only measurable through the Store |
 | Uninstall behavior | `Remove-AppxPackage`, then check what remains in `%TEMP%` and AppData |
