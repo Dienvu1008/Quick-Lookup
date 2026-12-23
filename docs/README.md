@@ -27,6 +27,7 @@ Recommendation, Open (needs a decision or a spike).
 - [Spikes S3 and S7: Play Asset Delivery and audio on Android](spikes/s3-s7-android.md)
 - [Spike S1: Windows popup lookup window](spikes/s1-windows-popup.md)
 - [Spike S5: full-trust MSIX, WACK and WindowsApps install](spikes/s5-msix.md)
+- [Spike S6: Android intake (selection menu, share, deep link, tile)](spikes/s6-android-intake.md)
 
 ## Engineering
 

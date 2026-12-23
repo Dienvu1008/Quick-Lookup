@@ -1,0 +1,18 @@
+name: ql_intake_spike
+description: Spike S6, Android intake.
+publish_to: none
+environment:
+  sdk: ^3.10.0
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.0
+  lexicon_sdk:
+    git:
+      url: https://github.com/Dienvu1008/Language-Knowledge-Platform.git
+      ref: sdk-v0.9.0
+      path: packages/lexicon_sdk
+dev_dependencies:
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
