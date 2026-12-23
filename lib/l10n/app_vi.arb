@@ -1,0 +1,13 @@
+{
+  "@@locale": "vi",
+  "appTitle": "Quick Lookup",
+  "preparingDictionary": "Đang chuẩn bị từ điển…",
+  "preparingHint": "Lần khởi động đầu tiên sau khi cập nhật sẽ kiểm tra mọi tệp từ điển một lần. Việc này có thể mất tới một phút.",
+  "dictionaryReady": "{count, plural, other{{count} gói từ điển đã sẵn sàng}}",
+  "languagesLabel": "Ngôn ngữ: {languages}",
+  "packProblemsTitle": "Một số tệp từ điển không dùng được",
+  "packProblem": "{packId}: {issue}",
+  "noDictionaryInstalled": "Chưa có từ điển nào được cài.",
+  "dictionaryFailed": "Không mở được từ điển.",
+  "retry": "Thử lại"
+}

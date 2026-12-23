@@ -1,0 +1,33 @@
+name: quicklookup
+description: Quick Lookup Dictionary, a multilingual dictionary and language companion built on the Language Knowledge Platform SDK.
+publish_to: none
+# App version. Keep lib/core/app_info.dart in sync (checked by test/core/app_info_test.dart).
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  flutter_riverpod: ^3.5.0
+  path_provider: ^2.1.7
+  # The only LKP dependency (ADR 0002). Upgrade by changing the tag in a dedicated PR.
+  lexicon_sdk:
+    git:
+      url: https://github.com/Dienvu1008/Language-Knowledge-Platform.git
+      ref: sdk-v0.9.0
+      path: packages/lexicon_sdk
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true

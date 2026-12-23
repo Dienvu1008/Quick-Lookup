@@ -14,8 +14,9 @@ pronunciation, saved words, collections and history, credits, on Google Play and
 
 ## Status
 
-**Phase 00 (discovery and architecture planning).** No application code exists yet. This repository currently holds the
-planning documents, the architecture decisions, a verified SDK consumption experiment, and the CI foundation.
+**Phase 01, step 1 (project foundation).** The Flutter application (Android and Windows) opens the dictionary packs through
+`lexicon_sdk` and shows their status. Search, lookup and system-wide integration follow in the next steps of the
+[Phase 01 plan](docs/planning/phase-01-implementation-plan.md). Phase 00 documents, ADRs and spike results are in `docs/`.
 
 Start with [docs/README.md](docs/README.md). Key documents:
 
@@ -30,9 +31,12 @@ Start with [docs/README.md](docs/README.md). Key documents:
 ## Repository layout
 
 ```text
+lib/             the application (core/ holds the SDK gateway; features/ the screens)
+test/            unit and widget tests; they run the real SDK on small sample packs
+android/, windows/  platform runners
 docs/            planning, architecture, engineering, distribution and decision documents
 experiments/     verified experiments (SDK consumer probe); not the product
-tool/            small CI helper scripts (link check, SDK pin check)
+tool/            CI helper scripts (LKP boundary check, SDK pin check, link check)
 .github/         workflows, Dependabot, issue and pull request templates
 ```
 
@@ -41,15 +45,18 @@ Dictionary packs (about 2.94 GB) are **not** stored here. They are an external d
 ## Working on the repository
 
 ```powershell
-dart run tool/check_docs_links.dart .                      # documentation links
-cd experiments/sdk-consumer-probe; flutter pub get; dart analyze --fatal-infos
+flutter pub get
+flutter test
+dart analyze --fatal-infos
+dart run tool/check_boundaries.dart .
+# run against real packs (never committed):
+flutter run -d windows --dart-define=QL_PACK_DIR=C:\path\to\packs-2026.12.18
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-No license has been granted yet, so all rights are reserved until a `LICENSE` file is added.
-The recommendation, and the dependency on LKP gaining a license first, are in
-[ADR 0006](docs/decisions/adr-0006-license.md). Dictionary data is separate: CC BY-SA 4.0 with per-source
-attribution ([licensing and attribution](docs/distribution/licensing-and-attribution.md)).
+Source code: [Apache License 2.0](LICENSE) ([ADR 0006](docs/decisions/adr-0006-license.md)). The LKP SDK this app depends on
+does not declare a license yet. Dictionary data is separate and not in this repository: CC BY-SA 4.0 with per-source
+attribution ([licensing and attribution](docs/distribution/licensing-and-attribution.md), [NOTICE](NOTICE)).

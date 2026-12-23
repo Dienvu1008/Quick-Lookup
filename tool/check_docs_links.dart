@@ -39,8 +39,16 @@ void main(List<String> args) {
       .listSync(recursive: true)
       .whereType<File>()
       .where((f) => f.path.endsWith('.md'))
-      .where((f) => !f.path.contains('${Platform.pathSeparator}.git${Platform.pathSeparator}'))
-      .where((f) => !f.path.contains('${Platform.pathSeparator}.dart_tool${Platform.pathSeparator}'))
+      .where(
+        (f) => !f.path.contains(
+          '${Platform.pathSeparator}.git${Platform.pathSeparator}',
+        ),
+      )
+      .where(
+        (f) => !f.path.contains(
+          '${Platform.pathSeparator}.dart_tool${Platform.pathSeparator}',
+        ),
+      )
       .toList();
   var broken = 0;
   var checked = 0;
@@ -68,7 +76,8 @@ void main(List<String> args) {
         final resolved = pathPart.isEmpty
             ? file
             : File.fromUri(file.parent.uri.resolve(pathPart));
-        final isDir = pathPart.isNotEmpty &&
+        final isDir =
+            pathPart.isNotEmpty &&
             Directory.fromUri(file.parent.uri.resolve(pathPart)).existsSync();
         if (!isDir && !resolved.existsSync()) {
           stderr.writeln('${file.path}:${i + 1}: missing target "$target"');
@@ -77,13 +86,17 @@ void main(List<String> args) {
         }
         if (fragment.isNotEmpty && !isDir && resolved.path.endsWith('.md')) {
           if (!_anchors(resolved).contains(fragment)) {
-            stderr.writeln('${file.path}:${i + 1}: no heading for "#$fragment" in ${resolved.path}');
+            stderr.writeln(
+              '${file.path}:${i + 1}: no heading for "#$fragment" in ${resolved.path}',
+            );
             broken++;
           }
         }
       }
     }
   }
-  stdout.writeln('Checked $checked relative links in ${files.length} files; $broken broken.');
+  stdout.writeln(
+    'Checked $checked relative links in ${files.length} files; $broken broken.',
+  );
   exit(broken == 0 ? 0 : 1);
 }
