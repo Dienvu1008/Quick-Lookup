@@ -15,7 +15,7 @@ Run in this order. Spikes live in `spikes/` branches or the `experiments/` folde
 | S1 Popup window from one Flutter window | M | Windows UX architecture. **Passed** for Notepad and Edge: content p95 175 ms over 200 trials, focus 200/200 ([results](../spikes/s1-windows-popup.md)) |
 | S5 MSIX full-trust certification dry run | M | Windows store path. **Local part passed**: WACK PASS, installs into WindowsApps, packs open in place ([results](../spikes/s5-msix.md)); Partner Center dry run pending |
 | S2 Middle-click hook | S | Optional feature |
-| S6 Android PROCESS_TEXT, share target, tile, clipboard | S | Android UX |
+| S6 Android PROCESS_TEXT, share target, tile, clipboard | S | Android UX. **Passed** ([results](../spikes/s6-android-intake.md)): selection menu and tile + clipboard work; Adobe Reader shows no entry; chat apps cannot share text |
 
 Exit: a one-page result per spike appended to [phase-00-discovery](phase-00-discovery.md) or a new `docs/spikes/` note, and the ADRs updated.
 

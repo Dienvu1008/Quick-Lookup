@@ -46,10 +46,10 @@ Keep a non-Store portable build as a fallback.
 
 | Feature | Mechanism | Feasibility | Phase 01 |
 |---|---|---|---|
-| Share text to Quick Lookup | Activity with `ACTION_SEND`, `text/plain` | Feasible, no permission | Yes |
-| Selection-menu entry | Activity with `ACTION_PROCESS_TEXT` (exists since API 23, Verified in developer.android.com Intent reference; `EXTRA_PROCESS_TEXT`, read-only flag) | Feasible, no permission. Shown by apps that support the floating selection toolbar (most do, not all) | Yes |
+| Share text to Quick Lookup | Activity with `ACTION_SEND`, `text/plain` | Works (spike S6), but chat apps on the test phone offer no system share of message text | Yes, not promoted |
+| Selection-menu entry | Activity with `ACTION_PROCESS_TEXT` (exists since API 23; `EXTRA_PROCESS_TEXT`, read-only flag) | **Verified in [spike S6](../spikes/s6-android-intake.md)**: works in Samsung Internet, 263 to 313 ms to the entry, no permission. Not offered by Adobe Reader, which uses its own menu | Yes |
 | Deep links | `quicklookup://lookup?q=...&lang=...` custom scheme intent filter | Feasible | Yes (P1) |
-| Quick Settings tile | `TileService` opens the app; reads the clipboard only after the app has focus | Feasible. Android 10 and later restrict background clipboard reads to the focused app or default keyboard (platform behavior, verify on device in spike S6) | P1 |
+| Quick Settings tile | `TileService` opens the app; reads the clipboard only after the app has focus | **Verified in spike S6** on Android 12: clipboard read allowed once the activity has focus, 190 to 229 ms warm. The fallback for apps without the menu entry | P1 (cheap; consider P0 as the PDF fallback) |
 | Clipboard lookup | Read the clipboard when the app is in the foreground | Feasible, foreground only; Android 12+ shows a "pasted from clipboard" toast | Yes, on user action only |
 | Floating bubble / overlay | `SYSTEM_ALERT_WINDOW` | Restricted: special permission the user grants in settings; Google Play policy lists it as a special permission users must be directed to the system settings page for (Verified wording, Play "Permissions and APIs that Access Sensitive Information") and expects it to be core, disclosed functionality. Also battery and background-service cost | **No** |
 | Accessibility service to read screen text | `AccessibilityService` | Unsuitable: heavy Play policy scrutiny, privacy risk, review friction | No |

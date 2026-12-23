@@ -22,12 +22,12 @@ Inputs are measurements already taken: LKP's device benchmark (Galaxy Note10+) a
 | P-02 | Unscoped search | p95 ≤ 250 ms, results labeled by language, debounced 120 ms, never blocks typing | Provisional: probe p95 was 210 ms |
 | P-03 | Token lookup (`lookupToken`) | p95 ≤ 50 ms | From LKP target; German currently at the edge |
 | P-04 | Windows hotkey to painted popup with content, app already resident | p95 ≤ 300 ms (includes selection capture) | Met in spike S1: p95 175 ms (Notepad, 200 trials), 163 ms (Edge, 60 trials) |
-| P-05 | Android share to entry visible, warm process | p95 ≤ 500 ms; cold process ≤ 2 s | Provisional, spike S6 |
+| P-05 | Android share to entry visible, warm process | p95 ≤ 500 ms; cold process ≤ 2 s | Met in spike S6: warm 11 to 160 ms; cold first frame 465 to 543 ms and entry about 0.3 s after `onCreate` |
 | P-06 | Start after first-run preparation | Interactive within 3 s | Probe: 2.8 s on desktop; phone 1.1 to 1.4 s (LKP) |
 | P-07 | First-run preparation | Progress shown; ≤ 60 s on the reference phone for the packs installed; never blocks the user from leaving | LKP: 45 s phone for all 16 packs. Smaller installs shorter |
 | P-08 | Windows resident idle memory (tray, popup hidden, packs open) | ≤ 250 MB working set | Met in spike S1: 110 to 160 MB with 16 packs open |
 | P-09 | Windows memory after 8 h and 500 lookups | Growth ≤ 30 MB from the first hour | Provisional |
-| P-10 | Android memory during use | ≤ 300 MB PSS | Provisional |
+| P-10 | Android memory during use | ≤ 300 MB PSS | Spike S6: 118 MB PSS with 4 core packs |
 | P-11 | Windows idle CPU | ≤ 0.5 % average, no wake-ups when idle except OS messages | Spike S1: 0 % over 60 s |
 | P-12 | Android background cost | No services, no wake locks, no network, no alarms | Absolute |
 | P-13 | Download size without packs | Android base ≤ 40 MB; MSIX code ≤ 60 MB | Provisional (universal APK was 46 MB before ABI splitting) |
