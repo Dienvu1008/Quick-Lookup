@@ -74,3 +74,6 @@ app.*.map.json
 migrate_working_dir/
 *.ipr
 *.iws
+
+# Android asset packs are filled from a dataset release, never committed
+android/*/src/main/assets/

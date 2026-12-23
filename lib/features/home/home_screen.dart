@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/datasets/language_rules.dart';
 import '../../core/providers.dart';
 import '../../core/sdk/lookup_gateway.dart';
 import '../../core/sdk/outcome.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../datasets/languages_screen.dart';
 
-/// Phase 01 step 1 placeholder: shows whether the dictionary opened.
-/// Replaced by the search screen in step 3.
+/// Phase 01 placeholder: shows whether the dictionary opened, its problems
+/// with a repair action, and a pronunciation check. Replaced by the search
+/// screen in step 3.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -15,23 +18,74 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final gateway = ref.watch(gatewayProvider);
+    // A language was installed or removed: rebuild the pack view and reopen.
+    ref.listen(languageStatesProvider, (prev, next) {
+      final before = prev?.value;
+      final after = next.value;
+      if (before != null &&
+          after != null &&
+          LanguageRules.installedSetChanged(before, after)) {
+        ref.invalidate(appPathsProvider);
+      }
+    });
+    final canManage =
+        ref.watch(packDeliveryProvider).value?.canManageLanguages ?? false;
+    void openLanguages() => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const LanguagesScreen()));
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle)),
+      appBar: AppBar(
+        title: Text(l.appTitle),
+        actions: [
+          if (canManage)
+            TextButton.icon(
+              key: const Key('open-languages'),
+              icon: const Icon(Icons.translate),
+              label: Text(l.languagesButton),
+              onPressed: openLanguages,
+            ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: gateway.when(
           loading: () => _Preparing(l: l),
           error: (e, _) => _Problem(
             text: l.dictionaryFailed,
-            onRetry: () => ref.invalidate(gatewayProvider),
+            onRetry: () => ref.invalidate(appPathsProvider),
             l: l,
           ),
           data: (outcome) => switch (outcome) {
-            Ready(:final value) => _StatusView(gateway: value, l: l),
-            Unavailable() => _Problem(text: l.noDictionaryInstalled, l: l),
+            Ready(:final value) => _StatusView(
+              gateway: value,
+              l: l,
+              canRepair: canManage,
+              onRepair: () async {
+                final delivery = await ref.read(packDeliveryProvider.future);
+                final packs = LanguageRules.repairPacks(
+                  value.status.problems.map((p) => p.packId),
+                );
+                for (final p in packs) {
+                  await delivery.remove(p);
+                }
+                await delivery.install(packs);
+              },
+            ),
+            Unavailable() => _Problem(
+              text: l.noDictionaryInstalled,
+              l: l,
+              onRetry: () => ref.invalidate(appPathsProvider),
+              action: canManage
+                  ? FilledButton(
+                      key: const Key('empty-open-languages'),
+                      onPressed: openLanguages,
+                      child: Text(l.languagesButton),
+                    )
+                  : null,
+            ),
             Failed() => _Problem(
               text: l.dictionaryFailed,
-              onRetry: () => ref.invalidate(gatewayProvider),
+              onRetry: () => ref.invalidate(appPathsProvider),
               l: l,
             ),
           },
@@ -61,13 +115,19 @@ class _Preparing extends StatelessWidget {
 }
 
 class _StatusView extends StatelessWidget {
-  const _StatusView({required this.gateway, required this.l});
+  const _StatusView({
+    required this.gateway,
+    required this.l,
+    required this.canRepair,
+    required this.onRepair,
+  });
   final LookupGateway gateway;
   final AppLocalizations l;
+  final bool canRepair;
+  final Future<void> Function() onRepair;
   DictionaryStatus get status => gateway.status;
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) => ListView(
     children: [
       Text(
         l.dictionaryReady(status.packs.length),
@@ -80,10 +140,29 @@ class _StatusView extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           l.packProblemsTitle,
+          key: const Key('pack-problems'),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         for (final p in status.problems)
           Text(l.packProblem(p.packId, p.issue.name)),
+        const SizedBox(height: 8),
+        if (canRepair)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton.icon(
+              key: const Key('repair'),
+              icon: const Icon(Icons.build),
+              label: Text(l.repair),
+              onPressed: () async {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(l.repairStarted)));
+                await onRepair();
+              },
+            ),
+          )
+        else
+          Text(l.repairWindows, key: const Key('repair-windows')),
       ],
       const SizedBox(height: 24),
       _PronunciationCheck(gateway: gateway, languages: status.languages),
@@ -155,19 +234,30 @@ class _PronunciationCheckState extends State<_PronunciationCheck> {
 }
 
 class _Problem extends StatelessWidget {
-  const _Problem({required this.text, required this.l, this.onRetry});
+  const _Problem({
+    required this.text,
+    required this.l,
+    this.onRetry,
+    this.action,
+  });
   final String text;
   final AppLocalizations l;
   final VoidCallback? onRetry;
+  final Widget? action;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(text, style: Theme.of(context).textTheme.titleMedium),
-      if (onRetry != null) ...[
-        const SizedBox(height: 12),
-        FilledButton(onPressed: onRetry, child: Text(l.retry)),
-      ],
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 12,
+        children: [
+          ?action,
+          if (onRetry != null)
+            OutlinedButton(onPressed: onRetry, child: Text(l.retry)),
+        ],
+      ),
     ],
   );
 }

@@ -1,4 +1,8 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:lexicon_sdk/lexicon_sdk.dart';
+import 'package:quicklookup/core/datasets/pack_delivery.dart';
 import 'package:quicklookup/core/speech/device_voice.dart';
 
 /// A device voice engine that records calls. [available] lists the locales
@@ -34,6 +38,48 @@ final class FakeVoiceEngine implements VoiceEngine {
 
   @override
   Future<void> stop() async {}
+}
+
+/// A Play-like delivery driven by the test.
+final class FakePackDelivery implements PackDelivery {
+  FakePackDelivery({
+    required this.directory,
+    Map<String, DeliveryState>? states,
+  }) : stateMap = {...?states};
+
+  final Directory directory;
+  final Map<String, DeliveryState> stateMap;
+  final List<List<String>> installs = [];
+  final List<String> removals = [];
+  final _changes = StreamController<String>.broadcast();
+
+  void emit(String name, DeliveryState s) {
+    stateMap[name] = s;
+    _changes.add(name);
+  }
+
+  @override
+  bool get canManageLanguages => true;
+
+  @override
+  Future<Directory> preparePackDirectory(Directory dataDirectory) async =>
+      directory;
+
+  @override
+  Future<Map<String, DeliveryState>> states(List<String> assetPacks) async => {
+    for (final a in assetPacks)
+      a: stateMap[a] ?? const DeliveryState(DeliveryStatus.notInstalled),
+  };
+
+  @override
+  Future<void> install(List<String> assetPacks) async =>
+      installs.add(assetPacks);
+
+  @override
+  Future<void> remove(String assetPack) async => removals.add(assetPack);
+
+  @override
+  Stream<String> get changes => _changes.stream;
 }
 
 /// Records the clips the SDK asks the app to play.

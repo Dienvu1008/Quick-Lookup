@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app_info.dart';
+import 'datasets/pack_delivery.dart';
 import 'logging/app_logger.dart';
 import 'sdk/lookup_gateway.dart';
 import 'sdk/outcome.dart';
@@ -10,24 +12,46 @@ import 'speech/clip_player.dart';
 import 'speech/device_voice.dart';
 import 'storage/app_paths.dart';
 
-/// Overridden in tests with sample-pack paths.
-final appPathsProvider = FutureProvider<AppPaths>((ref) => AppPaths.resolve());
+/// Development override: `--dart-define=QL_PACK_DIR=...`.
+const _packDirOverride = String.fromEnvironment('QL_PACK_DIR');
+
+/// How packs reach the device: Play Asset Delivery on Android, the install
+/// folder on Windows (ADR 0004).
+final packDeliveryProvider = FutureProvider<PackDelivery>((ref) async {
+  if (_packDirOverride.isNotEmpty) {
+    return BundledPackDelivery(Directory(_packDirOverride));
+  }
+  if (Platform.isAndroid) {
+    return PlayAssetPackDelivery(
+      catalogJson: await rootBundle.loadString('assets/catalog/catalog.json'),
+    );
+  }
+  final sep = Platform.pathSeparator;
+  return BundledPackDelivery(
+    Directory('${File(Platform.resolvedExecutable).parent.path}${sep}packs'),
+  );
+});
+
+/// Overridden in tests with sample-pack paths. Invalidate it after a
+/// language is installed or removed: it rebuilds the pack view and the
+/// gateway reopens.
+final appPathsProvider = FutureProvider<AppPaths>(
+  (ref) async => AppPaths.resolve(await ref.watch(packDeliveryProvider.future)),
+);
 
 final loggerProvider = FutureProvider<AppLogger>((ref) async {
-  final paths = await ref.watch(appPathsProvider.future);
+  final data = (await ref.watch(appPathsProvider.future)).dataDirectory;
   final sep = Platform.pathSeparator;
-  return AppLogger(
-    file: File('${paths.dataDirectory.path}${sep}logs${sep}app.log'),
-  );
+  return AppLogger(file: File('${data.path}${sep}logs${sep}app.log'));
 });
 
 /// Speech parts; overridden in widget tests, where the platform plugins
 /// (flutter_tts, audioplayers) are not available.
 final speechSetupProvider = FutureProvider<SpeechSetup?>((ref) async {
-  final paths = await ref.watch(appPathsProvider.future);
+  final data = (await ref.watch(appPathsProvider.future)).dataDirectory;
   final sep = Platform.pathSeparator;
   final clips = ClipPlayer(
-    cacheDirectory: Directory('${paths.dataDirectory.path}${sep}audio_cache'),
+    cacheDirectory: Directory('${data.path}${sep}audio_cache'),
   );
   ref.onDispose(clips.dispose);
   return SpeechSetup(
@@ -52,4 +76,16 @@ final gatewayProvider = FutureProvider<Outcome<LookupGateway>>((ref) async {
     ref.onDispose(value.close);
   }
   return outcome;
+});
+
+/// States of every dictionary asset pack, refreshed on each change event.
+final languageStatesProvider = StreamProvider<Map<String, DeliveryState>>((
+  ref,
+) async* {
+  final delivery = await ref.watch(packDeliveryProvider.future);
+  final packs = PlayAssetPackDelivery.allAssetPacks;
+  yield await delivery.states(packs);
+  await for (final _ in delivery.changes) {
+    yield await delivery.states(packs);
+  }
 });

@@ -35,3 +35,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    # catalog.json of the shipped dataset release (sizes, SHA-256, sources).
+    - assets/catalog/

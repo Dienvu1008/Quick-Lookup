@@ -24,3 +24,10 @@ plugins {
 }
 
 include(":app")
+// Dictionary asset packs (Play Asset Delivery). Built into the bundle only when
+// the Gradle property ql.assetPacks lists them, e.g.
+//   flutter build appbundle -Pql.assetPacks=lang_en,lang_vi,audio_en
+// so normal and CI builds stay small and need no dataset.
+val qlAssetPacks = (providers.gradleProperty("ql.assetPacks").orNull ?: "")
+    .split(",").map { it.trim() }.filter { it.isNotEmpty() }
+for (pack in qlAssetPacks) include(":$pack")
