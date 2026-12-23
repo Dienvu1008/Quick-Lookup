@@ -1,6 +1,6 @@
 # Spike S5 (with part of S4): full-trust MSIX with the real packs, WACK, install into WindowsApps
 
-Date: 2026-12-22. Status: **local part passed. The Partner Center certification step is pending** until the owner provides the product identity.
+Date: 2026-12-22. Status: **passed.** WACK passed locally and Partner Center **validated** the uploaded package (2026-12-23). Full certification is deliberately deferred to an early Phase 01 build.
 Code: [`experiments/popup-spike/msix`](../../experiments/popup-spike/msix/).
 
 ## 1. Question
@@ -56,6 +56,12 @@ The package was signed with a self-signed test certificate (`CN=QuickLookupSpike
 ### Repack with the Partner Center identity (2026-12-23)
 
 The same layout was repacked with `inV.QuickLookupDictionary` / `CN=6EEFC71B-DF39-4D0E-91FB-8C7C92F84485` / `Điền Vũ`, version `1.0.0.0` ([identity and notes](../distribution/microsoft-store-certification-notes.md)). Two files: an unsigned `.msix` for upload (1,431 MB, makeappx 223 s) and a copy signed with a local test certificate that has the same subject. WACK on the signed copy: **OVERALL PASS**, 22 of 24, the same two optional false positives (489 s). The test certificate was trusted only during the run and removed afterwards.
+
+### Partner Center upload (2026-12-23, done by the owner)
+
+`QuickLookupDictionary_1.0.0.0_x64_store.msix` (1,431 MB, unsigned) was uploaded to submission 1 in the browser. Status: **Validated** (Packages: Complete). Submission options: Complete, set not to publish automatically. Not submitted for certification. Still "Not started": Pricing and availability, Properties, Age ratings, Store listings. The page also showed that IARC has updated its age-rating questionnaire.
+
+Finding: the submission lists "Languages supported in packages" from the manifest `<Resources>`. The spike declares only `en-us`. To have a Vietnamese Store listing, the Phase 01 manifest must also declare `vi-vn` (Flutter's `msix` tooling or the hand-written manifest).
 
 ## 5. Findings
 
