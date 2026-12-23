@@ -27,4 +27,5 @@ The scripts take over the keyboard and mouse while they run and have machine-spe
 | `windows/runner/flutter_window.cpp`, `.h` | Popup window styles, hotkey, selection capture, placement, focus handling, timing channel |
 | `lib/main.dart` | Opens the real packs, looks up the captured text, renders the card, reports paint timing |
 | `s1_test.ps1` | One automated run against Notepad or Edge |
+| `msix/` | Spike S5: manifest, layout and pack script, signing with a test certificate, elevated WACK and install script ([results](../../docs/spikes/s5-msix.md)) |
 | `run_s1.ps1`, `run_all.ps1` | Wrappers that restart the app, set the variant and collect logs |

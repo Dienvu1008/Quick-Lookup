@@ -64,8 +64,12 @@ Future<Entry> lookup(String text) async {
 }
 
 Future<void> openSdk() async {
-  final dir = Platform.environment['QL_PACK_DIR'] ?? r'C:\Users\Dienv\lkp-data\packs-2026.12.18';
+  // Packaged: packs/ next to the executable (read-only install folder).
+  final beside = '${File(Platform.resolvedExecutable).parent.path}\\packs';
+  final dir = Platform.environment['QL_PACK_DIR'] ??
+      (Directory(beside).existsSync() ? beside : r'C:\Users\Dienv\lkp-data\packs-2026.12.18');
   final tmp = Directory.systemTemp.path;
+  nlog('exe ${Platform.resolvedExecutable}; pack dir $dir; temp $tmp');
   final sw = Stopwatch()..start();
   final r = await LexiconSdkBuilder().openBundledPacks(
     directory: Directory(dir),

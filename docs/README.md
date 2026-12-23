@@ -26,6 +26,7 @@ Recommendation, Open (needs a decision or a spike).
 - [Phase 01 implementation plan](planning/phase-01-implementation-plan.md)
 - [Spikes S3 and S7: Play Asset Delivery and audio on Android](spikes/s3-s7-android.md)
 - [Spike S1: Windows popup lookup window](spikes/s1-windows-popup.md)
+- [Spike S5: full-trust MSIX, WACK and WindowsApps install](spikes/s5-msix.md)
 
 ## Engineering
 
@@ -40,6 +41,7 @@ Recommendation, Open (needs a decision or a spike).
 
 - [Google Play readiness](distribution/google-play-readiness.md)
 - [Microsoft Store readiness](distribution/microsoft-store-readiness.md)
+- [Microsoft Store identity and certification notes](distribution/microsoft-store-certification-notes.md)
 - [Licensing and attribution](distribution/licensing-and-attribution.md)
 
 ## Decisions

@@ -38,13 +38,14 @@ MSIX also confines installation and removal (no stray files) but runs desktop ap
 
 | Item | Status |
 |---|---|
-| Partner Center individual account (identity verified) | To do. Start early: verification needs ID and selfie |
-| Name reservation | To do (OQ-5) |
-| MSIX built from release CI, WACK clean | To do |
-| `runFullTrust` justification text and test notes for certification | To do |
+| Partner Center account | Done (owner, 2026-12-23) |
+| Name reservation | Done: identity `inV.QuickLookupDictionary`, see [identity and notes](microsoft-store-certification-notes.md) |
+| Upload validation in Partner Center | Done 2026-12-23: spike package **Validated** in submission 1 (draft, not submitted) |
+| MSIX built from release CI, WACK clean | WACK PASS on a hand-built package with all 16 packs (spike S5, 2026-12-22); two optional false positives to explain. CI build to do |
+| `runFullTrust` justification text and test notes for certification | Draft in [certification notes](microsoft-store-certification-notes.md) |
 | Age rating questionnaire (IARC) | To do (*Unverified*: standard Store flow) |
 | Privacy policy URL (required when the app accesses personal data or the network; provide anyway) | To do |
-| Listing: description, screenshots (at least one), icons and logos, search keywords, support URL | To do |
+| Listing: description, screenshots (at least one), icons and logos, search keywords, support URL | To do. Each listing language must be declared in the package manifest `<Resources>` (spike declared only en-us; add vi-vn) |
 | Notes for certification | To do: explain hotkey, tray, simulated copy, and that nothing is sent over the network |
 | Pricing and availability | Free (owner decision OQ-8 if paid) |
 | Third-party notices and Credits screen | To do |
