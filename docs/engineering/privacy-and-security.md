@@ -19,7 +19,7 @@ This document is the engineering basis for the privacy policy and the store decl
 
 | Platform | Phase 01 | Not requested |
 |---|---|---|
-| Android | None beyond defaults. Intent filters for `SEND` and `PROCESS_TEXT`. Play Asset Delivery may require network access performed by the Play Store, not by the app (verify in spike S3 whether the library needs `INTERNET`) | Overlay, accessibility, storage-wide access, notifications, background location, contacts, microphone, camera, `QUERY_ALL_PACKAGES` |
+| Android | None beyond defaults. Intent filters for `SEND` and `PROCESS_TEXT`. Play Asset Delivery: spike S3 showed the library does **not** add `INTERNET`, but adds `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `WAKE_LOCK`, `ACCESS_NETWORK_STATE` and `RECEIVE_BOOT_COMPLETED`; removal is to be tested | Overlay, accessibility, storage-wide access, notifications, background location, contacts, microphone, camera, `QUERY_ALL_PACKAGES` |
 | Windows | Full-trust desktop app for hotkey, tray and input synthesis (`runFullTrust`, to be confirmed in spike S5) | Network capabilities, broad file system access, microphone |
 
 A CI step audits the merged Android manifest and the MSIX manifest against these lists.
