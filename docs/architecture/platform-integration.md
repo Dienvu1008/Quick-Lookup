@@ -19,7 +19,7 @@ knowledge and must be proved by the named spike before it is promised in a store
 | Feature | Mechanism | Feasibility | Notes |
 |---|---|---|---|
 | Global hotkey | `RegisterHotKey` on a message-only or hidden window | Feasible, reliable, no hook | Pick a default that rarely conflicts (for example `Ctrl+Alt+D`), allow rebinding, report registration failure |
-| Floating popup, always on top, no taskbar button | Win32 extended styles (`WS_EX_TOPMOST`, `WS_EX_TOOLWINDOW`, optionally `WS_EX_NOACTIVATE`) on the Flutter window, changed at runtime | Feasible in one Flutter window; **spike S1** measures time-to-visible and focus behavior | Multi-window support in Flutter changes over time; re-check at implementation |
+| Floating popup, always on top, no taskbar button | `WS_POPUP` with `WS_EX_TOPMOST` and `WS_EX_TOOLWINDOW` on the Flutter window, kept shown and parked off-screen between lookups | **Verified in spike S1** ([results](../spikes/s1-windows-popup.md)): content p95 175 ms, focus 200/200 | Foreground lock needs a retry with an injected unassigned key |
 | Position at cursor, clamp to monitor work area, per-monitor DPI | `GetCursorPos`, `MonitorFromPoint`, `GetDpiForMonitor` | Feasible | Remember size per monitor |
 | Get selected text | (1) UI Automation `TextPattern` selection; (2) simulate `Ctrl+C` with `SendInput`, read clipboard, restore previous clipboard; (3) fall back to current clipboard text | (1) works in many native and some browser/Office controls, not all; (2) works nearly everywhere but touches the clipboard; (3) always works | See privacy below |
 | Clipboard lookup | Read clipboard on hotkey | Feasible | No background clipboard monitoring by default |
