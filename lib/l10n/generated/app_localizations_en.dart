@@ -66,4 +66,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pronunciationFailed => 'Pronunciation is not available.';
+
+  @override
+  String get languagesButton => 'Languages';
+
+  @override
+  String get languagesTitle => 'Dictionary languages';
+
+  @override
+  String languageName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'en': 'English',
+      'vi': 'Vietnamese',
+      'de': 'German',
+      'zh': 'Chinese',
+      'other': '$code',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get stateInstalled => 'Installed';
+
+  @override
+  String get stateNotInstalled => 'Not installed';
+
+  @override
+  String stateDownloading(int percent) {
+    return 'Downloading $percent%';
+  }
+
+  @override
+  String get statePending => 'Waiting to download';
+
+  @override
+  String get stateWaitingForWifi => 'Waiting for Wi-Fi';
+
+  @override
+  String get stateNeedsConfirmation => 'Needs your confirmation in Google Play';
+
+  @override
+  String get stateFailed => 'Download failed';
+
+  @override
+  String get stateUnknown => 'Status unknown';
+
+  @override
+  String get install => 'Install';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get audioLabel => 'Recordings';
+
+  @override
+  String get englishNeeded =>
+      'German and Chinese show Vietnamese meanings through English, so English is installed with them.';
+
+  @override
+  String englishInUse(String languages) {
+    return 'English is needed by $languages. Remove those first.';
+  }
+
+  @override
+  String get languagesNotManaged =>
+      'All languages are included in this version of the app.';
+
+  @override
+  String get repair => 'Repair';
+
+  @override
+  String get repairStarted => 'Downloading the affected files again…';
+
+  @override
+  String get repairWindows =>
+      'Repair the app in Windows Settings: Apps, Installed apps, Quick Lookup Dictionary, Advanced options, Repair.';
+
+  @override
+  String get stateNotInBuild => 'Not included in this build';
+
+  @override
+  String get downloadFailed =>
+      'The download could not start. Check the connection and try again.';
 }

@@ -187,6 +187,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pronunciation is not available.'**
   String get pronunciationFailed;
+
+  /// No description provided for @languagesButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get languagesButton;
+
+  /// No description provided for @languagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictionary languages'**
+  String get languagesTitle;
+
+  /// No description provided for @languageName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, en{English} vi{Vietnamese} de{German} zh{Chinese} other{{code}}}'**
+  String languageName(String code);
+
+  /// No description provided for @stateInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get stateInstalled;
+
+  /// No description provided for @stateNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not installed'**
+  String get stateNotInstalled;
+
+  /// No description provided for @stateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {percent}%'**
+  String stateDownloading(int percent);
+
+  /// No description provided for @statePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to download'**
+  String get statePending;
+
+  /// No description provided for @stateWaitingForWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi'**
+  String get stateWaitingForWifi;
+
+  /// No description provided for @stateNeedsConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs your confirmation in Google Play'**
+  String get stateNeedsConfirmation;
+
+  /// No description provided for @stateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get stateFailed;
+
+  /// No description provided for @stateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Status unknown'**
+  String get stateUnknown;
+
+  /// No description provided for @install.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get install;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @audioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings'**
+  String get audioLabel;
+
+  /// No description provided for @englishNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'German and Chinese show Vietnamese meanings through English, so English is installed with them.'**
+  String get englishNeeded;
+
+  /// No description provided for @englishInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'English is needed by {languages}. Remove those first.'**
+  String englishInUse(String languages);
+
+  /// No description provided for @languagesNotManaged.
+  ///
+  /// In en, this message translates to:
+  /// **'All languages are included in this version of the app.'**
+  String get languagesNotManaged;
+
+  /// No description provided for @repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get repair;
+
+  /// No description provided for @repairStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the affected files again…'**
+  String get repairStarted;
+
+  /// No description provided for @repairWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair the app in Windows Settings: Apps, Installed apps, Quick Lookup Dictionary, Advanced options, Repair.'**
+  String get repairWindows;
+
+  /// No description provided for @stateNotInBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included in this build'**
+  String get stateNotInBuild;
+
+  /// No description provided for @downloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The download could not start. Check the connection and try again.'**
+  String get downloadFailed;
 }
 
 class _AppLocalizationsDelegate

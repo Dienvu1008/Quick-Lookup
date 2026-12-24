@@ -28,6 +28,7 @@ Recommendation, Open (needs a decision or a spike).
 - [Spike S1: Windows popup lookup window](spikes/s1-windows-popup.md)
 - [Spike S5: full-trust MSIX, WACK and WindowsApps install](spikes/s5-msix.md)
 - [Spike S6: Android intake (selection menu, share, deep link, tile)](spikes/s6-android-intake.md)
+- [Phase 01 step 2: dataset delivery on Android (device record)](verification/phase-01-step-2-android.md)
 
 ## Engineering
 

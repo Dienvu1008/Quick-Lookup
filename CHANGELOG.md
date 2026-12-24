@@ -7,6 +7,7 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Phase 01 step 2b: dataset delivery on Android (Play Asset Delivery asset packs, a linked pack directory, automatic request of fast-follow packs, a language manager with English installed alongside German and Chinese, Repair for damaged packs); verified on a phone in local-testing mode.
 - Phase 01 step 2a: pronunciation (recordings of audio packs first, then the device voice; a missing voice is reported), local diagnostic log without user text, and a temporary pronunciation check on the status screen.
 - Phase 01 step 1: Flutter application `com.dienvu1008.quicklookup` (Android, Windows) with Riverpod, English and Vietnamese UI strings, an SDK gateway that opens the bundled packs and reports pack problems, and a status screen.
 - `tool/check_boundaries.dart`: fails on imports of LKP internal packages, Drift or sqlite3, and on SDK imports outside `lib/core/`.

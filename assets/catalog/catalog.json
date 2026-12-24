@@ -1,0 +1,838 @@
+{
+  "catalogVersion": 1,
+  "sourceRelease": "2026.12.18",
+  "packs": [
+    {
+      "packId": "de-core",
+      "version": "2026.12.18",
+      "language": "de",
+      "tier": "core",
+      "dependsOn": [],
+      "file": "knowledge_de-core_2026.12.18.sqlite",
+      "size": 309923840,
+      "sha256": "a75b7c00341ae70711f3eaeeaaada8d04fcc32f3683413825253bd1195e9e083",
+      "counts": {
+        "exampleLink": 144741,
+        "exampleSentence": 230973,
+        "exampleTranslation": 161779,
+        "idRemap": 0,
+        "language": 4,
+        "lexeme": 23412,
+        "lexemeForm": 194439,
+        "pronunciation": 46884,
+        "sourceRecord": 431520,
+        "translation": 44563,
+        "wordRelation": 0,
+        "wordSense": 85688
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-SA-4.0",
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "kind": "wordfreq",
+          "files": [
+            "large_de.msgpack.gz"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq). Word frequency data licensed under CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "dib_deck.txt"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "Vocabulary of Deutsch im Blick (2nd edition, 2017) by Zsuzsanna Abrams, COERLL, University of Texas at Austin (https://coerll.utexas.edu/dib/), CC BY 4.0; deck by ghrgriner (https://github.com/ghrgriner/deutsch-im-blick), CC BY-SA 4.0."
+        },
+        {
+          "kind": "tatoeba",
+          "files": [
+            "deu_sentences_detailed.tsv"
+          ],
+          "license": "CC-BY-2.0-FR",
+          "attribution": "Sentences from Tatoeba (https://tatoeba.org), CC BY 2.0 FR."
+        }
+      ]
+    },
+    {
+      "packId": "de-ext",
+      "version": "2026.12.18",
+      "language": "de",
+      "tier": "ext",
+      "dependsOn": [
+        "de-core"
+      ],
+      "file": "knowledge_de-ext_2026.12.18.sqlite",
+      "size": 482029568,
+      "sha256": "fc257fdefbb5ff7cd6eed6c3b1d958895495de545d67ea9440c27caa88023a58",
+      "counts": {
+        "exampleLink": 55419,
+        "exampleSentence": 243150,
+        "exampleTranslation": 54495,
+        "idRemap": 0,
+        "language": 4,
+        "lexeme": 85478,
+        "lexemeForm": 404062,
+        "pronunciation": 113265,
+        "sourceRecord": 659534,
+        "translation": 59159,
+        "wordRelation": 0,
+        "wordSense": 158482
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-SA-4.0",
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "kind": "wordfreq",
+          "files": [
+            "large_de.msgpack.gz"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq). Word frequency data licensed under CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "dib_deck.txt"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "Vocabulary of Deutsch im Blick (2nd edition, 2017) by Zsuzsanna Abrams, COERLL, University of Texas at Austin (https://coerll.utexas.edu/dib/), CC BY 4.0; deck by ghrgriner (https://github.com/ghrgriner/deutsch-im-blick), CC BY-SA 4.0."
+        },
+        {
+          "kind": "tatoeba",
+          "files": [
+            "deu_sentences_detailed.tsv"
+          ],
+          "license": "CC-BY-2.0-FR",
+          "attribution": "Sentences from Tatoeba (https://tatoeba.org), CC BY 2.0 FR."
+        }
+      ]
+    },
+    {
+      "packId": "en-core",
+      "version": "2026.12.18",
+      "language": "en",
+      "tier": "core",
+      "dependsOn": [],
+      "file": "knowledge_en-core_2026.12.18.sqlite",
+      "size": 432648192,
+      "sha256": "9d9c532aee5367f2c14329deab82dfa31fe967429d96bbadf13a0f7b276d1aba",
+      "counts": {
+        "exampleLink": 189136,
+        "exampleSentence": 293980,
+        "exampleTranslation": 188959,
+        "idRemap": 0,
+        "language": 4,
+        "lexeme": 33404,
+        "lexemeForm": 80272,
+        "pronunciation": 84255,
+        "sourceRecord": 671989,
+        "translation": 101472,
+        "wordRelation": 0,
+        "wordSense": 158878
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-SA-4.0",
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "kind": "wordfreq",
+          "files": [
+            "large_en.msgpack.gz"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq). Word frequency data licensed under CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "NGSL_1.2.csv"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "New General Service List (NGSL) by Browne, C., Culligan, B. and Phillips, J. (https://www.newgeneralservicelist.com), CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "NAWL_1.2.csv"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "New Academic Word List (NAWL) by Browne, C., Culligan, B. and Phillips, J. (https://www.newgeneralservicelist.com), CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "TSL_1.2.csv"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "TOEIC Service List (TSL) by Browne, C. and Culligan, B. (https://www.newgeneralservicelist.com), CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "BSL_1.2.csv"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "Business Service List (BSL) by Browne, C. and Culligan, B. (https://www.newgeneralservicelist.com), CC BY-SA 4.0."
+        },
+        {
+          "kind": "tatoeba",
+          "files": [
+            "eng_sentences_detailed.tsv"
+          ],
+          "license": "CC-BY-2.0-FR",
+          "attribution": "Sentences from Tatoeba (https://tatoeba.org), CC BY 2.0 FR."
+        }
+      ]
+    },
+    {
+      "packId": "en-ext",
+      "version": "2026.12.18",
+      "language": "en",
+      "tier": "ext",
+      "dependsOn": [
+        "en-core"
+      ],
+      "file": "knowledge_en-ext_2026.12.18.sqlite",
+      "size": 458825728,
+      "sha256": "e554916bddfbae691de51727a02e59be53a8ebc668350d102a63f76e8817c235",
+      "counts": {
+        "exampleLink": 76721,
+        "exampleSentence": 201881,
+        "exampleTranslation": 71034,
+        "idRemap": 0,
+        "language": 4,
+        "lexeme": 98924,
+        "lexemeForm": 144217,
+        "pronunciation": 68513,
+        "sourceRecord": 682267,
+        "translation": 92035,
+        "wordRelation": 0,
+        "wordSense": 220914
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-SA-4.0",
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "kind": "wordfreq",
+          "files": [
+            "large_en.msgpack.gz"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq). Word frequency data licensed under CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "NGSL_1.2.csv"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "New General Service List (NGSL) by Browne, C., Culligan, B. and Phillips, J. (https://www.newgeneralservicelist.com), CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "NAWL_1.2.csv"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "New Academic Word List (NAWL) by Browne, C., Culligan, B. and Phillips, J. (https://www.newgeneralservicelist.com), CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "TSL_1.2.csv"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "TOEIC Service List (TSL) by Browne, C. and Culligan, B. (https://www.newgeneralservicelist.com), CC BY-SA 4.0."
+        },
+        {
+          "kind": "curated",
+          "files": [
+            "BSL_1.2.csv"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "Business Service List (BSL) by Browne, C. and Culligan, B. (https://www.newgeneralservicelist.com), CC BY-SA 4.0."
+        },
+        {
+          "kind": "tatoeba",
+          "files": [
+            "eng_sentences_detailed.tsv"
+          ],
+          "license": "CC-BY-2.0-FR",
+          "attribution": "Sentences from Tatoeba (https://tatoeba.org), CC BY 2.0 FR."
+        }
+      ]
+    },
+    {
+      "packId": "vi-core",
+      "version": "2026.12.18",
+      "language": "vi",
+      "tier": "core",
+      "dependsOn": [],
+      "file": "knowledge_vi-core_2026.12.18.sqlite",
+      "size": 131706880,
+      "sha256": "4c0b807aeb4475282460d2ecae28b27ac4fbd4e70470fba51973411091aee3c6",
+      "counts": {
+        "exampleLink": 30300,
+        "exampleSentence": 50190,
+        "exampleTranslation": 15666,
+        "idRemap": 0,
+        "language": 4,
+        "lexeme": 24768,
+        "lexemeForm": 4566,
+        "pronunciation": 120474,
+        "sourceRecord": 247928,
+        "translation": 4427,
+        "wordRelation": 0,
+        "wordSense": 48069
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-SA-4.0"
+      ],
+      "sources": [
+        {
+          "kind": "wordfreq-syllables",
+          "files": [
+            "small_vi.msgpack.gz"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq). Word frequency data licensed under CC BY-SA 4.0."
+        },
+        {
+          "kind": "tatoeba",
+          "files": [
+            "vie_sentences_detailed.tsv"
+          ],
+          "license": "CC-BY-2.0-FR",
+          "attribution": "Sentences from Tatoeba (https://tatoeba.org), CC BY 2.0 FR."
+        }
+      ]
+    },
+    {
+      "packId": "vi-ext",
+      "version": "2026.12.18",
+      "language": "vi",
+      "tier": "ext",
+      "dependsOn": [
+        "vi-core"
+      ],
+      "file": "knowledge_vi-ext_2026.12.18.sqlite",
+      "size": 134217728,
+      "sha256": "a888c47150abc7849aca85f372791d7fffaa84e87f203f91e3f887ff009b3d67",
+      "counts": {
+        "exampleLink": 3335,
+        "exampleSentence": 23841,
+        "exampleTranslation": 2622,
+        "idRemap": 0,
+        "language": 4,
+        "lexeme": 34305,
+        "lexemeForm": 5423,
+        "pronunciation": 150553,
+        "sourceRecord": 260083,
+        "translation": 2325,
+        "wordRelation": 0,
+        "wordSense": 49059
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-SA-4.0"
+      ],
+      "sources": [
+        {
+          "kind": "wordfreq-syllables",
+          "files": [
+            "small_vi.msgpack.gz"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq). Word frequency data licensed under CC BY-SA 4.0."
+        },
+        {
+          "kind": "tatoeba",
+          "files": [
+            "vie_sentences_detailed.tsv"
+          ],
+          "license": "CC-BY-2.0-FR",
+          "attribution": "Sentences from Tatoeba (https://tatoeba.org), CC BY 2.0 FR."
+        }
+      ]
+    },
+    {
+      "packId": "zh-core",
+      "version": "2026.12.18",
+      "language": "zh",
+      "tier": "core",
+      "dependsOn": [],
+      "file": "knowledge_zh-core_2026.12.18.sqlite",
+      "size": 175484928,
+      "sha256": "fb86d1d8683f364e275343e9b949d96f9490c5a5f7eec6fd1e2874d3eb5b77b7",
+      "counts": {
+        "exampleLink": 60707,
+        "exampleSentence": 111328,
+        "exampleTranslation": 73290,
+        "idRemap": 0,
+        "language": 4,
+        "lexeme": 21449,
+        "lexemeForm": 43172,
+        "pronunciation": 31270,
+        "sourceRecord": 294928,
+        "translation": 17257,
+        "wordFrequency": 30642,
+        "wordRelation": 0,
+        "wordSense": 113624
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-SA-4.0"
+      ],
+      "sources": [
+        {
+          "kind": "wordfreq",
+          "files": [
+            "large_zh.msgpack.gz"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq). Word frequency data licensed under CC BY-SA 4.0."
+        },
+        {
+          "kind": "tatoeba",
+          "files": [
+            "cmn_sentences_detailed.tsv"
+          ],
+          "license": "CC-BY-2.0-FR",
+          "attribution": "Sentences from Tatoeba (https://tatoeba.org), CC BY 2.0 FR."
+        }
+      ]
+    },
+    {
+      "packId": "zh-ext",
+      "version": "2026.12.18",
+      "language": "zh",
+      "tier": "ext",
+      "dependsOn": [
+        "zh-core"
+      ],
+      "file": "knowledge_zh-ext_2026.12.18.sqlite",
+      "size": 273321984,
+      "sha256": "47ddb95b21342d53463a6e07777be1687b3cbf515066d57f4c7ec4b28306ebc0",
+      "counts": {
+        "exampleLink": 12467,
+        "exampleSentence": 44882,
+        "exampleTranslation": 16127,
+        "idRemap": 0,
+        "language": 4,
+        "lexeme": 82846,
+        "lexemeForm": 147807,
+        "pronunciation": 81209,
+        "sourceRecord": 443009,
+        "translation": 18308,
+        "wordFrequency": 127104,
+        "wordRelation": 0,
+        "wordSense": 215764
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-SA-4.0"
+      ],
+      "sources": [
+        {
+          "kind": "wordfreq",
+          "files": [
+            "large_zh.msgpack.gz"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "attribution": "wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq). Word frequency data licensed under CC BY-SA 4.0."
+        },
+        {
+          "kind": "tatoeba",
+          "files": [
+            "cmn_sentences_detailed.tsv"
+          ],
+          "license": "CC-BY-2.0-FR",
+          "attribution": "Sentences from Tatoeba (https://tatoeba.org), CC BY 2.0 FR."
+        }
+      ]
+    },
+    {
+      "packId": "en-audio",
+      "version": "2026.12.18",
+      "language": "en",
+      "tier": "audio",
+      "dependsOn": [
+        "en-core"
+      ],
+      "file": "knowledge_en-audio_2026.12.18.sqlite",
+      "size": 228560896,
+      "sha256": "564dee1caf4a766e085b713203960eb06827eed6de98724fba1789a39ef663b9",
+      "counts": {
+        "audioClip": 39752,
+        "audioBytes": 181672067,
+        "lexeme": 26289,
+        "mediaAsset": 39752
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-2.5",
+        "CC-BY-3.0",
+        "CC-BY-3.0-US",
+        "CC-BY-4.0",
+        "CC-BY-SA-2.0-UK",
+        "CC-BY-SA-2.5-PL",
+        "CC-BY-SA-3.0",
+        "CC-BY-SA-4.0",
+        "CC0-1.0",
+        "PD"
+      ],
+      "sources": [
+        {
+          "kind": "audio",
+          "files": [
+            "Wikimedia Commons"
+          ],
+          "license": [
+            "CC-BY-2.0-FR",
+            "CC-BY-2.5",
+            "CC-BY-3.0",
+            "CC-BY-3.0-US",
+            "CC-BY-4.0",
+            "CC-BY-SA-2.0-UK",
+            "CC-BY-SA-2.5-PL",
+            "CC-BY-SA-3.0",
+            "CC-BY-SA-4.0",
+            "CC0-1.0",
+            "PD"
+          ],
+          "attribution": "Pronunciation recordings from Wikimedia Commons; each recording names its author and license."
+        }
+      ]
+    },
+    {
+      "packId": "vi-audio",
+      "version": "2026.12.18",
+      "language": "vi",
+      "tier": "audio",
+      "dependsOn": [
+        "vi-core"
+      ],
+      "file": "knowledge_vi-audio_2026.12.18.sqlite",
+      "size": 14454784,
+      "sha256": "47ddf243a5c961498a172199490ed8c5a4834469ffd75c94c45013fe1796b7e6",
+      "counts": {
+        "audioClip": 2658,
+        "audioBytes": 10427408,
+        "lexeme": 2392,
+        "mediaAsset": 2658
+      },
+      "licenses": [
+        "CC-BY-SA-3.0",
+        "CC-BY-SA-4.0",
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "kind": "audio",
+          "files": [
+            "Wikimedia Commons"
+          ],
+          "license": [
+            "CC-BY-SA-3.0",
+            "CC-BY-SA-4.0",
+            "CC0-1.0"
+          ],
+          "attribution": "Pronunciation recordings from Wikimedia Commons; each recording names its author and license."
+        }
+      ]
+    },
+    {
+      "packId": "de-audio",
+      "version": "2026.12.18",
+      "language": "de",
+      "tier": "audio",
+      "dependsOn": [
+        "de-core"
+      ],
+      "file": "knowledge_de-audio_2026.12.18.sqlite",
+      "size": 251256832,
+      "sha256": "16cd4176bcd5589bc025eca53f39841905c94d3d9b637620bc53dffffabfc06f",
+      "counts": {
+        "audioClip": 29728,
+        "audioBytes": 212459435,
+        "lexeme": 22269,
+        "mediaAsset": 29728
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-2.5",
+        "CC-BY-3.0",
+        "CC-BY-3.0-US",
+        "CC-BY-4.0",
+        "CC-BY-SA-2.5",
+        "CC-BY-SA-3.0",
+        "CC-BY-SA-4.0",
+        "CC0-1.0",
+        "PD"
+      ],
+      "sources": [
+        {
+          "kind": "audio",
+          "files": [
+            "Wikimedia Commons"
+          ],
+          "license": [
+            "CC-BY-2.0-FR",
+            "CC-BY-2.5",
+            "CC-BY-3.0",
+            "CC-BY-3.0-US",
+            "CC-BY-4.0",
+            "CC-BY-SA-2.5",
+            "CC-BY-SA-3.0",
+            "CC-BY-SA-4.0",
+            "CC0-1.0",
+            "PD"
+          ],
+          "attribution": "Pronunciation recordings from Wikimedia Commons; each recording names its author and license."
+        }
+      ]
+    },
+    {
+      "packId": "zh-audio",
+      "version": "2026.12.18",
+      "language": "zh",
+      "tier": "audio",
+      "dependsOn": [
+        "zh-core"
+      ],
+      "file": "knowledge_zh-audio_2026.12.18.sqlite",
+      "size": 27086848,
+      "sha256": "8dd39814873e56cf3c82286e35ae7a1d968551895e5cad66258eb37b16457b3f",
+      "counts": {
+        "audioClip": 4310,
+        "audioBytes": 22615051,
+        "lexeme": 4243,
+        "mediaAsset": 4310
+      },
+      "licenses": [
+        "CC-BY-2.0-FR",
+        "CC-BY-2.5",
+        "CC-BY-SA-3.0",
+        "CC-BY-SA-3.0-US",
+        "CC-BY-SA-4.0",
+        "CC0-1.0",
+        "PD"
+      ],
+      "sources": [
+        {
+          "kind": "audio",
+          "files": [
+            "Wikimedia Commons"
+          ],
+          "license": [
+            "CC-BY-2.0-FR",
+            "CC-BY-2.5",
+            "CC-BY-SA-3.0",
+            "CC-BY-SA-3.0-US",
+            "CC-BY-SA-4.0",
+            "CC0-1.0",
+            "PD"
+          ],
+          "attribution": "Pronunciation recordings from Wikimedia Commons; each recording names its author and license."
+        }
+      ]
+    },
+    {
+      "packId": "en-media",
+      "version": "2026.12.18",
+      "language": "en",
+      "tier": "media",
+      "dependsOn": [
+        "en-core"
+      ],
+      "file": "knowledge_en-media_2026.12.18.sqlite",
+      "size": 5840896,
+      "sha256": "21e18a121ed4690879e68f8b963de9433ea37f5e1aa5f571689844022ffae31c",
+      "counts": {
+        "illustration": 435,
+        "lexeme": 435,
+        "mediaAsset": 435,
+        "mediaBytes": 5013087
+      },
+      "licenses": [
+        "Apache-2.0",
+        "PD"
+      ],
+      "sources": [
+        {
+          "kind": "media",
+          "files": [
+            "Noto Emoji v2026-09-24-unicode18_0"
+          ],
+          "license": [
+            "Apache-2.0",
+            "PD"
+          ],
+          "attribution": "Noto Emoji by Google, Apache License 2.0 (minified); flags public domain."
+        },
+        {
+          "kind": "annotations",
+          "files": [
+            "CLDR 49.0.0",
+            "emoji-test.txt 18.0"
+          ],
+          "license": [
+            "Unicode-3.0"
+          ],
+          "attribution": "Emoji names from the Unicode CLDR Project."
+        }
+      ]
+    },
+    {
+      "packId": "vi-media",
+      "version": "2026.12.18",
+      "language": "vi",
+      "tier": "media",
+      "dependsOn": [
+        "vi-core"
+      ],
+      "file": "knowledge_vi-media_2026.12.18.sqlite",
+      "size": 4886528,
+      "sha256": "54ed6796e4af388f307ba1811d3940ec5223976a798a4d94c7ea58791a875f23",
+      "counts": {
+        "illustration": 336,
+        "lexeme": 336,
+        "mediaAsset": 336,
+        "mediaBytes": 4170725
+      },
+      "licenses": [
+        "Apache-2.0",
+        "PD"
+      ],
+      "sources": [
+        {
+          "kind": "media",
+          "files": [
+            "Noto Emoji v2026-09-24-unicode18_0"
+          ],
+          "license": [
+            "Apache-2.0",
+            "PD"
+          ],
+          "attribution": "Noto Emoji by Google, Apache License 2.0 (minified); flags public domain."
+        },
+        {
+          "kind": "annotations",
+          "files": [
+            "CLDR 49.0.0",
+            "emoji-test.txt 18.0"
+          ],
+          "license": [
+            "Unicode-3.0"
+          ],
+          "attribution": "Emoji names from the Unicode CLDR Project."
+        }
+      ]
+    },
+    {
+      "packId": "de-media",
+      "version": "2026.12.18",
+      "language": "de",
+      "tier": "media",
+      "dependsOn": [
+        "de-core"
+      ],
+      "file": "knowledge_de-media_2026.12.18.sqlite",
+      "size": 7606272,
+      "sha256": "2299c5eaccfeaba3378b2e1f04cc5ed551ea3f8f94ee7d14049a09ccc9b0fa8a",
+      "counts": {
+        "illustration": 599,
+        "lexeme": 572,
+        "mediaAsset": 579,
+        "mediaBytes": 6627343
+      },
+      "licenses": [
+        "Apache-2.0",
+        "PD"
+      ],
+      "sources": [
+        {
+          "kind": "media",
+          "files": [
+            "Noto Emoji v2026-09-24-unicode18_0"
+          ],
+          "license": [
+            "Apache-2.0",
+            "PD"
+          ],
+          "attribution": "Noto Emoji by Google, Apache License 2.0 (minified); flags public domain."
+        },
+        {
+          "kind": "annotations",
+          "files": [
+            "CLDR 49.0.0",
+            "emoji-test.txt 18.0"
+          ],
+          "license": [
+            "Unicode-3.0"
+          ],
+          "attribution": "Emoji names from the Unicode CLDR Project."
+        }
+      ]
+    },
+    {
+      "packId": "zh-media",
+      "version": "2026.12.18",
+      "language": "zh",
+      "tier": "media",
+      "dependsOn": [
+        "zh-core"
+      ],
+      "file": "knowledge_zh-media_2026.12.18.sqlite",
+      "size": 5263360,
+      "sha256": "4ed868de6c50ca9ef56f614ce5c92e1ed89a3c3230b1bacb64f0240752eed7c1",
+      "counts": {
+        "illustration": 391,
+        "lexeme": 391,
+        "mediaAsset": 391,
+        "mediaBytes": 4466160
+      },
+      "licenses": [
+        "Apache-2.0",
+        "PD"
+      ],
+      "sources": [
+        {
+          "kind": "media",
+          "files": [
+            "Noto Emoji v2026-09-24-unicode18_0"
+          ],
+          "license": [
+            "Apache-2.0",
+            "PD"
+          ],
+          "attribution": "Noto Emoji by Google, Apache License 2.0 (minified); flags public domain."
+        },
+        {
+          "kind": "annotations",
+          "files": [
+            "CLDR 49.0.0",
+            "emoji-test.txt 18.0"
+          ],
+          "license": [
+            "Unicode-3.0"
+          ],
+          "attribution": "Emoji names from the Unicode CLDR Project."
+        }
+      ]
+    }
+  ]
+}
