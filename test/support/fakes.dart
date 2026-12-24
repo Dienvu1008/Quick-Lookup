@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 import 'package:quicklookup/core/datasets/pack_delivery.dart';
+import 'package:quicklookup/core/platform/desktop.dart';
+import 'package:quicklookup/core/settings/app_settings.dart';
 import 'package:quicklookup/core/speech/device_voice.dart';
 
 /// A device voice engine that records calls. [available] lists the locales
@@ -93,4 +95,58 @@ final class FakePackDelivery implements PackDelivery {
 final class FakeClipPlayer {
   final List<AudioClip> played = [];
   Future<void> play(AudioClip clip) async => played.add(clip);
+}
+
+/// A desktop runner driven by the test.
+final class FakeDesktop implements DesktopIntegration {
+  final lookupsController = StreamController<PopupRequest>.broadcast();
+  final hiddenController = StreamController<void>.broadcast();
+  final settingsController = StreamController<void>.broadcast();
+  final List<AppSettings> configured = [];
+  final List<String> calls = [];
+  HotkeyStatus nextStatus = HotkeyStatus.ok;
+  StartupState startupState = (packaged: false, enabled: false);
+
+  @override
+  bool get isSupported => true;
+  @override
+  Stream<PopupRequest> get lookups => lookupsController.stream;
+  @override
+  Stream<void> get hidden => hiddenController.stream;
+  @override
+  Stream<void> get settingsRequests => settingsController.stream;
+
+  @override
+  Future<HotkeyStatus> configure(AppSettings s, TrayTexts tray) async {
+    configured.add(s);
+    final r = nextStatus;
+    nextStatus = HotkeyStatus.ok;
+    return r;
+  }
+
+  @override
+  Future<void> dismiss() async {
+    calls.add('dismiss');
+    hiddenController.add(null);
+  }
+
+  @override
+  Future<void> openApp() async => calls.add('openApp');
+  @override
+  Future<void> painted(int seq, {String detail = ''}) async =>
+      calls.add('painted $seq');
+  @override
+  Future<StartupState> startup() async => startupState;
+  @override
+  Future<bool> setStartup(bool enabled) async {
+    startupState = (packaged: false, enabled: enabled);
+    calls.add('startup $enabled');
+    return true;
+  }
+
+  @override
+  Future<void> quit() async => calls.add('quit');
+
+  @override
+  Future<void> log(String line) async {}
 }

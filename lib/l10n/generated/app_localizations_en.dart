@@ -420,4 +420,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreActions => 'More';
+
+  @override
+  String popupNothingSelected(String hotkey) {
+    return 'Select a word or phrase in any app, then press $hotkey.';
+  }
+
+  @override
+  String get popupFromClipboard => 'From the clipboard';
+
+  @override
+  String get popupElevated =>
+      'This window runs as administrator, so its selection cannot be read. The clipboard text is shown instead.';
+
+  @override
+  String get popupCopySkipped =>
+      'Your clipboard holds something large, so the selection was not copied. The clipboard text is shown instead.';
+
+  @override
+  String get openInApp => 'Open in Quick Lookup';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get searchInApp => 'Search in Quick Lookup';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get hotkeyTitle => 'Lookup hotkey';
+
+  @override
+  String get hotkeyKey => 'Key';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String hotkeyOk(String hotkey) {
+    return '$hotkey is ready.';
+  }
+
+  @override
+  String hotkeyInUse(String hotkey) {
+    return '$hotkey is used by another app. Choose another combination.';
+  }
+
+  @override
+  String get hotkeyInvalid => 'Choose Ctrl, Alt or Win together with a key.';
+
+  @override
+  String get captureTitle => 'Reading the selection';
+
+  @override
+  String get captureAuto => 'Automatic (recommended)';
+
+  @override
+  String get captureAutoHint =>
+      'Reads the selection through Windows accessibility. If an app does not offer it, copies the selection and then puts your clipboard back.';
+
+  @override
+  String get captureUia => 'Accessibility only';
+
+  @override
+  String get captureUiaHint =>
+      'Never touches the clipboard. Some apps do not offer their selection this way.';
+
+  @override
+  String get captureCopy => 'Copy only';
+
+  @override
+  String get captureCopyHint =>
+      'Works in most apps. The copied text can appear in Windows clipboard history.';
+
+  @override
+  String get captureClipboard => 'Clipboard only';
+
+  @override
+  String get captureClipboardHint =>
+      'Copy the text yourself, then press the hotkey.';
+
+  @override
+  String get keepInTray => 'Keep running in the notification area';
+
+  @override
+  String get keepInTrayHint =>
+      'Closing the window keeps the hotkey working. Quit from the tray icon.';
+
+  @override
+  String get startAtSignIn => 'Start at sign-in';
+
+  @override
+  String get startAtSignInHint =>
+      'Starts in the notification area when you sign in to Windows.';
+
+  @override
+  String get startupPackaged =>
+      'Turn this on in Windows Settings, Apps, Startup.';
+
+  @override
+  String get trayOpen => 'Open Quick Lookup';
+
+  @override
+  String get trayClipboard => 'Look up the clipboard';
+
+  @override
+  String get trayQuit => 'Quit';
 }

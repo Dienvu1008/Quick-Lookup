@@ -511,12 +511,16 @@ final class LookupGateway {
     final capped = clean.length > 200 ? clean.substring(0, 200) : clean;
     if (capped.isEmpty) return const Unavailable('empty');
     final languages = languageTag == null
-        ? _sdk.installedLanguages.toList()
+        ? _likelyFirst(capped, _sdk.installedLanguages.toList())
         : [?_language(languageTag)];
     if (languages.isEmpty) return const Unavailable('bad-language');
     LookupView? best;
     var bestScore = -1;
     for (final lang in languages) {
+      // The whole text is a word of this language, spelled exactly so:
+      // no other language can score higher. Stopping here saves the other
+      // languages' lookups (popup p95 in Notepad: 420 ms before, 310 after).
+      if (bestScore >= _sureScore) break;
       final tokens = (await _sdk.tokenize(capped, lang)).valueOrNull;
       if (tokens == null || tokens.isEmpty) continue;
       final t = tokens.first;
@@ -534,6 +538,45 @@ final class LookupGateway {
       }
     }
     return best == null ? const Unavailable('no-entry') : Ready(best);
+  }
+
+  /// Looks up one common word per installed language, so the first hotkey
+  /// lookup does not pay for cold pages and lazy setup (spike S1 finding 6:
+  /// the first Haus took 618 ms, later ones 60 to 130 ms).
+  Future<void> warmUp() async {
+    const words = {'en': 'house', 'de': 'Haus', 'vi': 'nhà', 'zh': '学习'};
+    for (final l in _sdk.installedLanguages) {
+      final w = words[l.language];
+      if (w != null) await lookupText(w, languageTag: l.tag);
+    }
+  }
+
+  /// Score of the whole text found as a lemma (or phrase) spelled exactly
+  /// as given; see [_score].
+  static const _sureScore = 10 + 3 * 2 + 1;
+
+  /// Orders [languages] so the likely one is tried first; the order only
+  /// saves time, every language is still tried until one is sure (R-26).
+  static List<LanguageCode> _likelyFirst(
+    String text,
+    List<LanguageCode> languages,
+  ) {
+    final guess = RegExp(r'[\u3400-\u9fff\uf900-\ufaff]').hasMatch(text)
+        ? 'zh'
+        : RegExp(
+            r'[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]',
+            caseSensitive: false,
+          ).hasMatch(text)
+        ? 'vi'
+        : RegExp('[äöüß]', caseSensitive: false).hasMatch(text)
+        ? 'de'
+        : 'en';
+    return [
+      for (final l in languages)
+        if (l.language == guess) l,
+      for (final l in languages)
+        if (l.language != guess) l,
+    ];
   }
 
   /// Ranks a language's best candidate: the whole text matched as a lemma

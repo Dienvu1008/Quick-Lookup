@@ -14,7 +14,10 @@ import '../entry/entry_screen.dart';
 
 /// Home screen: search box, language scope, suggestions and results.
 class SearchScreen extends ConsumerWidget {
-  const SearchScreen({super.key});
+  const SearchScreen({super.key, this.initialQuery});
+
+  /// Searched at once, for example from the popup's search button.
+  final String? initialQuery;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -37,6 +40,13 @@ class SearchScreen extends ConsumerWidget {
             icon: const Icon(Icons.history),
             onPressed: () => context.push('/history'),
           ),
+          if (ref.watch(desktopProvider).isSupported)
+            IconButton(
+              key: const Key('open-settings'),
+              tooltip: l.settingsTitle,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => context.push('/settings'),
+            ),
           if (canManage)
             IconButton(
               key: const Key('open-languages'),
@@ -53,17 +63,21 @@ class SearchScreen extends ConsumerWidget {
         ],
       ),
       body: DictionaryGate(
-        builder: (context, gateway) =>
-            _SearchBody(key: ValueKey(gateway), gateway: gateway),
+        builder: (context, gateway) => _SearchBody(
+          key: ValueKey((gateway, initialQuery)),
+          gateway: gateway,
+          initialQuery: initialQuery,
+        ),
       ),
     );
   }
 }
 
 class _SearchBody extends StatefulWidget {
-  const _SearchBody({super.key, required this.gateway});
+  const _SearchBody({super.key, required this.gateway, this.initialQuery});
 
   final LookupGateway gateway;
+  final String? initialQuery;
 
   @override
   State<_SearchBody> createState() => _SearchBodyState();
@@ -79,6 +93,16 @@ class _SearchBodyState extends State<_SearchBody> {
   String _query = '';
   List<SearchHit>? _hits;
   List<String> _suggestions = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    final q = widget.initialQuery;
+    if (q != null && q.isNotEmpty) {
+      _controller.text = q;
+      _run(q);
+    }
+  }
 
   @override
   void dispose() {

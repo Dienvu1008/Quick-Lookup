@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quicklookup/app.dart';
+import 'package:quicklookup/core/platform/desktop.dart';
 import 'package:quicklookup/core/providers.dart';
 import 'package:quicklookup/core/sdk/lookup_gateway.dart';
 import 'package:quicklookup/core/speech/device_voice.dart';
@@ -28,13 +29,18 @@ final class MemoryBackupFiles implements BackupFiles {
   Future<Uint8List?> open() async => stored;
 }
 
-Widget testApp(AppPaths paths, {BackupFiles? backup}) => ProviderScope(
+Widget testApp(
+  AppPaths paths, {
+  BackupFiles? backup,
+  DesktopIntegration? desktop,
+}) => ProviderScope(
   overrides: [
     appPathsProvider.overrideWith((ref) async => paths),
     speechSetupProvider.overrideWith(
       (ref) async => SpeechSetup(voice: DeviceVoice(FakeVoiceEngine())),
     ),
     if (backup != null) backupFilesProvider.overrideWithValue(backup),
+    desktopProvider.overrideWithValue(desktop ?? const NoDesktop()),
   ],
   child: const QuickLookupApp(),
 );

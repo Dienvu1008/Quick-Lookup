@@ -402,4 +402,111 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get moreActions => 'Thêm';
+
+  @override
+  String popupNothingSelected(String hotkey) {
+    return 'Chọn một từ hoặc cụm từ trong bất kỳ ứng dụng nào, rồi bấm $hotkey.';
+  }
+
+  @override
+  String get popupFromClipboard => 'Từ bộ nhớ tạm';
+
+  @override
+  String get popupElevated =>
+      'Cửa sổ này chạy với quyền quản trị nên không đọc được phần đang chọn. Đang hiện nội dung bộ nhớ tạm.';
+
+  @override
+  String get popupCopySkipped =>
+      'Bộ nhớ tạm đang chứa dữ liệu lớn nên phần đang chọn không được sao chép. Đang hiện nội dung bộ nhớ tạm.';
+
+  @override
+  String get openInApp => 'Mở trong Quick Lookup';
+
+  @override
+  String get close => 'Đóng';
+
+  @override
+  String get searchInApp => 'Tìm trong Quick Lookup';
+
+  @override
+  String get settingsTitle => 'Cài đặt';
+
+  @override
+  String get hotkeyTitle => 'Phím tắt tra từ';
+
+  @override
+  String get hotkeyKey => 'Phím';
+
+  @override
+  String get apply => 'Áp dụng';
+
+  @override
+  String hotkeyOk(String hotkey) {
+    return '$hotkey đã sẵn sàng.';
+  }
+
+  @override
+  String hotkeyInUse(String hotkey) {
+    return '$hotkey đang được ứng dụng khác dùng. Hãy chọn tổ hợp khác.';
+  }
+
+  @override
+  String get hotkeyInvalid => 'Chọn Ctrl, Alt hoặc Win cùng với một phím.';
+
+  @override
+  String get captureTitle => 'Cách đọc phần đang chọn';
+
+  @override
+  String get captureAuto => 'Tự động (khuyên dùng)';
+
+  @override
+  String get captureAutoHint =>
+      'Đọc phần đang chọn qua tính năng trợ năng của Windows. Nếu ứng dụng không hỗ trợ, sẽ sao chép phần đang chọn rồi trả lại nội dung bộ nhớ tạm của bạn.';
+
+  @override
+  String get captureUia => 'Chỉ dùng trợ năng';
+
+  @override
+  String get captureUiaHint =>
+      'Không bao giờ đụng tới bộ nhớ tạm. Một số ứng dụng không cho đọc phần đang chọn theo cách này.';
+
+  @override
+  String get captureCopy => 'Chỉ sao chép';
+
+  @override
+  String get captureCopyHint =>
+      'Chạy được với hầu hết ứng dụng. Nội dung đã sao chép có thể xuất hiện trong lịch sử bộ nhớ tạm của Windows.';
+
+  @override
+  String get captureClipboard => 'Chỉ dùng bộ nhớ tạm';
+
+  @override
+  String get captureClipboardHint => 'Tự sao chép văn bản, rồi bấm phím tắt.';
+
+  @override
+  String get keepInTray => 'Tiếp tục chạy ở khu vực thông báo';
+
+  @override
+  String get keepInTrayHint =>
+      'Đóng cửa sổ thì phím tắt vẫn hoạt động. Thoát từ biểu tượng ở khay hệ thống.';
+
+  @override
+  String get startAtSignIn => 'Khởi động khi đăng nhập';
+
+  @override
+  String get startAtSignInHint =>
+      'Chạy ở khu vực thông báo khi bạn đăng nhập Windows.';
+
+  @override
+  String get startupPackaged =>
+      'Bật trong Cài đặt Windows, Ứng dụng, Khởi động.';
+
+  @override
+  String get trayOpen => 'Mở Quick Lookup';
+
+  @override
+  String get trayClipboard => 'Tra nội dung bộ nhớ tạm';
+
+  @override
+  String get trayQuit => 'Thoát';
 }
