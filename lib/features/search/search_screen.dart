@@ -1,0 +1,265 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/providers.dart';
+import '../../core/sdk/lookup_gateway.dart';
+import '../../core/sdk/outcome.dart';
+import '../../core/sdk/views.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../common/dictionary_gate.dart';
+import '../entry/entry_screen.dart';
+
+/// Home screen: search box, language scope, suggestions and results.
+class SearchScreen extends ConsumerWidget {
+  const SearchScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final canManage =
+        ref.watch(packDeliveryProvider).value?.canManageLanguages ?? false;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l.appTitle),
+        actions: [
+          if (canManage)
+            IconButton(
+              key: const Key('open-languages'),
+              tooltip: l.languagesButton,
+              icon: const Icon(Icons.translate),
+              onPressed: () => context.push('/languages'),
+            ),
+          IconButton(
+            key: const Key('open-status'),
+            tooltip: l.statusButton,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push('/status'),
+          ),
+        ],
+      ),
+      body: DictionaryGate(
+        builder: (context, gateway) =>
+            _SearchBody(key: ValueKey(gateway), gateway: gateway),
+      ),
+    );
+  }
+}
+
+class _SearchBody extends StatefulWidget {
+  const _SearchBody({super.key, required this.gateway});
+
+  final LookupGateway gateway;
+
+  @override
+  State<_SearchBody> createState() => _SearchBodyState();
+}
+
+class _SearchBodyState extends State<_SearchBody> {
+  static const _debounce = Duration(milliseconds: 250);
+
+  final _controller = TextEditingController();
+  Timer? _timer;
+  String? _scope;
+  int _request = 0;
+  String _query = '';
+  List<SearchHit>? _hits;
+  List<String> _suggestions = const [];
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _changed(String text) {
+    _timer?.cancel();
+    _timer = Timer(_debounce, () => _run(text));
+  }
+
+  Future<void> _run(String text) async {
+    _timer?.cancel();
+    final id = ++_request;
+    final q = text.trim();
+    if (q.isEmpty) {
+      setState(() {
+        _query = '';
+        _hits = null;
+        _suggestions = const [];
+      });
+      return;
+    }
+    final g = widget.gateway;
+    final results = await Future.wait([
+      g.search(q, sourceLanguage: _scope),
+      g.autocomplete(q, sourceLanguage: _scope),
+    ]);
+    if (!mounted || id != _request) return;
+    setState(() {
+      _query = q;
+      _hits = switch (results[0]) {
+        Ready(:final value) => value as List<SearchHit>,
+        _ => const [],
+      };
+      _suggestions = switch (results[1]) {
+        Ready(:final value) => [
+          for (final s in value as List<String>)
+            if (s != q) s,
+        ],
+        _ => const [],
+      };
+    });
+  }
+
+  void _useSuggestion(String s) {
+    _controller.text = s;
+    _controller.selection = TextSelection.collapsed(offset: s.length);
+    _run(s);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final languages = widget.gateway.status.languages;
+    final hits = _hits;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: TextField(
+            key: const Key('search-field'),
+            controller: _controller,
+            autofocus: true,
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: l.searchHint,
+              prefixIcon: const Icon(Icons.search),
+              border: const OutlineInputBorder(),
+              suffixIcon: _controller.text.isEmpty
+                  ? null
+                  : IconButton(
+                      icon: const Icon(Icons.clear),
+                      onPressed: () {
+                        _controller.clear();
+                        _run('');
+                      },
+                    ),
+            ),
+            onChanged: (t) {
+              setState(() {}); // Clear button.
+              _changed(t);
+            },
+            onSubmitted: _run,
+          ),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            children: [
+              for (final code in [null, ...languages])
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    key: Key('scope-${code ?? 'all'}'),
+                    label: Text(
+                      code == null ? l.allLanguages : l.languageName(code),
+                    ),
+                    selected: _scope == code,
+                    onSelected: (_) {
+                      setState(() => _scope = code);
+                      _run(_controller.text);
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: PackProblems(gateway: widget.gateway),
+        ),
+        if (_suggestions.isNotEmpty)
+          SizedBox(
+            height: 48,
+            child: ListView(
+              key: const Key('suggestions'),
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              children: [
+                for (final s in _suggestions)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ActionChip(
+                      label: Text(s),
+                      onPressed: () => _useSuggestion(s),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        Expanded(
+          child: hits == null
+              ? const SizedBox.shrink()
+              : hits.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(l.noResults, key: const Key('no-results')),
+                )
+              : ListView.builder(
+                  itemCount: hits.length,
+                  itemBuilder: (context, i) => _HitTile(
+                    hit: hits[i],
+                    query: _query,
+                    showLanguage: _scope == null,
+                  ),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HitTile extends StatelessWidget {
+  const _HitTile({
+    required this.hit,
+    required this.query,
+    required this.showLanguage,
+  });
+
+  final SearchHit hit;
+  final String query;
+  final bool showLanguage;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return ListTile(
+      key: Key('hit-${hit.language}-${hit.headword}'),
+      title: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: hit.headword),
+            if (hit.matchedField == 'form')
+              TextSpan(
+                text: '  ${l.baseFormOf(query)}',
+                style: theme.textTheme.bodySmall,
+              ),
+          ],
+        ),
+      ),
+      subtitle: hit.gloss.isEmpty
+          ? null
+          : Text(hit.gloss, maxLines: 2, overflow: TextOverflow.ellipsis),
+      trailing: showLanguage
+          ? Text(hit.language, style: theme.textTheme.labelMedium)
+          : null,
+      onTap: () => context.push(entryPath(hit.language, hit.headword)),
+    );
+  }
+}

@@ -147,4 +147,109 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get downloadFailed =>
       'Không bắt đầu tải được. Hãy kiểm tra kết nối rồi thử lại.';
+
+  @override
+  String get searchHint => 'Tìm một từ hoặc cụm từ';
+
+  @override
+  String get allLanguages => 'Tất cả';
+
+  @override
+  String get noResults => 'Không tìm thấy mục từ nào.';
+
+  @override
+  String get suggestions => 'Gợi ý';
+
+  @override
+  String baseFormOf(String query) {
+    return 'dạng gốc của “$query”';
+  }
+
+  @override
+  String get statusButton => 'Trạng thái từ điển';
+
+  @override
+  String get pronounce => 'Phát âm';
+
+  @override
+  String get formsTitle => 'Các dạng';
+
+  @override
+  String get translationsTitle => 'Bản dịch';
+
+  @override
+  String viaEnglish(String definition) {
+    return 'qua tiếng Anh: $definition';
+  }
+
+  @override
+  String get examplesTitle => 'Ví dụ';
+
+  @override
+  String get lookUpWords => 'Tra các từ trong câu này';
+
+  @override
+  String get tapAWord => 'Chạm vào một từ hoặc cụm từ để tra.';
+
+  @override
+  String noEntryForWord(String word) {
+    return 'Không có mục từ cho “$word”.';
+  }
+
+  @override
+  String moreSenses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'thêm $count nghĩa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showDetails => 'Hiện bản dịch và ví dụ';
+
+  @override
+  String sourceLabel(String name, String license) {
+    return 'Nguồn: $name ($license)';
+  }
+
+  @override
+  String recordings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bản ghi âm',
+      zero: 'chưa có bản ghi âm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matchKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'multiword': 'cụm từ',
+      'exactLemma': 'từ',
+      'inflectedForm': 'dạng của',
+      'separableVerb': 'động từ tách',
+      'compoundPart': 'thành phần của từ ghép',
+      'characterPart': 'chữ',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get entryNotFound => 'Mục từ này không có trong các gói đã cài.';
+
+  @override
+  String get otherEntriesTitle => 'Mục từ khác';
+
+  @override
+  String get picturesTitle => 'Hình minh hoạ';
+
+  @override
+  String pictureCredit(String credit, String license) {
+    return '$credit ($license)';
+  }
 }

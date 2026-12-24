@@ -1,0 +1,4 @@
+tags:
+  # Needs a dataset release directory in QL_REAL_PACK_DIR (test/golden).
+  real-packs:
+    timeout: 5m

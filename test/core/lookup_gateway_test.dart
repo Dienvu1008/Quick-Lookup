@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quicklookup/core/sdk/lookup_gateway.dart';
+import 'package:lexicon_sdk/testing.dart' show Sample;
 import 'package:quicklookup/core/sdk/outcome.dart';
+import 'package:quicklookup/core/sdk/views.dart';
 
 import '../support/sample_packs.dart';
 
@@ -65,6 +67,72 @@ void main() {
       gw.status.packs.map((p) => p.packId),
       isNot(contains(dependent['packId'])),
     );
+  });
+
+  group('search, entry and lookup', () {
+    late LookupGateway gw;
+    setUp(() async {
+      gw =
+          (await LookupGateway.open(
+                    packDirectory: bundle.packs,
+                    dataDirectory: bundle.data,
+                    appVersion: 'test',
+                  )
+                  as Ready<LookupGateway>)
+              .value;
+    });
+    tearDown(() => gw.close());
+
+    test('search finds a headword, scoped and unscoped', () async {
+      final all = (await gw.search('house') as Ready<List<SearchHit>>).value;
+      expect(all.first.headword, 'house');
+      expect(all.first.language, 'en');
+      final vi =
+          (await gw.search('nhà', sourceLanguage: 'vi')
+                  as Ready<List<SearchHit>>)
+              .value;
+      expect(vi.map((h) => h.language).toSet(), {'vi'});
+      expect(await gw.search('   '), isA<Ready<List<SearchHit>>>());
+      expect(
+        await gw.search('x', sourceLanguage: '!!'),
+        isA<Unavailable<Object?>>(),
+      );
+    });
+
+    test('entry has definitions, translations and corpus examples', () async {
+      final e = (await gw.entry(Sample.houseLexeme) as Ready<EntryView>).value;
+      expect(e.headword, 'house');
+      expect(e.senses.single.definition, 'a building to live in');
+      expect(e.senses.single.translations.map((t) => t.text), ['nhà']);
+      expect(e.generalTranslations.map((t) => t.text), ['nhà']);
+      expect(e.examples.single.text, 'I look at the house.');
+      expect(e.examples.single.translations.single.text, 'Tôi nhìn ngôi nhà.');
+      expect(await gw.entry('no_such_id'), isA<Unavailable<Object?>>());
+    });
+
+    test('headword lists the entries of one spelling', () async {
+      final h = (await gw.headword('house', 'en') as Ready<HeadwordView>).value;
+      expect(h.entries.single.lexemeId, Sample.houseLexeme);
+      expect(await gw.headword('nothing', 'en'), isA<Unavailable<Object?>>());
+    });
+
+    test('tap-to-lookup finds the word of a token in its sentence', () async {
+      const s = 'I look at the house.';
+      final tokens =
+          (await gw.tokenize(s, 'en') as Ready<List<TokenView>>).value;
+      final look = tokens.firstWhere((t) => t.text == 'look');
+      final r =
+          (await gw.lookupToken(s, look, 'en') as Ready<LookupView>).value;
+      expect(r.candidates.first.lemma, 'look');
+      expect(r.candidates.first.firstDefinition, 'to use the eyes');
+    });
+
+    test('lookupText picks the language that has the word', () async {
+      final r = (await gw.lookupText('nhà') as Ready<LookupView>).value;
+      expect(r.language, 'vi');
+      expect(await gw.lookupText('qqqq'), isA<Unavailable<Object?>>());
+      expect(await gw.lookupText('  '), isA<Unavailable<Object?>>());
+    });
   });
 
   test('a damaged catalog is a failure, not a crash', () async {

@@ -149,4 +149,112 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get downloadFailed =>
       'The download could not start. Check the connection and try again.';
+
+  @override
+  String get searchHint => 'Search a word or phrase';
+
+  @override
+  String get allLanguages => 'All';
+
+  @override
+  String get noResults => 'No entries found.';
+
+  @override
+  String get suggestions => 'Suggestions';
+
+  @override
+  String baseFormOf(String query) {
+    return 'base form of “$query”';
+  }
+
+  @override
+  String get statusButton => 'Dictionary status';
+
+  @override
+  String get pronounce => 'Pronounce';
+
+  @override
+  String get formsTitle => 'Forms';
+
+  @override
+  String get translationsTitle => 'Translations';
+
+  @override
+  String viaEnglish(String definition) {
+    return 'via English: $definition';
+  }
+
+  @override
+  String get examplesTitle => 'Examples';
+
+  @override
+  String get lookUpWords => 'Look up words in this sentence';
+
+  @override
+  String get tapAWord => 'Tap a word or phrase to look it up.';
+
+  @override
+  String noEntryForWord(String word) {
+    return 'No entry for “$word”.';
+  }
+
+  @override
+  String moreSenses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more meanings',
+      one: '1 more meaning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showDetails => 'Show translations and examples';
+
+  @override
+  String sourceLabel(String name, String license) {
+    return 'Source: $name ($license)';
+  }
+
+  @override
+  String recordings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recordings',
+      one: '1 recording',
+      zero: 'no recording',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matchKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'multiword': 'phrase',
+      'exactLemma': 'word',
+      'inflectedForm': 'form of',
+      'separableVerb': 'separable verb',
+      'compoundPart': 'part of the compound',
+      'characterPart': 'character',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get entryNotFound =>
+      'This entry is not available in the installed packs.';
+
+  @override
+  String get otherEntriesTitle => 'Other entries';
+
+  @override
+  String get picturesTitle => 'Pictures';
+
+  @override
+  String pictureCredit(String credit, String license) {
+    return '$credit ($license)';
+  }
 }

@@ -105,3 +105,5 @@ None of these was implemented. Each needs its own task and owner approval.
 | L6 | Relation data (synonyms, antonyms, word families, collocations) in the build | `wordRelation` is 0 in every pack | Phase 02 features have no data |
 | L7 | Review contextual ranking (`relevance`) | 6 of 7 samples scored 0 | The "context-aware lookup" promise is weaker than the roadmap text implies |
 | L8 | Optional `lexicon_flutter` adapter package (TTS via `flutter_tts`, clip player) | Every Flutter consumer rewrites the same 100 lines | Duplicate code in each app. Low priority |
+| L9 | In `lookupToken`, keep the inflected-form candidate when an exact lemma also matches (`looked` -> `look`), and treat inflected phrasal verbs (`looked up`) as one token | Golden sentence 5 of A-03 ("I looked up the word in a dictionary.") misses: the adjective "looked" hides "look" | Tap-to-lookup of past tenses that are also adjectives shows the wrong word first |
+| L10 | Let `search` match inflected forms (`LexemeForm`) | Search finds `child` for "children" only because the app asks the tokenizer for base forms (`LookupGateway._formHits`) | Each app repeats this workaround |

@@ -1,0 +1,25 @@
+{
+  "_note": "Acceptance A-03. Entries with knownGap are reported but do not fail; each names the reason. In each sentence, the token must exist (multiword units stay together) and its candidates must include the expected lemma within the first 3. `kind` is the expected match kind of that candidate when given. Draft list; to be reviewed by a speaker of each language before release.",
+  "sentences": [
+    {"text": "He decided to give up smoking last year.", "lang": "en", "token": "give up", "expect": "give up"},
+    {"text": "She ran out of patience.", "lang": "en", "token": "out of", "expect": "out of"},
+    {"text": "The bank of the river was muddy.", "lang": "en", "token": "bank", "expect": "bank"},
+    {"text": "The children are playing outside.", "lang": "en", "token": "children", "expect": "child", "kind": "inflectedForm"},
+    {"text": "I looked up the word in a dictionary.", "lang": "en", "token": "looked", "expect": "look", "knownGap": "LKP: an exact lemma \"looked\" (adjective) hides the inflected-form candidate \"look\"; the inflected phrasal verb \"looked up\" is not one token. Proposed LKP task L9."},
+    {"text": "Ich rufe dich morgen an.", "lang": "de", "token": "rufe", "expect": "anrufen", "kind": "separableVerb"},
+    {"text": "Der Wohnungsschlüssel liegt auf dem Tisch.", "lang": "de", "token": "Wohnungsschlüssel", "expect": "Wohnungsschlüssel"},
+    {"text": "Die Kinder spielen im Garten.", "lang": "de", "token": "Kinder", "expect": "Kind"},
+    {"text": "Wir gehen heute ins Kino.", "lang": "de", "token": "gehen", "expect": "gehen"},
+    {"text": "Das Haus ist sehr alt.", "lang": "de", "token": "Haus", "expect": "Haus"},
+    {"text": "我今天去学校学习汉语。", "lang": "zh", "token": "学习", "expect": "学习"},
+    {"text": "我今天去学校学习汉语。", "lang": "zh", "token": "学校", "expect": "学校"},
+    {"text": "他是我的朋友。", "lang": "zh", "token": "朋友", "expect": "朋友"},
+    {"text": "你好，很高兴认识你。", "lang": "zh", "token": "你好", "expect": "你好"},
+    {"text": "我想喝水。", "lang": "zh", "token": "喝水", "expect": "喝水"},
+    {"text": "Tôi đang học tiếng Anh.", "lang": "vi", "token": "tiếng Anh", "expect": "tiếng Anh"},
+    {"text": "Tôi đang học tiếng Anh.", "lang": "vi", "token": "học", "expect": "học"},
+    {"text": "Nhà tôi ở gần trường.", "lang": "vi", "token": "Nhà tôi", "expect": "nhà tôi"},
+    {"text": "Cảm ơn bạn rất nhiều.", "lang": "vi", "token": "Cảm ơn", "expect": "cảm ơn"},
+    {"text": "Hôm nay trời rất đẹp.", "lang": "vi", "token": "đẹp", "expect": "đẹp"}
+  ]
+}
