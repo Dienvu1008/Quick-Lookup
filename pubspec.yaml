@@ -20,6 +20,8 @@ dependencies:
   go_router: ^18.2.1
   # Draws the SVG pictures of media packs. MIT.
   flutter_svg: ^2.6.0
+  # Save and open dialogs for backup files. MIT.
+  file_picker: ^13.6.3
   # Device voice (TTS fallback). MIT.
   flutter_tts: ^4.2.5
   # Plays audio-pack recordings. MIT.

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -140,6 +142,15 @@ class _LookupSheetState extends State<LookupSheet> {
                         style: theme.textTheme.labelSmall,
                       ),
                       onTap: () {
+                        unawaited(
+                          widget.gateway.userData.recordLookup(
+                            lexemeId: c.lexemeId,
+                            query: result.query,
+                            language: result.language,
+                            sentence: widget.sentence,
+                            kind: 'example',
+                          ),
+                        );
                         final router = GoRouter.of(context);
                         Navigator.of(context).pop();
                         router.push(entryPath(result.language, c.lemma));

@@ -7,7 +7,9 @@ import '../../core/sdk/lookup_gateway.dart';
 import '../../core/sdk/outcome.dart';
 import '../../core/sdk/views.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../common/dialogs.dart';
 import '../common/dictionary_gate.dart';
+import '../vocabulary/user_data_providers.dart';
 import 'lookup_sheet.dart';
 
 /// Route of the entry screen for [headword] in [language].
@@ -348,6 +350,7 @@ class _Definition extends StatelessWidget {
       children: [
         SizedBox(width: 24, child: Text('$index.')),
         Expanded(child: SelectableText(sense.definition)),
+        _SaveButton(senseId: sense.id),
       ],
     ),
   );
@@ -429,6 +432,43 @@ class _Example extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Saves or unsaves one sense.
+class _SaveButton extends ConsumerWidget {
+  const _SaveButton({required this.senseId});
+
+  final String senseId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final item = ref
+        .watch(savedItemsProvider)
+        .value
+        ?.where((i) => i.senseId == senseId)
+        .firstOrNull;
+    final saved = item != null;
+    return IconButton(
+      key: Key('save-$senseId'),
+      tooltip: saved ? l.unsaveSense : l.saveSense,
+      visualDensity: VisualDensity.compact,
+      isSelected: saved,
+      icon: const Icon(Icons.bookmark_border),
+      selectedIcon: const Icon(Icons.bookmark),
+      onPressed: () async {
+        final u = await ref.read(userDataProvider.future);
+        if (u == null) return;
+        final r = saved ? await u.remove(item.id) : await u.save(senseId);
+        ref.invalidate(savedItemsProvider);
+        if (!context.mounted) return;
+        showMessage(context, switch (r) {
+          Ready() => saved ? l.removedSnack : l.savedSnack,
+          _ => l.actionFailed,
+        });
+      },
     );
   }
 }

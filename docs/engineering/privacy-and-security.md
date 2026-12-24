@@ -8,8 +8,8 @@ This document is the engineering basis for the privacy policy and the store decl
 | Data | Where | Leaves device? | Notes |
 |---|---|---|---|
 | Dictionary packs | App storage (read-only) | No | Public data |
-| Saved items, collections, tags, notes | User Database (SQLite) in the app support directory | Only if the user exports a backup file | Notes may be personal |
-| Lookup history, with optional sentence context | User Database | Only via backup | Can be switched off and cleared; default on (owner decision OQ-8) |
+| Saved items, collections, tags, notes | User Database (SQLite) in the app support directory | When the user exports a backup file; on Android also Android Auto Backup of `user.sqlite` only (Google account backup, encrypted by the platform; rules in `android/app/src/main/res/xml/`) | Notes may be personal |
+| Lookup history, with optional sentence context | User Database | Only via a backup file or Android Auto Backup | Can be switched off and cleared; default on (owner decision OQ-8) |
 | Settings | JSON file | No | Excluded from backups by default |
 | Clipboard text and selected text | Memory only, used for one lookup | No | Not logged, not stored unless the user saves or history is on |
 | Logs | Local rotating file | Only if the user shares the diagnostic bundle | Never contains lookup text, notes or clipboard content |
@@ -38,7 +38,7 @@ A CI step audits the merged Android manifest and the MSIX manifest against these
 
 ## 4. Storage security
 
-User data is stored in the app sandbox (Android app-private storage; Windows `%LOCALAPPDATA%` of the package). No additional at-rest encryption in Phase 01; the platform's disk encryption and sandbox apply. Backup files are plain unless the user chooses a passphrase option; the export screen says so. An encrypted backup option is a Phase 02 candidate.
+User data is stored in the app sandbox (Android app-private storage; Windows `%LOCALAPPDATA%` of the package). No additional at-rest encryption in Phase 01; the platform's disk encryption and sandbox apply. Backup files are plain SQLite files; the export message says the file is not encrypted. An encrypted backup option is a Phase 02 candidate.
 
 ## 5. Supply chain
 

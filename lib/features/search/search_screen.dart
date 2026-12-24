@@ -25,6 +25,18 @@ class SearchScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.appTitle),
         actions: [
+          IconButton(
+            key: const Key('open-saved'),
+            tooltip: l.savedTitle,
+            icon: const Icon(Icons.bookmarks_outlined),
+            onPressed: () => context.push('/saved'),
+          ),
+          IconButton(
+            key: const Key('open-history'),
+            tooltip: l.historyTitle,
+            icon: const Icon(Icons.history),
+            onPressed: () => context.push('/history'),
+          ),
           if (canManage)
             IconButton(
               key: const Key('open-languages'),
@@ -213,6 +225,7 @@ class _SearchBodyState extends State<_SearchBody> {
               : ListView.builder(
                   itemCount: hits.length,
                   itemBuilder: (context, i) => _HitTile(
+                    gateway: widget.gateway,
                     hit: hits[i],
                     query: _query,
                     showLanguage: _scope == null,
@@ -226,11 +239,13 @@ class _SearchBodyState extends State<_SearchBody> {
 
 class _HitTile extends StatelessWidget {
   const _HitTile({
+    required this.gateway,
     required this.hit,
     required this.query,
     required this.showLanguage,
   });
 
+  final LookupGateway gateway;
   final SearchHit hit;
   final String query;
   final bool showLanguage;
@@ -259,7 +274,17 @@ class _HitTile extends StatelessWidget {
       trailing: showLanguage
           ? Text(hit.language, style: theme.textTheme.labelMedium)
           : null,
-      onTap: () => context.push(entryPath(hit.language, hit.headword)),
+      onTap: () {
+        // History is written in the background; the SDK skips it when off.
+        unawaited(
+          gateway.userData.recordLookup(
+            lexemeId: hit.lexemeId,
+            query: query,
+            language: hit.language,
+          ),
+        );
+        context.push(entryPath(hit.language, hit.headword));
+      },
     );
   }
 }

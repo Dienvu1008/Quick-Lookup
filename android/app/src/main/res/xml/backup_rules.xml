@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto Backup up to Android 11: the User Database only (saved
+     words, collections, history). Dictionary packs, the pack view, caches
+     and logs are never backed up (docs/architecture/synchronization-strategy.md). -->
+<full-backup-content>
+    <include domain="file" path="data/user.sqlite" />
+    <include domain="file" path="data/user.sqlite-wal" />
+    <include domain="file" path="data/user.sqlite-journal" />
+</full-backup-content>
