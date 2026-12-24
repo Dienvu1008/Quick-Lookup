@@ -186,3 +186,85 @@ final class HeadwordView {
   final String language;
   final List<EntryView> entries;
 }
+
+/// A saved word sense with its user data (snapshot taken when saved).
+final class SavedItemView {
+  const SavedItemView({
+    required this.id,
+    required this.senseId,
+    required this.headword,
+    required this.definition,
+    required this.createdAt,
+    required this.tags,
+    required this.note,
+    required this.location,
+  });
+
+  final String id;
+  final String senseId;
+
+  /// Snapshots from the time the item was saved.
+  final String headword;
+  final String definition;
+  final DateTime createdAt;
+  final List<String> tags;
+  final String? note;
+
+  /// Where the sense is in the installed packs; null when it is not
+  /// (orphaned after a dataset change, or its language was removed).
+  final SenseLocation? location;
+
+  bool get isAvailable => location != null;
+}
+
+/// The entry a word sense belongs to.
+final class SenseLocation {
+  const SenseLocation({
+    required this.lexemeId,
+    required this.headword,
+    required this.language,
+  });
+
+  final String lexemeId;
+  final String headword;
+  final String language;
+}
+
+final class CollectionView {
+  const CollectionView({
+    required this.id,
+    required this.name,
+    required this.itemIds,
+  });
+
+  final String id;
+  final String name;
+
+  /// Saved item ids in the collection.
+  final Set<String> itemIds;
+}
+
+/// One lookup history entry.
+final class HistoryEntryView {
+  const HistoryEntryView({
+    required this.id,
+    required this.senseId,
+    required this.query,
+    required this.sentence,
+    required this.language,
+    required this.kind,
+    required this.at,
+  });
+
+  final String id;
+  final String senseId;
+  final String query;
+
+  /// The sentence the word was tapped in; equals [query] for a search.
+  final String sentence;
+  final String language;
+
+  /// `search` or the content kind of a tap-to-lookup (`example`, ...).
+  final String kind;
+  final DateTime at;
+}

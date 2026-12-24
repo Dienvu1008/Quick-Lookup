@@ -257,4 +257,167 @@ class AppLocalizationsEn extends AppLocalizations {
   String pictureCredit(String credit, String license) {
     return '$credit ($license)';
   }
+
+  @override
+  String get savedTitle => 'Saved words';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get wordsTab => 'Words';
+
+  @override
+  String get collectionsTab => 'Collections';
+
+  @override
+  String get noSavedItems =>
+      'No saved words yet. Use the bookmark next to a meaning to save it.';
+
+  @override
+  String get saveSense => 'Save this meaning';
+
+  @override
+  String get unsaveSense => 'Remove from saved';
+
+  @override
+  String get savedSnack => 'Saved';
+
+  @override
+  String get removedSnack => 'Removed from saved';
+
+  @override
+  String get notAvailable =>
+      'Not in the installed dictionaries. The text saved with it is shown.';
+
+  @override
+  String get openEntry => 'Open entry';
+
+  @override
+  String get noteLabel => 'Note';
+
+  @override
+  String get saveNote => 'Save note';
+
+  @override
+  String get noteSaved => 'Note saved';
+
+  @override
+  String get tagsTitle => 'Tags';
+
+  @override
+  String get addTag => 'Add a tag';
+
+  @override
+  String get newCollection => 'New collection';
+
+  @override
+  String get collectionName => 'Name';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get deleteItemConfirm =>
+      'Delete this saved word? Its note, tags and collection memberships are deleted too.';
+
+  @override
+  String deleteCollectionConfirm(String name) {
+    return 'Delete the collection “$name”? The words in it stay saved.';
+  }
+
+  @override
+  String wordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+      zero: 'no words',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allTags => 'All';
+
+  @override
+  String get noCollections => 'No collections yet.';
+
+  @override
+  String get emptyCollection =>
+      'This collection is empty. Add words from a saved word\'s page.';
+
+  @override
+  String get historyOn => 'Record lookups';
+
+  @override
+  String get historyOnHint =>
+      'History stays on this device and is included in backups.';
+
+  @override
+  String get clearHistory => 'Clear history';
+
+  @override
+  String get clearHistoryConfirm => 'Delete all lookup history?';
+
+  @override
+  String get noHistory => 'No lookups recorded.';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get restoreBackup => 'Restore backup';
+
+  @override
+  String get restoreConfirm =>
+      'Restoring replaces all saved words, collections and history on this device with the backup. Continue?';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String exported(String words, int collections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      collections,
+      locale: localeName,
+      other: '$collections collections',
+      one: '1 collection',
+    );
+    return 'Backup saved: $words, $_temp0. The file is not encrypted; keep it somewhere private.';
+  }
+
+  @override
+  String restored(String words, int collections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      collections,
+      locale: localeName,
+      other: '$collections collections',
+      one: '1 collection',
+    );
+    return 'Backup restored: $words, $_temp0.';
+  }
+
+  @override
+  String get badBackup =>
+      'This file is not a Quick Lookup backup, or it comes from a newer version of the app. Nothing was changed.';
+
+  @override
+  String get actionFailed => 'That did not work. Please try again.';
+
+  @override
+  String get moreActions => 'More';
 }

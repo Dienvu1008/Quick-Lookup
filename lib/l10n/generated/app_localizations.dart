@@ -457,6 +457,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{credit} ({license})'**
   String pictureCredit(String credit, String license);
+
+  /// No description provided for @savedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved words'**
+  String get savedTitle;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @wordsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get wordsTab;
+
+  /// No description provided for @collectionsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get collectionsTab;
+
+  /// No description provided for @noSavedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved words yet. Use the bookmark next to a meaning to save it.'**
+  String get noSavedItems;
+
+  /// No description provided for @saveSense.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this meaning'**
+  String get saveSense;
+
+  /// No description provided for @unsaveSense.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get unsaveSense;
+
+  /// No description provided for @savedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedSnack;
+
+  /// No description provided for @removedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from saved'**
+  String get removedSnack;
+
+  /// No description provided for @notAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the installed dictionaries. The text saved with it is shown.'**
+  String get notAvailable;
+
+  /// No description provided for @openEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open entry'**
+  String get openEntry;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get noteLabel;
+
+  /// No description provided for @saveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get saveNote;
+
+  /// No description provided for @noteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved'**
+  String get noteSaved;
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsTitle;
+
+  /// No description provided for @addTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get addTag;
+
+  /// No description provided for @newCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'New collection'**
+  String get newCollection;
+
+  /// No description provided for @collectionName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get collectionName;
+
+  /// No description provided for @rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get rename;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @deleteItemConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this saved word? Its note, tags and collection memberships are deleted too.'**
+  String get deleteItemConfirm;
+
+  /// No description provided for @deleteCollectionConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the collection “{name}”? The words in it stay saved.'**
+  String deleteCollectionConfirm(String name);
+
+  /// No description provided for @wordCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no words} =1{1 word} other{{count} words}}'**
+  String wordCount(int count);
+
+  /// No description provided for @allTags.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allTags;
+
+  /// No description provided for @noCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'No collections yet.'**
+  String get noCollections;
+
+  /// No description provided for @emptyCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'This collection is empty. Add words from a saved word\'s page.'**
+  String get emptyCollection;
+
+  /// No description provided for @historyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Record lookups'**
+  String get historyOn;
+
+  /// No description provided for @historyOnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'History stays on this device and is included in backups.'**
+  String get historyOnHint;
+
+  /// No description provided for @clearHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get clearHistory;
+
+  /// No description provided for @clearHistoryConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all lookup history?'**
+  String get clearHistoryConfirm;
+
+  /// No description provided for @noHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No lookups recorded.'**
+  String get noHistory;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupTitle;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get exportBackup;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring replaces all saved words, collections and history on this device with the backup. Continue?'**
+  String get restoreConfirm;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @exported.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved: {words}, {collections, plural, =1{1 collection} other{{collections} collections}}. The file is not encrypted; keep it somewhere private.'**
+  String exported(String words, int collections);
+
+  /// No description provided for @restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored: {words}, {collections, plural, =1{1 collection} other{{collections} collections}}.'**
+  String restored(String words, int collections);
+
+  /// No description provided for @badBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a Quick Lookup backup, or it comes from a newer version of the app. Nothing was changed.'**
+  String get badBackup;
+
+  /// No description provided for @actionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Please try again.'**
+  String get actionFailed;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreActions;
 }
 
 class _AppLocalizationsDelegate

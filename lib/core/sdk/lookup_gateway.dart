@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 
 import 'outcome.dart';
+import 'user_data.dart';
 import 'views.dart';
 
 /// What the app knows about the opened dictionary.
@@ -42,6 +43,9 @@ final class LookupGateway {
   final LexiconSdk _sdk;
   final DictionaryStatus status;
   final LkpLogger _logger;
+
+  /// Saved words, collections, history and backup.
+  late final UserData userData = UserData(_sdk, _logger);
 
   /// Opens the packs shipped in [packDirectory] (with their `catalog.json`)
   /// read-only and in place. [dataDirectory] must be writable; it holds the

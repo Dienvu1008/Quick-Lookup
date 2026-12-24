@@ -6,11 +6,16 @@ import 'core/datasets/language_rules.dart';
 import 'core/providers.dart';
 import 'features/datasets/languages_screen.dart';
 import 'features/entry/entry_screen.dart';
+import 'features/history/history_screen.dart';
 import 'features/search/search_screen.dart';
 import 'features/status/status_screen.dart';
+import 'features/vocabulary/collection_screen.dart';
+import 'features/vocabulary/saved_item_screen.dart';
+import 'features/vocabulary/saved_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
-/// Routes: `/` search, `/entry/:lang/:headword`, `/status`, `/languages`.
+/// Routes: `/` search, `/entry/:lang/:headword`, `/saved` (`item/:id`,
+/// `collection/:id`), `/history`, `/status`, `/languages`.
 GoRouter buildRouter() => GoRouter(
   routes: [
     GoRoute(
@@ -26,6 +31,23 @@ GoRouter buildRouter() => GoRouter(
         ),
         GoRoute(path: 'status', builder: (_, _) => const StatusScreen()),
         GoRoute(path: 'languages', builder: (_, _) => const LanguagesScreen()),
+        GoRoute(path: 'history', builder: (_, _) => const HistoryScreen()),
+        GoRoute(
+          path: 'saved',
+          builder: (_, _) => const SavedScreen(),
+          routes: [
+            GoRoute(
+              path: 'item/:id',
+              builder: (_, state) =>
+                  SavedItemScreen(itemId: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'collection/:id',
+              builder: (_, state) =>
+                  CollectionScreen(collectionId: state.pathParameters['id']!),
+            ),
+          ],
+        ),
       ],
     ),
   ],

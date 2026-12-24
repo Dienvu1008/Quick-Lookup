@@ -54,6 +54,7 @@ Status (2026-12-24): search screen (scope chips, debounced search and autocomple
 Save, collections, tags, notes, history with switch, backup and restore, orphan display. Migration and restart tests.
 
 Exit: A-06, A-07.
+Status (2026-12-24): bookmark per meaning on the entry screen; Saved words screen (tag filter, collections tab), saved word page (note, tags, collections, delete, open entry; a word whose sense is not in the installed packs shows its snapshot and a notice), collection page (rename, delete), History screen (recording switch, delete, clear; searches and tap-to-lookup are recorded with their sentence), backup export and restore through the system file dialogs (`file_picker`), Android Auto Backup of `user.sqlite` only. A-06 and A-07 are covered by tests on sample packs: restart, a new pack set on the same data directory (repair or update), a removed pack, restore on a clean install with equal counts, a non-backup file rejected without change. Auto Backup still needs a device check (`adb shell bmgr`).
 
 ## Step 5: Windows system-wide lookup (L)
 

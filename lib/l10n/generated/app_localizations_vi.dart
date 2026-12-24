@@ -252,4 +252,154 @@ class AppLocalizationsVi extends AppLocalizations {
   String pictureCredit(String credit, String license) {
     return '$credit ($license)';
   }
+
+  @override
+  String get savedTitle => 'Từ đã lưu';
+
+  @override
+  String get historyTitle => 'Lịch sử tra cứu';
+
+  @override
+  String get wordsTab => 'Từ';
+
+  @override
+  String get collectionsTab => 'Bộ sưu tập';
+
+  @override
+  String get noSavedItems =>
+      'Chưa có từ nào được lưu. Bấm biểu tượng dấu trang cạnh một nghĩa để lưu.';
+
+  @override
+  String get saveSense => 'Lưu nghĩa này';
+
+  @override
+  String get unsaveSense => 'Bỏ lưu';
+
+  @override
+  String get savedSnack => 'Đã lưu';
+
+  @override
+  String get removedSnack => 'Đã bỏ lưu';
+
+  @override
+  String get notAvailable =>
+      'Không có trong các từ điển đã cài. Đang hiện nội dung đã lưu kèm.';
+
+  @override
+  String get openEntry => 'Mở mục từ';
+
+  @override
+  String get noteLabel => 'Ghi chú';
+
+  @override
+  String get saveNote => 'Lưu ghi chú';
+
+  @override
+  String get noteSaved => 'Đã lưu ghi chú';
+
+  @override
+  String get tagsTitle => 'Nhãn';
+
+  @override
+  String get addTag => 'Thêm nhãn';
+
+  @override
+  String get newCollection => 'Bộ sưu tập mới';
+
+  @override
+  String get collectionName => 'Tên';
+
+  @override
+  String get rename => 'Đổi tên';
+
+  @override
+  String get delete => 'Xoá';
+
+  @override
+  String get cancel => 'Huỷ';
+
+  @override
+  String get create => 'Tạo';
+
+  @override
+  String get deleteItemConfirm =>
+      'Xoá từ đã lưu này? Ghi chú, nhãn và việc thuộc các bộ sưu tập của nó cũng bị xoá.';
+
+  @override
+  String deleteCollectionConfirm(String name) {
+    return 'Xoá bộ sưu tập “$name”? Các từ trong đó vẫn được lưu.';
+  }
+
+  @override
+  String wordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count từ',
+      zero: 'không có từ nào',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allTags => 'Tất cả';
+
+  @override
+  String get noCollections => 'Chưa có bộ sưu tập nào.';
+
+  @override
+  String get emptyCollection =>
+      'Bộ sưu tập này trống. Thêm từ ở trang của một từ đã lưu.';
+
+  @override
+  String get historyOn => 'Ghi lại các lần tra';
+
+  @override
+  String get historyOnHint =>
+      'Lịch sử chỉ lưu trên thiết bị này và có trong bản sao lưu.';
+
+  @override
+  String get clearHistory => 'Xoá lịch sử';
+
+  @override
+  String get clearHistoryConfirm => 'Xoá toàn bộ lịch sử tra cứu?';
+
+  @override
+  String get noHistory => 'Chưa có lần tra nào được ghi lại.';
+
+  @override
+  String get backupTitle => 'Sao lưu';
+
+  @override
+  String get exportBackup => 'Xuất bản sao lưu';
+
+  @override
+  String get restoreBackup => 'Khôi phục bản sao lưu';
+
+  @override
+  String get restoreConfirm =>
+      'Khôi phục sẽ thay toàn bộ từ đã lưu, bộ sưu tập và lịch sử trên thiết bị này bằng bản sao lưu. Tiếp tục?';
+
+  @override
+  String get restore => 'Khôi phục';
+
+  @override
+  String exported(String words, int collections) {
+    return 'Đã lưu bản sao lưu: $words, $collections bộ sưu tập. Tệp không được mã hoá, hãy cất ở nơi riêng tư.';
+  }
+
+  @override
+  String restored(String words, int collections) {
+    return 'Đã khôi phục: $words, $collections bộ sưu tập.';
+  }
+
+  @override
+  String get badBackup =>
+      'Tệp này không phải bản sao lưu của Quick Lookup, hoặc đến từ phiên bản mới hơn của ứng dụng. Không có gì bị thay đổi.';
+
+  @override
+  String get actionFailed => 'Thao tác không thành công. Vui lòng thử lại.';
+
+  @override
+  String get moreActions => 'Thêm';
 }

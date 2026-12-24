@@ -11,6 +11,7 @@ import 'sdk/outcome.dart';
 import 'speech/clip_player.dart';
 import 'speech/device_voice.dart';
 import 'storage/app_paths.dart';
+import 'storage/backup_files.dart';
 
 /// Development override: `--dart-define=QL_PACK_DIR=...`.
 const _packDirOverride = String.fromEnvironment('QL_PACK_DIR');
@@ -89,3 +90,8 @@ final languageStatesProvider = StreamProvider<Map<String, DeliveryState>>((
     yield await delivery.states(packs);
   }
 });
+
+/// Save and open dialogs for backup files; overridden in tests.
+final backupFilesProvider = Provider<BackupFiles>(
+  (ref) => const PickerBackupFiles(),
+);
