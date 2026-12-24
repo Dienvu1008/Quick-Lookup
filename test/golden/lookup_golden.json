@@ -5,7 +5,7 @@
     {"text": "She ran out of patience.", "lang": "en", "token": "out of", "expect": "out of"},
     {"text": "The bank of the river was muddy.", "lang": "en", "token": "bank", "expect": "bank"},
     {"text": "The children are playing outside.", "lang": "en", "token": "children", "expect": "child", "kind": "inflectedForm"},
-    {"text": "I looked up the word in a dictionary.", "lang": "en", "token": "looked", "expect": "look", "knownGap": "LKP: an exact lemma \"looked\" (adjective) hides the inflected-form candidate \"look\"; the inflected phrasal verb \"looked up\" is not one token. Proposed LKP task L9."},
+    {"text": "I looked up the word in a dictionary.", "lang": "en", "token": "looked", "expect": "look", "kind": "inflectedForm"},
     {"text": "Ich rufe dich morgen an.", "lang": "de", "token": "rufe", "expect": "anrufen", "kind": "separableVerb"},
     {"text": "Der Wohnungsschlüssel liegt auf dem Tisch.", "lang": "de", "token": "Wohnungsschlüssel", "expect": "Wohnungsschlüssel"},
     {"text": "Die Kinder spielen im Garten.", "lang": "de", "token": "Kinder", "expect": "Kind"},

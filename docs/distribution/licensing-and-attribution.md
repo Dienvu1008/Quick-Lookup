@@ -6,8 +6,8 @@ Not legal advice. LKP's ADR 0016 states that no legal review was made of the cod
 
 | Layer | License | Source of truth |
 |---|---|---|
-| Quick Lookup source code | To be decided by the owner; recommendation Apache-2.0 ([ADR 0006](../decisions/adr-0006-license.md)). Until then: no license file, all rights reserved | This repository |
-| LKP source code (the SDK) | **None declared** (no LICENSE file). Must be resolved by LKP task L1 | LKP repository |
+| Quick Lookup source code | Apache-2.0 ([ADR 0006](../decisions/adr-0006-license.md)), `LICENSE` and `NOTICE` | This repository |
+| LKP source code (the SDK) | Apache-2.0, approved by the owner on 2026-12-24 (task L1); LKP PR #4 adds `LICENSE`, `NOTICE` and LKP ADR 0017 and is waiting for review. Until it is merged the repository has no license file | LKP repository |
 | Dictionary packs (`<lang>-core`, `<lang>-ext`) | CC BY-SA 4.0, with per-source attribution (Wiktionary via Kaikki.org, CC-CEDICT, wordfreq, NGSL and others, Tatoeba CC BY 2.0 FR and CC0) | `pack_source` table in each pack; `sdk.dataSources()` |
 | Audio and media packs | A collection. Each recording or picture keeps its own license (CC BY-SA, CC BY, CC0, public domain, Apache-2.0) and credit | `media_asset`; `AudioClip.license`, `Illustration.license` |
 | Flutter and Dart packages | Mostly BSD-3-Clause and MIT; verified per release by the license check | `pubspec.lock` |
@@ -30,7 +30,7 @@ A CI check fails the release if the Credits screen's source list differs from `d
 
 ## 3. Project license evaluation
 
-See [ADR 0006](../decisions/adr-0006-license.md). Summary: dependencies seen are permissive, so Apache-2.0 for Quick Lookup is compatible; the blocking issue is that the upstream LKP has no license. The data license (CC BY-SA 4.0) is isolated from code by distributing packs as separate data files read at run time.
+See [ADR 0006](../decisions/adr-0006-license.md). Summary: dependencies seen are permissive, so Apache-2.0 for Quick Lookup is compatible; the upstream LKP license (Apache-2.0, task L1) is approved and in review. The data license (CC BY-SA 4.0) is isolated from code by distributing packs as separate data files read at run time.
 
 ## 4. Risk: store packaging and CC BY-SA
 

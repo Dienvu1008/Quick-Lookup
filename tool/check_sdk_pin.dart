@@ -29,7 +29,8 @@ void main(List<String> args) {
       2,
     );
   }
-  final spec = pubspec.readAsStringSync();
+  // Windows checkouts may have CRLF line ends; the patterns expect LF.
+  final spec = pubspec.readAsStringSync().replaceAll('\r\n', '\n');
   final block = RegExp(
     r'^\s*lexicon_sdk:\s*\n((?:\s{4,}.*\n?)+)',
     multiLine: true,
@@ -54,7 +55,7 @@ void main(List<String> args) {
       'direct dependency on an LKP internal package; depend on lexicon_sdk only',
     );
   }
-  final lockText = lock.readAsStringSync();
+  final lockText = lock.readAsStringSync().replaceAll('\r\n', '\n');
   final lockBlock = RegExp(
     r'^  lexicon_sdk:\s*\n((?:    .*\n?)+)',
     multiLine: true,

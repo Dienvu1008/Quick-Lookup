@@ -64,7 +64,7 @@ Not yet verified (the first part of spike S3 used local-testing mode only): free
 | Component | Scheme | Source of truth | Example |
 |---|---|---|---|
 | Application | SemVer plus build number: `1.0.0+7`. Android `versionCode` = build number. MSIX `1.0.7.0` (fourth part reserved for the Store, verified) | `pubspec.yaml` | `1.0.0+1` |
-| SDK | LKP git tag `sdk-vMAJOR.MINOR.PATCH` | `pubspec.yaml` `ref` and `pubspec.lock` | `sdk-v0.9.0` (to become `sdk-v1.0.0` at first release) |
+| SDK | LKP git tag `sdk-vMAJOR.MINOR.PATCH` | `pubspec.yaml` `ref` and `pubspec.lock` | `sdk-v0.10.0` (to become `sdk-v1.0.0` at first release) |
 | Dataset | `YYYY.MM.DD` Dataset Release | `catalog.json` `sourceRelease` | `2026.12.18` |
 
 A `docs/compatibility.md` table (created at the first implementation task) states, per app version, the SDK tag and the accepted dataset release range. Release CI fails if an app build ships a dataset outside its declared range.
