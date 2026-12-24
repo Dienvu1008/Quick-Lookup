@@ -16,6 +16,10 @@ dependencies:
   intl: any
   flutter_riverpod: ^3.5.0
   path_provider: ^2.1.7
+  # Navigation (ADR 0003). BSD-3-Clause.
+  go_router: ^18.2.1
+  # Draws the SVG pictures of media packs. MIT.
+  flutter_svg: ^2.6.0
   # Device voice (TTS fallback). MIT.
   flutter_tts: ^4.2.5
   # Plays audio-pack recordings. MIT.

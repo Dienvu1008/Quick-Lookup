@@ -142,7 +142,7 @@ void main() {
         child: const QuickLookupApp(),
       ),
     );
-    await pumpUntil(tester, find.byKey(const Key('dictionary-ready')));
+    await pumpUntil(tester, find.byKey(const Key('search-field')));
     expect(opened, 1);
     delivery.emit('lang_vi', _in);
     await pumpUntil(

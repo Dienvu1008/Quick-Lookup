@@ -319,6 +319,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The download could not start. Check the connection and try again.'**
   String get downloadFailed;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a word or phrase'**
+  String get searchHint;
+
+  /// No description provided for @allLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allLanguages;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries found.'**
+  String get noResults;
+
+  /// No description provided for @suggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get suggestions;
+
+  /// No description provided for @baseFormOf.
+  ///
+  /// In en, this message translates to:
+  /// **'base form of “{query}”'**
+  String baseFormOf(String query);
+
+  /// No description provided for @statusButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictionary status'**
+  String get statusButton;
+
+  /// No description provided for @pronounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronounce'**
+  String get pronounce;
+
+  /// No description provided for @formsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forms'**
+  String get formsTitle;
+
+  /// No description provided for @translationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations'**
+  String get translationsTitle;
+
+  /// No description provided for @viaEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'via English: {definition}'**
+  String viaEnglish(String definition);
+
+  /// No description provided for @examplesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples'**
+  String get examplesTitle;
+
+  /// No description provided for @lookUpWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up words in this sentence'**
+  String get lookUpWords;
+
+  /// No description provided for @tapAWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a word or phrase to look it up.'**
+  String get tapAWord;
+
+  /// No description provided for @noEntryForWord.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry for “{word}”.'**
+  String noEntryForWord(String word);
+
+  /// No description provided for @moreSenses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more meaning} other{{count} more meanings}}'**
+  String moreSenses(int count);
+
+  /// No description provided for @showDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show translations and examples'**
+  String get showDetails;
+
+  /// No description provided for @sourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {name} ({license})'**
+  String sourceLabel(String name, String license);
+
+  /// No description provided for @recordings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no recording} =1{1 recording} other{{count} recordings}}'**
+  String recordings(int count);
+
+  /// No description provided for @matchKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, multiword{phrase} exactLemma{word} inflectedForm{form of} separableVerb{separable verb} compoundPart{part of the compound} characterPart{character} other{}}'**
+  String matchKind(String kind);
+
+  /// No description provided for @entryNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry is not available in the installed packs.'**
+  String get entryNotFound;
+
+  /// No description provided for @otherEntriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Other entries'**
+  String get otherEntriesTitle;
+
+  /// No description provided for @picturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures'**
+  String get picturesTitle;
+
+  /// No description provided for @pictureCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'{credit} ({license})'**
+  String pictureCredit(String credit, String license);
 }
 
 class _AppLocalizationsDelegate

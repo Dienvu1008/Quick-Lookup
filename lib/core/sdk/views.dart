@@ -1,0 +1,188 @@
+import 'dart:typed_data';
+
+/// App-level views of dictionary data. Features use these instead of SDK
+/// types, so the SDK stays behind the gateway (ADR 0003). They are read-only
+/// snapshots; they define no lexical model of their own (ADR 0001).
+
+/// One search result.
+final class SearchHit {
+  const SearchHit({
+    required this.lexemeId,
+    required this.headword,
+    required this.gloss,
+    required this.language,
+    required this.matchKind,
+    required this.matchedField,
+  });
+
+  final String lexemeId;
+  final String headword;
+  final String gloss;
+  final String language;
+
+  /// `exact`, `exactFolded`, `prefix`, `fuzzy`, ... (SDK `MatchKind`).
+  final String matchKind;
+
+  /// `headword`, `translation`, `definition`, or `form` for a base form
+  /// found from an inflected query.
+  final String matchedField;
+}
+
+/// A translation of a sense into one display language.
+final class TranslationView {
+  const TranslationView({
+    required this.text,
+    required this.language,
+    required this.isIndirect,
+    this.via,
+  });
+
+  final String text;
+  final String language;
+
+  /// Reached through an English sense (German and Chinese to Vietnamese).
+  final bool isIndirect;
+
+  /// The English pivot definition of an indirect translation.
+  final String? via;
+}
+
+/// An example sentence with its translations.
+final class ExampleView {
+  const ExampleView({
+    required this.text,
+    required this.language,
+    required this.translations,
+  });
+
+  final String text;
+  final String language;
+  final List<({String text, String language})> translations;
+}
+
+final class SenseView {
+  const SenseView({
+    required this.id,
+    required this.definition,
+    required this.definitionLanguage,
+    required this.translations,
+    required this.examples,
+  });
+
+  final String id;
+  final String definition;
+  final String definitionLanguage;
+  final List<TranslationView> translations;
+  final List<ExampleView> examples;
+}
+
+final class IllustrationView {
+  const IllustrationView({
+    required this.bytes,
+    required this.mediaType,
+    required this.credit,
+    required this.license,
+  });
+
+  final Uint8List bytes;
+  final String mediaType;
+  final String credit;
+  final String license;
+}
+
+/// Everything the entry screen shows for one lexeme.
+final class EntryView {
+  const EntryView({
+    required this.lexemeId,
+    required this.headword,
+    required this.language,
+    required this.partOfSpeech,
+    required this.pronunciations,
+    required this.forms,
+    required this.senses,
+    required this.generalTranslations,
+    required this.examples,
+    required this.recordingCount,
+    required this.illustrations,
+    required this.sourceName,
+    required this.sourceLicense,
+    required this.sourceText,
+  });
+
+  final String lexemeId;
+  final String headword;
+  final String language;
+  final String partOfSpeech;
+  final List<({String ipa, String? region})> pronunciations;
+  final List<({String text, String kind})> forms;
+  final List<SenseView> senses;
+
+  /// Translations of the lexeme as a whole (also those whose source does
+  /// not name a sense).
+  final List<TranslationView> generalTranslations;
+
+  /// Corpus example sentences of the lexeme (not tied to a sense).
+  final List<ExampleView> examples;
+  final int recordingCount;
+  final List<IllustrationView> illustrations;
+  final String sourceName;
+  final String sourceLicense;
+  final String sourceText;
+}
+
+/// One token of a tokenized text (tap-to-lookup).
+final class TokenView {
+  const TokenView({required this.text, required this.start, required this.end});
+
+  final String text;
+  final int start;
+  final int end;
+}
+
+/// A lookup candidate for a token in its sentence.
+final class CandidateView {
+  const CandidateView({
+    required this.lexemeId,
+    required this.lemma,
+    required this.partOfSpeech,
+    required this.matchKind,
+    required this.firstDefinition,
+    required this.senseCount,
+  });
+
+  final String lexemeId;
+  final String lemma;
+  final String partOfSpeech;
+
+  /// `multiword`, `exactLemma`, `inflectedForm`, `separableVerb`,
+  /// `compoundPart`, `characterPart` (SDK `LookupMatchKind`).
+  final String matchKind;
+  final String firstDefinition;
+  final int senseCount;
+}
+
+/// Result of looking up one token, or a selected text.
+final class LookupView {
+  const LookupView({
+    required this.query,
+    required this.language,
+    required this.candidates,
+  });
+
+  final String query;
+  final String language;
+  final List<CandidateView> candidates;
+}
+
+/// Every entry of one headword in one language.
+final class HeadwordView {
+  const HeadwordView({
+    required this.headword,
+    required this.language,
+    required this.entries,
+  });
+
+  final String headword;
+  final String language;
+  final List<EntryView> entries;
+}

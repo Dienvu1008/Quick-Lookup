@@ -47,6 +47,7 @@ Status of step 2, part a (2026-12-23): device voice provider (`DeviceVoice` over
 Search box with scope chips and autocomplete, results list, entry view (senses, translations, examples, forms, IPA, audio, illustration, source link), tap-to-lookup text, candidate chooser. Widget tests with sample packs; golden list tests with real packs.
 
 Exit: A-02, A-03, A-04, A-05.
+Status (2026-12-24): search screen (scope chips, debounced search and autocomplete, base forms of inflected queries first), entry screen (all entries of a headword, main entry first; translations grouped by language with indirect ones labelled; up to 8 senses with translations and examples, the rest on request; corpus examples; forms; IPA; pronunciation; pictures; source), tap-to-lookup sheet, status screen, `go_router` routes. Golden runs on the real packs (`test/golden`, tag `real-packs`): A-02 40/40, p50 201 ms; A-03 19 of 20 plus one known LKP gap (`looked`, task L9); building the entry of `house` or `bank` takes 0.5 to 0.8 s. A-04 and A-05 are covered by widget tests on sample packs; on real packs indirect translations appear for German and Chinese words without a Vietnamese one (`anrufen`, `研究`).
 
 ## Step 4: Vocabulary, history, backup (M)
 
