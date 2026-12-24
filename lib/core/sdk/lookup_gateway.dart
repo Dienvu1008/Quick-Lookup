@@ -142,8 +142,8 @@ final class LookupGateway {
 
   /// Searches [query] in [sourceLanguage], or in every installed language
   /// when null. One hit per headword and language, in the SDK's ranking
-  /// order. When no headword equals the query, base forms found by the
-  /// tokenizer (`children` -> `child`, `Kinder` -> `Kind`) come first.
+  /// order, with a headword spelled exactly as typed first. When there is
+  /// none, base forms come first (`children` -> `child`, `Kinder` -> `Kind`).
   Future<Outcome<List<SearchHit>>> search(
     String query, {
     String? sourceLanguage,
@@ -175,17 +175,26 @@ final class LookupGateway {
           );
         }
         var hits = byKey.values.toList();
-        if (!hits.any((h) => h.headword == q)) {
-          final forms = await _formHits(q, lang);
-          hits = [
-            ...forms,
-            for (final h in hits)
-              if (!forms.any(
-                (f) => f.headword == h.headword && f.language == h.language,
-              ))
-                h,
-          ];
-        }
+        // The SDK ranks exact headwords ignoring case, then base forms
+        // (MatchedField.form, since 0.10.0). A headword spelled exactly as
+        // typed comes first ("house" before "House"); with none, base
+        // forms do ("children": child before the name "Children").
+        final exactCase = [
+          for (final h in hits)
+            if (h.headword == q) h,
+        ];
+        final forms = exactCase.isEmpty
+            ? [
+                for (final h in hits)
+                  if (h.matchedField == 'form') h,
+              ]
+            : const <SearchHit>[];
+        hits = [
+          ...exactCase,
+          ...forms,
+          for (final h in hits)
+            if (!exactCase.contains(h) && !forms.contains(h)) h,
+        ];
         if (hits.length > limit) hits = hits.sublist(0, limit);
         _logger.log(
           LogEvent(
@@ -203,37 +212,6 @@ final class LookupGateway {
         _logger.log(LogEvent.fromError(error, level: LogLevel.warning));
         return Failed(error.message);
     }
-  }
-
-  /// Base forms of [q] when it is one inflected word or a separable verb
-  /// form (the SDK's lookup knows forms; its search does not).
-  Future<List<SearchHit>> _formHits(String q, LanguageCode? lang) async {
-    final out = <SearchHit>[];
-    for (final l in lang == null ? _sdk.installedLanguages : [lang]) {
-      final tokens = (await _sdk.tokenize(q, l)).valueOrNull;
-      if (tokens == null || tokens.length != 1) continue;
-      final t = tokens.single;
-      final token = TokenView(text: t.text, start: t.start, end: t.end);
-      for (final c in await _candidates(q, token, l)) {
-        if (c.matchKind != 'inflectedForm' && c.matchKind != 'separableVerb') {
-          continue;
-        }
-        if (out.any((h) => h.headword == c.lemma && h.language == l.tag)) {
-          continue;
-        }
-        out.add(
-          SearchHit(
-            lexemeId: c.lexemeId,
-            headword: c.lemma,
-            gloss: c.firstDefinition,
-            language: l.tag,
-            matchKind: c.matchKind,
-            matchedField: 'form',
-          ),
-        );
-      }
-    }
-    return out;
   }
 
   /// Every lexeme spelled [headword] in [languageTag] (noun, verb, name...),

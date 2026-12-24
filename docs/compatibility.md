@@ -5,7 +5,7 @@ Each row states what one application version is built and tested with. Release C
 
 | App version | SDK tag (`lexicon_sdk`) | Resolved commit | Dataset releases accepted | Shipped dataset | Status |
 |---|---|---|---|---|---|
-| 0.1.0 (development) | `sdk-v0.9.0` | `8d2df0d14cd858afd87b2b615fbc7171665a576d` | 2026.12.18 | none yet (packs read from a development path) | Phase 01 step 1 |
+| 0.1.0 (development) | `sdk-v0.10.0` | `3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7` | 2026.12.18 | none yet (packs read from a development path) | Phase 01 step 4; `sdk-v0.9.0` (`8d2df0d`) up to step 4 |
 
 Rules:
 - An SDK upgrade is its own pull request that changes `ref` in `pubspec.yaml`, `AppInfo.sdkTag`, this table and `pubspec.lock` together.

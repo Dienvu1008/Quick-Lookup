@@ -5,11 +5,11 @@ packages:
     dependency: transitive
     description:
       path: "packages/ai_engine"
-      ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
-      resolved-ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
+      ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
+      resolved-ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
       url: "https://github.com/Dienvu1008/Language-Knowledge-Platform.git"
     source: git
-    version: "0.9.0"
+    version: "0.10.0"
   android_file_picker:
     dependency: transitive
     description:
@@ -418,56 +418,56 @@ packages:
     dependency: transitive
     description:
       path: "packages/learning_engine"
-      ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
-      resolved-ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
+      ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
+      resolved-ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
       url: "https://github.com/Dienvu1008/Language-Knowledge-Platform.git"
     source: git
-    version: "0.9.0"
+    version: "0.10.0"
   lexicon_core:
     dependency: transitive
     description:
       path: "packages/lexicon_core"
-      ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
-      resolved-ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
+      ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
+      resolved-ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
       url: "https://github.com/Dienvu1008/Language-Knowledge-Platform.git"
     source: git
-    version: "0.9.0"
+    version: "0.10.0"
   lexicon_data:
     dependency: transitive
     description:
       path: "packages/lexicon_data"
-      ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
-      resolved-ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
+      ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
+      resolved-ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
       url: "https://github.com/Dienvu1008/Language-Knowledge-Platform.git"
     source: git
-    version: "0.9.0"
+    version: "0.10.0"
   lexicon_interactive_text:
     dependency: transitive
     description:
       path: "packages/lexicon_interactive_text"
-      ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
-      resolved-ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
+      ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
+      resolved-ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
       url: "https://github.com/Dienvu1008/Language-Knowledge-Platform.git"
     source: git
-    version: "0.9.0"
+    version: "0.10.0"
   lexicon_sdk:
     dependency: "direct main"
     description:
       path: "packages/lexicon_sdk"
-      ref: "sdk-v0.9.0"
-      resolved-ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
+      ref: "sdk-v0.10.0"
+      resolved-ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
       url: "https://github.com/Dienvu1008/Language-Knowledge-Platform.git"
     source: git
-    version: "0.9.0"
+    version: "0.10.0"
   lexicon_search:
     dependency: transitive
     description:
       path: "packages/lexicon_search"
-      ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
-      resolved-ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
+      ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
+      resolved-ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
       url: "https://github.com/Dienvu1008/Language-Knowledge-Platform.git"
     source: git
-    version: "0.9.0"
+    version: "0.10.0"
   lints:
     dependency: transitive
     description:
@@ -685,11 +685,11 @@ packages:
     dependency: transitive
     description:
       path: "packages/speech_engine"
-      ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
-      resolved-ref: "8d2df0d14cd858afd87b2b615fbc7171665a576d"
+      ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
+      resolved-ref: "3a43601b76c2f927ff2a8a9e7a7a7c231dff2cb7"
       url: "https://github.com/Dienvu1008/Language-Knowledge-Platform.git"
     source: git
-    version: "0.9.0"
+    version: "0.10.0"
   sqlite3:
     dependency: transitive
     description:

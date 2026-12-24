@@ -30,7 +30,7 @@ dependencies:
   lexicon_sdk:
     git:
       url: https://github.com/Dienvu1008/Language-Knowledge-Platform.git
-      ref: sdk-v0.9.0
+      ref: sdk-v0.10.0
       path: packages/lexicon_sdk
 
 dev_dependencies:

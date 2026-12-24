@@ -11,7 +11,7 @@ Decision record: [ADR 0002](../decisions/adr-0002-sdk-consumption.md).
 | Machine | Windows 11 Pro 23H2 (10.0.22631), 12 logical processors, SSD |
 | Toolchain | Flutter 3.47.2 stable, Dart 3.13.2, Visual Studio Community 2026 18.13, Windows SDK 10.0.26100, Android SDK platform 37 with build-tools 38.0.0-rc1, Gradle 9.3.1, bundled JDK 25. `flutter doctor` reports Android licenses "unknown"; the APK build still succeeded |
 | Consumer | A new Flutter app created outside both repositories, then committed as [`experiments/sdk-consumer-probe`](../../experiments/sdk-consumer-probe/README.md) |
-| Dependency | `lexicon_sdk: git: {url: https://github.com/Dienvu1008/Language-Knowledge-Platform.git, ref: sdk-v0.9.0, path: packages/lexicon_sdk}` |
+| Dependency | `lexicon_sdk: git: {url: https://github.com/Dienvu1008/Language-Knowledge-Platform.git, ref: sdk-v0.10.0, path: packages/lexicon_sdk}` |
 | Data | The real packs, `C:\Users\Dienv\lkp-data\packs-2026.12.18` (16 packs, 2.94 GB), opened read-only with `openBundledPacks` |
 
 ## 2. Results
@@ -93,7 +93,7 @@ Rules that follow from A (enforced in CI, see [dependency management](../enginee
 
 ## 6. Proposed LKP tasks (not done)
 
-None of these was implemented. Each needs its own task and owner approval.
+Each needs its own task and owner approval. Status on 2026-12-24: L9 (first part, L9a) and L10 are done in SDK 0.10.0 (LKP PR #1, tag `sdk-v0.10.0`); L1 is LKP PR #4 (Apache 2.0), waiting for review; L9b (inflected phrasal verbs such as "looked up" as one token) is open. The others are not implemented. While doing L10, the Vietnamese packs turned out to store combining words as `inflection` forms ("cái" is a form of 919 lexemes); LKP 0.10.0 ignores those forms for Vietnamese (`uninflectedLanguages`), and the import pipeline should stop producing them (proposal L11).
 
 | ID | Proposal | Why | Consequence if not done |
 |---|---|---|---|
@@ -105,5 +105,6 @@ None of these was implemented. Each needs its own task and owner approval.
 | L6 | Relation data (synonyms, antonyms, word families, collocations) in the build | `wordRelation` is 0 in every pack | Phase 02 features have no data |
 | L7 | Review contextual ranking (`relevance`) | 6 of 7 samples scored 0 | The "context-aware lookup" promise is weaker than the roadmap text implies |
 | L8 | Optional `lexicon_flutter` adapter package (TTS via `flutter_tts`, clip player) | Every Flutter consumer rewrites the same 100 lines | Duplicate code in each app. Low priority |
-| L9 | In `lookupToken`, keep the inflected-form candidate when an exact lemma also matches (`looked` -> `look`), and treat inflected phrasal verbs (`looked up`) as one token | Golden sentence 5 of A-03 ("I looked up the word in a dictionary.") misses: the adjective "looked" hides "look" | Tap-to-lookup of past tenses that are also adjectives shows the wrong word first |
-| L10 | Let `search` match inflected forms (`LexemeForm`) | Search finds `child` for "children" only because the app asks the tokenizer for base forms (`LookupGateway._formHits`) | Each app repeats this workaround |
+| L9 | In `lookupToken`, keep the inflected-form candidate when an exact lemma also matches (`looked` -> `look`), and treat inflected phrasal verbs (`looked up`) as one token | Golden sentence 5 of A-03 ("I looked up the word in a dictionary.") misses: the adjective "looked" hides "look" | Tap-to-lookup of past tenses that are also adjectives shows the wrong word first. **L9a done in 0.10.0**; L9b open |
+| L10 | Let `search` match inflected forms (`LexemeForm`) | Search finds `child` for "children" only because the app asks the tokenizer for base forms (`LookupGateway._formHits`) | Each app repeats this workaround. **Done in 0.10.0**; the workaround is removed |
+| L11 | Import pipeline: do not write Vietnamese words that combine with a lemma as `inflection` LexemeForms | 0.10.0 has to ignore them by language (`uninflectedLanguages`) | Every consumer of `getForms` sees them as inflections |

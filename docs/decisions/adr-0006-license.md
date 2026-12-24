@@ -1,6 +1,6 @@
 # ADR 0006: Project license (recommendation, owner decision pending)
 
-Status: **Accepted for Quick Lookup** (owner, 2026-12-23): Apache-2.0, `LICENSE` and `NOTICE` committed. The LKP license (task L1) is a separate change in the LKP repository and still needs its own approval. Date: 2026-12-22.
+Status: **Accepted for Quick Lookup** (owner, 2026-12-23): Apache-2.0, `LICENSE` and `NOTICE` committed. The LKP license (task L1): Apache-2.0, approved by the owner on 2026-12-24, LKP PR #4. Date: 2026-12-22.
 
 ## Problem
 A public repository without a license grants others no rights, and a license is hard to take back once granted. The choice must fit

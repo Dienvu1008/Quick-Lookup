@@ -3,7 +3,7 @@
 /// it to decide when the bundled packs must be verified again.
 abstract final class AppInfo {
   static const appVersion = '0.1.0';
-  static const sdkTag = 'sdk-v0.9.0';
+  static const sdkTag = 'sdk-v0.10.0';
 
   /// On Windows, path_provider builds the user-data folder from the version
   /// resource: %APPDATA%\<CompanyName>\<ProductName>. Changing either value in
