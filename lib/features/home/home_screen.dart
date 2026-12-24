@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/datasets/language_rules.dart';
@@ -65,10 +66,18 @@ class HomeScreen extends ConsumerWidget {
                 final packs = LanguageRules.repairPacks(
                   value.status.problems.map((p) => p.packId),
                 );
-                for (final p in packs) {
-                  await delivery.remove(p);
+                try {
+                  for (final p in packs) {
+                    await delivery.remove(p);
+                  }
+                  await delivery.install(packs);
+                } on PlatformException {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(SnackBar(content: Text(l.downloadFailed)));
+                  }
                 }
-                await delivery.install(packs);
               },
             ),
             Unavailable() => _Problem(

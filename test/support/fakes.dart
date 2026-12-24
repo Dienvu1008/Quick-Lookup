@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 import 'package:quicklookup/core/datasets/pack_delivery.dart';
 import 'package:quicklookup/core/speech/device_voice.dart';
@@ -50,6 +52,7 @@ final class FakePackDelivery implements PackDelivery {
   final Directory directory;
   final Map<String, DeliveryState> stateMap;
   final List<List<String>> installs = [];
+  bool failInstall = false;
   final List<String> removals = [];
   final _changes = StreamController<String>.broadcast();
 
@@ -72,8 +75,12 @@ final class FakePackDelivery implements PackDelivery {
   };
 
   @override
-  Future<void> install(List<String> assetPacks) async =>
-      installs.add(assetPacks);
+  Future<void> install(List<String> assetPacks) async {
+    installs.add(assetPacks);
+    if (failInstall) {
+      throw PlatformException(code: 'fetch', message: 'No APKs available');
+    }
+  }
 
   @override
   Future<void> remove(String assetPack) async => removals.add(assetPack);

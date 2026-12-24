@@ -34,5 +34,7 @@
   "languagesNotManaged": "Phiên bản này đã có sẵn tất cả ngôn ngữ.",
   "repair": "Sửa",
   "repairStarted": "Đang tải lại các tệp bị lỗi…",
-  "repairWindows": "Hãy sửa ứng dụng trong Cài đặt Windows: Ứng dụng, Ứng dụng đã cài, Quick Lookup Dictionary, Tùy chọn nâng cao, Sửa chữa."
+  "repairWindows": "Hãy sửa ứng dụng trong Cài đặt Windows: Ứng dụng, Ứng dụng đã cài, Quick Lookup Dictionary, Tùy chọn nâng cao, Sửa chữa.",
+  "stateNotInBuild": "Không có trong bản này",
+  "downloadFailed": "Không bắt đầu tải được. Hãy kiểm tra kết nối rồi thử lại."
 }

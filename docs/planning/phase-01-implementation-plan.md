@@ -40,7 +40,7 @@ Status (2026-12-23): app created (`com.dienvu1008.quicklookup`, Dart package `qu
 
 Exit: A-01, A-08, A-09 pass with real packs on both platforms.
 
-Status of step 2, part a (2026-12-23): device voice provider (`DeviceVoice` over `flutter_tts`), recording player (`ClipPlayer` over `audioplayers`) and local log (`AppLogger`, a sanitizing `LkpLogger`) are wired into the gateway. Pronunciation goes through the SDK chain: recording first, device voice otherwise, a missing voice reported as such. Finding: the SDK chain calls the device voice only when `listVoices` is non-empty; the spike adapter returned an empty list, so the device voice would never have been used through the SDK. Part b (Play Asset Delivery, language manager, repair) follows.
+Status of step 2, part a (2026-12-23): device voice provider (`DeviceVoice` over `flutter_tts`), recording player (`ClipPlayer` over `audioplayers`) and local log (`AppLogger`, a sanitizing `LkpLogger`) are wired into the gateway. Pronunciation goes through the SDK chain: recording first, device voice otherwise, a missing voice reported as such. Finding: the SDK chain calls the device voice only when `listVoices` is non-empty; the spike adapter returned an empty list, so the device voice would never have been used through the SDK. Part b (2026-12-24): Play Asset Delivery modules and channel, linked pack view, language manager, repair, automatic request of fast-follow packs. Verified on the phone in local-testing mode with three defects found and fixed ([record](../verification/phase-01-step-2-android.md)). Exit criteria A-01 and A-08 are met in local testing; A-09 (damaged pack) is covered by a widget test only; real Play delivery is pending a Play Console account.
 
 ## Step 3: Search and entry view (L)
 

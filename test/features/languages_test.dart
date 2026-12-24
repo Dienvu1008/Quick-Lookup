@@ -153,4 +153,21 @@ void main() {
     expect(opened, 2);
     await closeScope(tester);
   });
+
+  testWidgets('a failing download is explained, not thrown', (tester) async {
+    late SampleBundle bundle;
+    await tester.runAsync(() async => bundle = await SampleBundle.create());
+    addTearDown(bundle.dispose);
+    final delivery = FakePackDelivery(directory: bundle.packs)
+      ..failInstall = true;
+    await tester.pumpWidget(_app(bundle, delivery));
+    await pumpUntil(tester, find.byKey(const Key('open-languages')));
+    await tester.tap(find.byKey(const Key('open-languages')));
+    await pumpUntil(tester, find.byKey(const Key('install-zh')));
+    await tester.tap(find.byKey(const Key('install-zh')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.textContaining('The download could not start'), findsWidgets);
+    await closeScope(tester);
+  });
 }

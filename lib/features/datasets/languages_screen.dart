@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/datasets/language_rules.dart';
@@ -49,6 +50,7 @@ String stateText(AppLocalizations l, DeliveryState? s) => switch (s?.status) {
   DeliveryStatus.needsConfirmation => l.stateNeedsConfirmation,
   DeliveryStatus.failed => l.stateFailed,
   DeliveryStatus.notInstalled || DeliveryStatus.canceled => l.stateNotInstalled,
+  DeliveryStatus.notInBuild => l.stateNotInBuild,
   _ => l.stateUnknown,
 };
 
@@ -70,8 +72,19 @@ class _LanguageTile extends StatelessWidget {
     final installed = main?.status == DeliveryStatus.installed;
     final audioInstalled = audio?.status == DeliveryStatus.installed;
     final busy = (main?.isBusy ?? false) || (audio?.isBusy ?? false);
+    final mainAvailable = main?.status != DeliveryStatus.notInBuild;
+    final audioAvailable = audio?.status != DeliveryStatus.notInBuild;
     void snack(String m) =>
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
+    Future<void> guarded(Future<void> Function() action) async {
+      try {
+        await action();
+      } on PlatformException {
+        snack(l.downloadFailed);
+      }
+    }
+
     return Card(
       key: Key('language-${lang.language}'),
       child: Padding(
@@ -102,18 +115,21 @@ class _LanguageTile extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                if (!busy && !installed)
+                if (!busy && !installed && mainAvailable)
                   FilledButton(
                     key: Key('install-${lang.language}'),
-                    onPressed: () => delivery.install(
-                      LanguageRules.packsToInstall(lang.language, states),
+                    onPressed: () => guarded(
+                      () => delivery.install(
+                        LanguageRules.packsToInstall(lang.language, states),
+                      ),
                     ),
                     child: Text(l.install),
                   ),
-                if (!busy && installed && !audioInstalled)
+                if (!busy && installed && !audioInstalled && audioAvailable)
                   OutlinedButton(
                     key: Key('install-audio-${lang.language}'),
-                    onPressed: () => delivery.install([lang.audioAssetPack]),
+                    onPressed: () =>
+                        guarded(() => delivery.install([lang.audioAssetPack])),
                     child: Text('${l.install}: ${l.audioLabel}'),
                   ),
                 if (!busy && installed) ...[
@@ -133,10 +149,12 @@ class _LanguageTile extends StatelessWidget {
                         snack(l.englishInUse(names));
                         return;
                       }
-                      if (audioInstalled) {
-                        await delivery.remove(lang.audioAssetPack);
-                      }
-                      await delivery.remove(lang.mainAssetPack);
+                      await guarded(() async {
+                        if (audioInstalled) {
+                          await delivery.remove(lang.audioAssetPack);
+                        }
+                        await delivery.remove(lang.mainAssetPack);
+                      });
                     },
                     child: Text(l.remove),
                   ),

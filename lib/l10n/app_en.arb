@@ -42,5 +42,7 @@
   "languagesNotManaged": "All languages are included in this version of the app.",
   "repair": "Repair",
   "repairStarted": "Downloading the affected files again…",
-  "repairWindows": "Repair the app in Windows Settings: Apps, Installed apps, Quick Lookup Dictionary, Advanced options, Repair."
+  "repairWindows": "Repair the app in Windows Settings: Apps, Installed apps, Quick Lookup Dictionary, Advanced options, Repair.",
+  "stateNotInBuild": "Not included in this build",
+  "downloadFailed": "The download could not start. Check the connection and try again."
 }

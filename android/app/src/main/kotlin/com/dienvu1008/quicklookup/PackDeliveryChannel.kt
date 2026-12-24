@@ -31,22 +31,38 @@ class PackDeliveryChannel(private val context: Context, messenger: BinaryMesseng
                     for (n in names) out[n] = manager.getPackLocation(n)?.assetsPath()
                     result.success(out)
                 }
+                // One request per pack: a single name that is not in this build
+                // makes getPackStates fail for the whole list (found on device,
+                // 2026-12-24). Such packs are reported with status -1.
                 "states" -> {
                     val names = call.arguments<List<String>>() ?: emptyList()
-                    manager.getPackStates(names)
-                        .addOnSuccessListener { states ->
-                            val out = HashMap<String, Map<String, Any>>()
-                            for ((k, v) in states.packStates()) {
-                                out[k] = mapOf(
+                    val out = HashMap<String, Map<String, Any>>()
+                    if (names.isEmpty()) {
+                        result.success(out)
+                        return@setMethodCallHandler
+                    }
+                    var pending = names.size
+                    fun done() {
+                        pending -= 1
+                        if (pending == 0) result.success(out)
+                    }
+                    for (n in names) {
+                        manager.getPackStates(listOf(n))
+                            .addOnSuccessListener { states ->
+                                val v = states.packStates()[n]
+                                out[n] = if (v == null) mapOf("status" to NOT_IN_BUILD) else mapOf(
                                     "status" to v.status(),
                                     "downloaded" to v.bytesDownloaded(),
                                     "total" to v.totalBytesToDownload(),
                                     "error" to v.errorCode(),
                                 )
+                                done()
                             }
-                            result.success(out)
-                        }
-                        .addOnFailureListener { result.error("states", it.message, null) }
+                            .addOnFailureListener {
+                                out[n] = mapOf("status" to NOT_IN_BUILD)
+                                done()
+                            }
+                    }
                 }
                 "fetch" -> {
                     val names = call.arguments<List<String>>() ?: emptyList()
@@ -86,6 +102,11 @@ class PackDeliveryChannel(private val context: Context, messenger: BinaryMesseng
                 listener = null
             }
         })
+    }
+
+    companion object {
+        /** Status for an asset pack that this build does not contain. */
+        const val NOT_IN_BUILD = -1
     }
 
     fun dispose() {

@@ -14,6 +14,19 @@ void main() {
     expect(LanguageRules.packsToInstall('de', {'lang_en': _in}), ['lang_de']);
   });
 
+  test('packs missing from the build are never requested', () {
+    const notInBuild = DeliveryState(DeliveryStatus.notInBuild);
+    expect(LanguageRules.packsToInstall('zh', {'lang_en': notInBuild}), [
+      'lang_zh',
+    ]);
+    expect(
+      LanguageRules.packsToInstall('vi', {
+        'audio_vi': notInBuild,
+      }, withAudio: true),
+      ['lang_vi'],
+    );
+  });
+
   test('audio is installed only on request', () {
     expect(LanguageRules.packsToInstall('vi', const {}), ['lang_vi']);
     expect(LanguageRules.packsToInstall('vi', const {}, withAudio: true), [

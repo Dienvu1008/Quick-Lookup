@@ -18,11 +18,15 @@ abstract final class LanguageRules {
     bool withAudio = false,
   }) {
     final l = LanguagePacks(language);
+    // Play rejects the whole request if one name is not in the build
+    // (found on device, 2026-12-24), so such packs are never requested.
+    bool wanted(String p) =>
+        !isInstalled(states, p) &&
+        states[p]?.status != DeliveryStatus.notInBuild;
     return [
-      if (!isInstalled(states, l.mainAssetPack)) l.mainAssetPack,
-      if (withAudio && !isInstalled(states, l.audioAssetPack)) l.audioAssetPack,
-      if (needsEnglish.contains(language) && !isInstalled(states, 'lang_en'))
-        'lang_en',
+      if (wanted(l.mainAssetPack)) l.mainAssetPack,
+      if (withAudio && wanted(l.audioAssetPack)) l.audioAssetPack,
+      if (needsEnglish.contains(language) && wanted('lang_en')) 'lang_en',
     ];
   }
 

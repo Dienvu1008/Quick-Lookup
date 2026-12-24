@@ -142,4 +142,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get repairWindows =>
       'Repair the app in Windows Settings: Apps, Installed apps, Quick Lookup Dictionary, Advanced options, Repair.';
+
+  @override
+  String get stateNotInBuild => 'Not included in this build';
+
+  @override
+  String get downloadFailed =>
+      'The download could not start. Check the connection and try again.';
 }

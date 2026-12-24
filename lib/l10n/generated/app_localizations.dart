@@ -307,6 +307,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repair the app in Windows Settings: Apps, Installed apps, Quick Lookup Dictionary, Advanced options, Repair.'**
   String get repairWindows;
+
+  /// No description provided for @stateNotInBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included in this build'**
+  String get stateNotInBuild;
+
+  /// No description provided for @downloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The download could not start. Check the connection and try again.'**
+  String get downloadFailed;
 }
 
 class _AppLocalizationsDelegate

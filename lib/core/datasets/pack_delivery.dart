@@ -43,6 +43,9 @@ enum DeliveryStatus {
   needsConfirmation,
   failed,
   canceled,
+
+  /// The asset pack is not part of this build (development bundles).
+  notInBuild,
   unknown,
 }
 
@@ -76,6 +79,7 @@ final class DeliveryState {
     7 => DeliveryStatus.waitingForWifi,
     8 => DeliveryStatus.notInstalled,
     9 => DeliveryStatus.needsConfirmation,
+    -1 => DeliveryStatus.notInBuild,
     _ => DeliveryStatus.unknown,
   };
 }
@@ -166,9 +170,32 @@ final class PlayAssetPackDelivery implements PackDelivery {
     }
   }
 
+  /// Asset packs meant to be on the device right after install. Play starts
+  /// them by itself; the app requests them too if they are still missing
+  /// (for example after the user cleared storage, or in local testing).
+  static const fastFollow = ['lang_en', 'lang_vi'];
+
   @override
   Future<Directory> preparePackDirectory(Directory dataDirectory) async {
-    final sources = [for (final p in (await _locations()).values) Directory(p)];
+    final locations = await _locations();
+    final missing = [
+      for (final p in fastFollow)
+        if (!locations.containsKey(p)) p,
+    ];
+    if (missing.isNotEmpty) {
+      final s = await states(missing);
+      final toFetch = [
+        for (final p in missing)
+          if (s[p]?.status == DeliveryStatus.notInstalled ||
+              s[p]?.status == DeliveryStatus.canceled ||
+              s[p]?.status == DeliveryStatus.failed)
+            p,
+      ];
+      if (toFetch.isNotEmpty) {
+        unawaited(install(toFetch).catchError((Object _) {}));
+      }
+    }
+    final sources = [for (final p in locations.values) Directory(p)];
     final dev = await _channel.invokeMethod<String>('devPackDirectory');
     if (dev != null && Directory(dev).existsSync()) sources.add(Directory(dev));
     final view = await buildPackView(
@@ -212,10 +239,33 @@ final class PlayAssetPackDelivery implements PackDelivery {
       _channel.invokeMethod<void>('fetch', assetPacks);
 
   @override
-  Future<void> remove(String assetPack) =>
-      _channel.invokeMethod<void>('remove', assetPack);
+  Future<void> remove(String assetPack) async {
+    await _channel.invokeMethod<void>('remove', assetPack);
+    // Play reports no state change when a pack is removed (found on device,
+    // 2026-12-24), so the app announces it itself.
+    _local.add(assetPack);
+  }
+
+  final _local = StreamController<String>.broadcast();
 
   @override
-  Stream<String> get changes =>
-      _events.receiveBroadcastStream().map((e) => (e as Map)['name'] as String);
+  Stream<String> get changes {
+    late StreamController<String> out;
+    StreamSubscription<String>? platform;
+    StreamSubscription<String>? local;
+    out = StreamController<String>(
+      onListen: () {
+        platform = _events
+            .receiveBroadcastStream()
+            .map((e) => (e as Map)['name'] as String)
+            .listen(out.add, onError: out.addError);
+        local = _local.stream.listen(out.add);
+      },
+      onCancel: () async {
+        await platform?.cancel();
+        await local?.cancel();
+      },
+    );
+    return out.stream;
+  }
 }

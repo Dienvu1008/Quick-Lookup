@@ -140,4 +140,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get repairWindows =>
       'Hãy sửa ứng dụng trong Cài đặt Windows: Ứng dụng, Ứng dụng đã cài, Quick Lookup Dictionary, Tùy chọn nâng cao, Sửa chữa.';
+
+  @override
+  String get stateNotInBuild => 'Không có trong bản này';
+
+  @override
+  String get downloadFailed =>
+      'Không bắt đầu tải được. Hãy kiểm tra kết nối rồi thử lại.';
 }
