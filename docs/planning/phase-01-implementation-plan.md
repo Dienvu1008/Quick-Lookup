@@ -61,13 +61,14 @@ Status (2026-12-24): bookmark per meaning on the entry screen; Saved words scree
 Native module (hotkey, tray, selection capture, popup), settings for hotkey and capture method, start at sign-in, optional middle-click (per S2), crash-safe clipboard restore.
 
 Exit: A-11, A-12.
-Status (2026-12-24): one window is the app, the popup and the resident tray window (C++ runner: `flutter_window.cpp`, `selection_capture.cpp`, `startup.cpp`); hotkey with Settings (modifiers and key, conflict reported), selection read by UI Automation first and a simulated copy that puts every clipboard format back, tray menu (open, look up the clipboard, settings, quit), close keeps the app in the tray, single instance, start at sign-in for unpackaged builds, compact popup (candidates, translations, definitions, pronounce, open in the app, Esc), lookups in the history. Measured in Notepad and Edge: popup content p95 73 to 114 ms with UI Automation, clipboard unchanged after simulated copies, 175 to 188 MB resident ([record](../verification/phase-01-step-5-windows.md)). Open: other apps of A-11 (Chrome, Word, a PDF viewer, VS Code), the 8-hour soak of A-12 (running), elevated windows, two monitors, MSIX `StartupTask`; middle-click waits for spike S2.
+Status (2026-12-24): one window is the app, the popup and the resident tray window (C++ runner: `flutter_window.cpp`, `selection_capture.cpp`, `startup.cpp`); hotkey with Settings (modifiers and key, conflict reported), selection read by UI Automation first and a simulated copy that puts every clipboard format back, tray menu (open, look up the clipboard, settings, quit), close keeps the app in the tray, single instance, start at sign-in for unpackaged builds, compact popup (candidates, translations, definitions, pronounce, open in the app, Esc), lookups in the history. Measured in Notepad and Edge: popup content p95 73 to 114 ms with UI Automation, clipboard unchanged after simulated copies, 175 to 188 MB resident ([record](../verification/phase-01-step-5-windows.md)). A-12: a 14-hour resident run with 2,639 lookups, private memory 155 to 170 MB, no hang. Open: other apps of A-11 (Chrome, Word, a PDF viewer, VS Code), elevated windows, two monitors, MSIX `StartupTask`; middle-click waits for spike S2.
 
 ## Step 6: Android intake (M)
 
 Share target, `PROCESS_TEXT`, deep links, optional tile, singleTop launch behavior, Android Auto Backup rules.
 
 Exit: A-13.
+Status (2026-12-25): `IntakeActivity` (selection menu, share, `quicklookup://lookup` links) and the clipboard tile hand the text to the running app in its own task; the lookup screen shows the entry, records the history and returns to the calling app on Back. Checked on the phone: Chrome's selection menu, cold start, share, links (including a bad language tag), one task ([record](../verification/phase-01-step-6-android.md)). Waiting for the owner: share from a messaging app, a PDF reader, the tile. Auto Backup rules were done in step 4.
 
 ## Step 7: Hardening (M)
 

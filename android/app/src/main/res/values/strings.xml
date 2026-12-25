@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Name in other apps' selection menu and share sheet: short and
+         recognizable (spike S6, finding 7). -->
+    <string name="intake_label">Quick Lookup</string>
+    <string name="tile_label">Look up the clipboard</string>
+</resources>

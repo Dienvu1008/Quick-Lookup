@@ -48,11 +48,20 @@ Memory (P-08, ≤ 250 MB resident): 175 to 188 MB working set, 153 to 162 MB pri
 | Chrome, Word, Acrobat or another PDF viewer, VS Code (A-11) | Only Notepad and Edge are installed here | Owner hands-on check, or a machine with them |
 | Elevated target windows | UIPI blocks reading; the popup says so and shows the clipboard | Check with an administrator Notepad |
 | Two monitors, mixed DPI | Placement uses the cursor's monitor | Owner check |
-| 8-hour resident run (A-12) | Memory growth P-09, hangs | Soak mode `QL_SOAK_SECONDS`; results below |
 | Start at sign-in in the MSIX build | The Run value does not apply to packaged apps; a `StartupTask` in the manifest is needed | Release packaging (step 8) |
 | Middle-click lookup | Optional and decided by spike S2, which has not run | Later |
 | Real human use | The harness is faster than a person and never moves the mouse during a lookup | Owner check |
 
 ## Soak
 
-Started 2026-12-24 18:13 with `QL_SOAK_SECONDS=20` (a lookup every 20 s in the off-screen window, no history), sampled every 5 minutes. Results are added when the run ends.
+Started 2026-12-24 18:13 with `QL_SOAK_SECONDS=20` (a lookup every 20 s in the off-screen window, no history) and stopped 2026-12-25 09:00, after 14 h 40 min and 2,639 lookups. Process samples every 5 minutes for the first 8 h 20 min (100 samples):
+
+| Measure | First hour | Whole run |
+|---|---|---|
+| Private memory | 155 to 167 MB | 155 to 170 MB |
+| Handles | 683 to 686 | 683 to 686 |
+| Threads | 24 to 30 | 24 to 30 |
+| Responding | always | always |
+| CPU time | | 66 s in 8 h 15 min |
+
+The Dart log (every 10 minutes) continued to the end without a gap; resident memory reported by Dart stayed between 75 and 209 MB (Windows trims the working set when idle). **A-12 is met on this machine**: no crash or hang, private memory growth 3 MB after the first hour (P-09 allows 30 MB). Sleep and resume, session lock and the hotkey after them were not part of this run.

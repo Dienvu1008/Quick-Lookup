@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quicklookup/app.dart';
 import 'package:quicklookup/core/platform/desktop.dart';
+import 'package:quicklookup/core/platform/intake.dart';
 import 'package:quicklookup/core/providers.dart';
 import 'package:quicklookup/core/sdk/lookup_gateway.dart';
 import 'package:quicklookup/core/speech/device_voice.dart';
@@ -33,6 +34,7 @@ Widget testApp(
   AppPaths paths, {
   BackupFiles? backup,
   DesktopIntegration? desktop,
+  Intake? intake,
 }) => ProviderScope(
   overrides: [
     appPathsProvider.overrideWith((ref) async => paths),
@@ -41,6 +43,7 @@ Widget testApp(
     ),
     if (backup != null) backupFilesProvider.overrideWithValue(backup),
     desktopProvider.overrideWithValue(desktop ?? const NoDesktop()),
+    intakeProvider.overrideWithValue(intake ?? const NoIntake()),
   ],
   child: const QuickLookupApp(),
 );

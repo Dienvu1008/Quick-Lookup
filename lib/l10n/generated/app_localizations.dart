@@ -901,6 +901,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quit'**
   String get trayQuit;
+
+  /// No description provided for @nothingToLookUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to look up.'**
+  String get nothingToLookUp;
 }
 
 class _AppLocalizationsDelegate

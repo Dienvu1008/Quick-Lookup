@@ -133,5 +133,6 @@
   "startupPackaged": "Bật trong Cài đặt Windows, Ứng dụng, Khởi động.",
   "trayOpen": "Mở Quick Lookup",
   "trayClipboard": "Tra nội dung bộ nhớ tạm",
-  "trayQuit": "Thoát"
+  "trayQuit": "Thoát",
+  "nothingToLookUp": "Không có gì để tra."
 }

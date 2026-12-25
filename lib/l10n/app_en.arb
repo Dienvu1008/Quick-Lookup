@@ -156,5 +156,6 @@
   "startupPackaged": "Turn this on in Windows Settings, Apps, Startup.",
   "trayOpen": "Open Quick Lookup",
   "trayClipboard": "Look up the clipboard",
-  "trayQuit": "Quit"
+  "trayQuit": "Quit",
+  "nothingToLookUp": "Nothing to look up."
 }

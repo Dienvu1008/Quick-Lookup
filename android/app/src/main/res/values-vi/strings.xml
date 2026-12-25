@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intake_label">Quick Lookup</string>
+    <string name="tile_label">Tra bộ nhớ tạm</string>
+</resources>

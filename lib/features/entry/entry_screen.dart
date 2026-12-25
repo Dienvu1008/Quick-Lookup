@@ -41,22 +41,34 @@ class EntryScreen extends ConsumerWidget {
   final String language;
 
   @override
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+    appBar: AppBar(title: Text(headword)),
+    body: EntryBody(headword: headword, language: language),
+  );
+}
+
+/// Every entry of [headword] in [language], without the app bar; also shown
+/// by the screen for text from other apps.
+class EntryBody extends ConsumerWidget {
+  const EntryBody({super.key, required this.headword, required this.language});
+
+  final String headword;
+  final String language;
+
+  @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final view = ref.watch(
       headwordProvider((headword: headword, language: language)),
     );
-    return Scaffold(
-      appBar: AppBar(title: Text(headword)),
-      body: DictionaryGate(
-        builder: (context, gateway) => view.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => _Message(l.entryNotFound),
-          data: (outcome) => switch (outcome) {
-            Ready(:final value) => _EntryList(gateway: gateway, view: value),
-            _ => _Message(l.entryNotFound),
-          },
-        ),
+    return DictionaryGate(
+      builder: (context, gateway) => view.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) => _Message(l.entryNotFound),
+        data: (outcome) => switch (outcome) {
+          Ready(:final value) => _EntryList(gateway: gateway, view: value),
+          _ => _Message(l.entryNotFound),
+        },
       ),
     );
   }

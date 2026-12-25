@@ -7,6 +7,7 @@ import 'app_info.dart';
 import 'datasets/pack_delivery.dart';
 import 'logging/app_logger.dart';
 import 'platform/desktop.dart';
+import 'platform/intake.dart';
 import 'sdk/lookup_gateway.dart';
 import 'sdk/outcome.dart';
 import 'settings/app_settings.dart';
@@ -124,3 +125,6 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
     await _store?.save(next);
   }
 }
+
+/// Text from other apps (Android); a no-op elsewhere and in tests.
+final intakeProvider = Provider<Intake>((ref) => AndroidIntake.forPlatform());

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/platform/desktop.dart';
+import 'core/platform/intake.dart';
 import 'core/settings/app_settings.dart';
 
 import 'core/datasets/language_rules.dart';
@@ -13,6 +14,7 @@ import 'core/sdk/outcome.dart';
 import 'features/datasets/languages_screen.dart';
 import 'features/entry/entry_screen.dart';
 import 'features/history/history_screen.dart';
+import 'features/intake/intake_screen.dart';
 import 'features/popup/popup_controller.dart';
 import 'features/popup/popup_view.dart';
 import 'features/popup/soak.dart';
@@ -25,7 +27,8 @@ import 'features/vocabulary/saved_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// Routes: `/` search, `/entry/:lang/:headword`, `/saved` (`item/:id`,
-/// `collection/:id`), `/history`, `/settings`, `/status`, `/languages`.
+/// `collection/:id`), `/history`, `/settings`, `/lookup?q=&origin=&lang=`,
+/// `/status`, `/languages`.
 GoRouter buildRouter() => GoRouter(
   routes: [
     GoRoute(
@@ -44,6 +47,14 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: 'languages', builder: (_, _) => const LanguagesScreen()),
         GoRoute(path: 'history', builder: (_, _) => const HistoryScreen()),
         GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
+        GoRoute(
+          path: 'lookup',
+          builder: (_, state) => IntakeScreen(
+            text: state.uri.queryParameters['q'] ?? '',
+            origin: state.uri.queryParameters['origin'] ?? 'share',
+            lang: state.uri.queryParameters['lang'],
+          ),
+        ),
         GoRoute(
           path: 'saved',
           builder: (_, _) => const SavedScreen(),
@@ -131,6 +142,12 @@ class _ShellState extends ConsumerState<_Shell> {
           (_) => widget.router.push('/settings'),
         ),
       );
+    final intake = ref.read(intakeProvider);
+    _subscriptions.add(intake.requests.listen(_showIntake));
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final first = await intake.initial().catchError((Object _) => null);
+      if (first != null && mounted) _showIntake(first);
+    });
     if (_desktop.isSupported) {
       // Warm the dictionary for the first hotkey lookup, each time it opens.
       ref.listenManual(gatewayProvider, (_, next) {
@@ -169,6 +186,25 @@ class _ShellState extends ConsumerState<_Shell> {
       quit: l.trayQuit,
       tooltip: l.appTitle,
     )).ignore();
+  }
+
+  /// Text from another app: its entry on the lookup screen. A lookup screen
+  /// on top is replaced, so Back still returns to the other app.
+  void _showIntake(IntakeRequest r) {
+    final uri = Uri(
+      path: '/lookup',
+      queryParameters: {
+        'q': r.text,
+        'origin': r.origin,
+        if (r.lang != null) 'lang': r.lang!,
+      },
+    ).toString();
+    final top = widget.router.state.uri.path;
+    if (top == '/lookup') {
+      widget.router.pushReplacement(uri);
+    } else {
+      widget.router.push(uri);
+    }
   }
 
   void _openInApp({String? language, String? headword, String? query}) {
