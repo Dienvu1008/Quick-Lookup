@@ -28,7 +28,7 @@ A CI step audits the merged Android manifest and the MSIX manifest against these
 
 | Risk | Mitigation |
 |---|---|
-| Simulated copy exposes the user's selection to clipboard history and cloud clipboard | Prefer UI Automation; restore the previous clipboard; disclose; setting to disable simulated copy |
+| Simulated copy exposes the user's selection to clipboard history and cloud clipboard | Done in step 5: UI Automation first (reads the selection without the clipboard); the copy puts every saved format back and marks the restored copy so history and cloud clipboard skip it; the copied selection itself can still enter clipboard history, which the settings text says; "Accessibility only" never touches the clipboard |
 | Low-level mouse hook could be read as a keylogger by security software | Hook is opt-in, off by default, handles only the configured middle-click gesture, no logging of events, source is public |
 | Always-on-top popup could cover sensitive windows | Popup is small, dismisses on Esc and focus loss, never captures keystrokes beyond its own controls |
 | Global hotkey conflicts | Registration failure is reported and the key can be changed |

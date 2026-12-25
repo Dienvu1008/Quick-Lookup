@@ -10,6 +10,7 @@ All notable changes to this project are recorded here. The format follows
 - `lexicon_sdk` `sdk-v0.10.0`: search finds base forms itself (the app's tokenizer workaround is removed) and tap-to-lookup of "looked" offers "look". A headword spelled exactly as typed ranks first ("house" before "House").
 
 ### Added
+- Phase 01 step 5 (Windows): hotkey lookup of the selected text in any app (UI Automation first, then a simulated copy that restores the clipboard), compact popup at the cursor, tray icon and menu, Settings for the hotkey and the capture method, keep running in the tray, start at sign-in, single instance.
 - Phase 01 step 4: saved words with notes, tags and collections; lookup history with an off switch; backup export and restore; Android Auto Backup of the User Database only.
 - Phase 01 step 3: search with language scope and suggestions, entry view (translations with indirect ones labelled, senses, examples, forms, IPA, pronunciation, pictures, source), tap-to-lookup in example sentences, a status screen, and golden tests against the real packs. The temporary pronunciation check is replaced by the entry's pronounce button.
 - Phase 01 step 2b: dataset delivery on Android (Play Asset Delivery asset packs, a linked pack directory, automatic request of fast-follow packs, a language manager with English installed alongside German and Chinese, Repair for damaged packs); verified on a phone in local-testing mode.

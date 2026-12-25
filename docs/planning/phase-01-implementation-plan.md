@@ -61,6 +61,7 @@ Status (2026-12-24): bookmark per meaning on the entry screen; Saved words scree
 Native module (hotkey, tray, selection capture, popup), settings for hotkey and capture method, start at sign-in, optional middle-click (per S2), crash-safe clipboard restore.
 
 Exit: A-11, A-12.
+Status (2026-12-24): one window is the app, the popup and the resident tray window (C++ runner: `flutter_window.cpp`, `selection_capture.cpp`, `startup.cpp`); hotkey with Settings (modifiers and key, conflict reported), selection read by UI Automation first and a simulated copy that puts every clipboard format back, tray menu (open, look up the clipboard, settings, quit), close keeps the app in the tray, single instance, start at sign-in for unpackaged builds, compact popup (candidates, translations, definitions, pronounce, open in the app, Esc), lookups in the history. Measured in Notepad and Edge: popup content p95 73 to 114 ms with UI Automation, clipboard unchanged after simulated copies, 175 to 188 MB resident ([record](../verification/phase-01-step-5-windows.md)). Open: other apps of A-11 (Chrome, Word, a PDF viewer, VS Code), the 8-hour soak of A-12 (running), elevated windows, two monitors, MSIX `StartupTask`; middle-click waits for spike S2.
 
 ## Step 6: Android intake (M)
 

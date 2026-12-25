@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app_info.dart';
 import 'datasets/pack_delivery.dart';
 import 'logging/app_logger.dart';
+import 'platform/desktop.dart';
 import 'sdk/lookup_gateway.dart';
 import 'sdk/outcome.dart';
+import 'settings/app_settings.dart';
 import 'speech/clip_player.dart';
 import 'speech/device_voice.dart';
 import 'storage/app_paths.dart';
@@ -95,3 +97,30 @@ final languageStatesProvider = StreamProvider<Map<String, DeliveryState>>((
 final backupFilesProvider = Provider<BackupFiles>(
   (ref) => const PickerBackupFiles(),
 );
+
+/// The Windows hotkey, popup and tray; a no-op elsewhere and in tests.
+final desktopProvider = Provider<DesktopIntegration>(
+  (ref) => WindowsDesktop.forPlatform(),
+);
+
+/// Device settings from `settings.json` in the data directory.
+final settingsProvider = AsyncNotifierProvider<SettingsNotifier, AppSettings>(
+  SettingsNotifier.new,
+);
+
+class SettingsNotifier extends AsyncNotifier<AppSettings> {
+  SettingsStore? _store;
+
+  @override
+  Future<AppSettings> build() async {
+    final data = (await ref.watch(appPathsProvider.future)).dataDirectory;
+    final sep = Platform.pathSeparator;
+    _store = SettingsStore(File('${data.path}${sep}settings.json'));
+    return _store!.load();
+  }
+
+  Future<void> save(AppSettings next) async {
+    state = AsyncData(next);
+    await _store?.save(next);
+  }
+}

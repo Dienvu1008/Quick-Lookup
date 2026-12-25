@@ -715,6 +715,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get moreActions;
+
+  /// No description provided for @popupNothingSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a word or phrase in any app, then press {hotkey}.'**
+  String popupNothingSelected(String hotkey);
+
+  /// No description provided for @popupFromClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'From the clipboard'**
+  String get popupFromClipboard;
+
+  /// No description provided for @popupElevated.
+  ///
+  /// In en, this message translates to:
+  /// **'This window runs as administrator, so its selection cannot be read. The clipboard text is shown instead.'**
+  String get popupElevated;
+
+  /// No description provided for @popupCopySkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Your clipboard holds something large, so the selection was not copied. The clipboard text is shown instead.'**
+  String get popupCopySkipped;
+
+  /// No description provided for @openInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Quick Lookup'**
+  String get openInApp;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @searchInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in Quick Lookup'**
+  String get searchInApp;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @hotkeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lookup hotkey'**
+  String get hotkeyTitle;
+
+  /// No description provided for @hotkeyKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get hotkeyKey;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @hotkeyOk.
+  ///
+  /// In en, this message translates to:
+  /// **'{hotkey} is ready.'**
+  String hotkeyOk(String hotkey);
+
+  /// No description provided for @hotkeyInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{hotkey} is used by another app. Choose another combination.'**
+  String hotkeyInUse(String hotkey);
+
+  /// No description provided for @hotkeyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Ctrl, Alt or Win together with a key.'**
+  String get hotkeyInvalid;
+
+  /// No description provided for @captureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the selection'**
+  String get captureTitle;
+
+  /// No description provided for @captureAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic (recommended)'**
+  String get captureAuto;
+
+  /// No description provided for @captureAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads the selection through Windows accessibility. If an app does not offer it, copies the selection and then puts your clipboard back.'**
+  String get captureAutoHint;
+
+  /// No description provided for @captureUia.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility only'**
+  String get captureUia;
+
+  /// No description provided for @captureUiaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Never touches the clipboard. Some apps do not offer their selection this way.'**
+  String get captureUiaHint;
+
+  /// No description provided for @captureCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy only'**
+  String get captureCopy;
+
+  /// No description provided for @captureCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Works in most apps. The copied text can appear in Windows clipboard history.'**
+  String get captureCopyHint;
+
+  /// No description provided for @captureClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard only'**
+  String get captureClipboard;
+
+  /// No description provided for @captureClipboardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the text yourself, then press the hotkey.'**
+  String get captureClipboardHint;
+
+  /// No description provided for @keepInTray.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running in the notification area'**
+  String get keepInTray;
+
+  /// No description provided for @keepInTrayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing the window keeps the hotkey working. Quit from the tray icon.'**
+  String get keepInTrayHint;
+
+  /// No description provided for @startAtSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at sign-in'**
+  String get startAtSignIn;
+
+  /// No description provided for @startAtSignInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in the notification area when you sign in to Windows.'**
+  String get startAtSignInHint;
+
+  /// No description provided for @startupPackaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this on in Windows Settings, Apps, Startup.'**
+  String get startupPackaged;
+
+  /// No description provided for @trayOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Quick Lookup'**
+  String get trayOpen;
+
+  /// No description provided for @trayClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up the clipboard'**
+  String get trayClipboard;
+
+  /// No description provided for @trayQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get trayQuit;
 }
 
 class _AppLocalizationsDelegate

@@ -1,13 +1,23 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/platform/desktop.dart';
+import 'core/settings/app_settings.dart';
+
 import 'core/datasets/language_rules.dart';
 import 'core/providers.dart';
+import 'core/sdk/outcome.dart';
 import 'features/datasets/languages_screen.dart';
 import 'features/entry/entry_screen.dart';
 import 'features/history/history_screen.dart';
+import 'features/popup/popup_controller.dart';
+import 'features/popup/popup_view.dart';
+import 'features/popup/soak.dart';
 import 'features/search/search_screen.dart';
+import 'features/settings/settings_screen.dart';
 import 'features/status/status_screen.dart';
 import 'features/vocabulary/collection_screen.dart';
 import 'features/vocabulary/saved_item_screen.dart';
@@ -15,12 +25,13 @@ import 'features/vocabulary/saved_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// Routes: `/` search, `/entry/:lang/:headword`, `/saved` (`item/:id`,
-/// `collection/:id`), `/history`, `/status`, `/languages`.
+/// `collection/:id`), `/history`, `/settings`, `/status`, `/languages`.
 GoRouter buildRouter() => GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      builder: (_, _) => const SearchScreen(),
+      builder: (_, state) =>
+          SearchScreen(initialQuery: state.uri.queryParameters['q']),
       routes: [
         GoRoute(
           path: 'entry/:lang/:headword',
@@ -32,6 +43,7 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: 'status', builder: (_, _) => const StatusScreen()),
         GoRoute(path: 'languages', builder: (_, _) => const LanguagesScreen()),
         GoRoute(path: 'history', builder: (_, _) => const HistoryScreen()),
+        GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
         GoRoute(
           path: 'saved',
           builder: (_, _) => const SavedScreen(),
@@ -81,19 +93,100 @@ class _QuickLookupAppState extends State<QuickLookupApp> {
       useMaterial3: true,
     ),
     routerConfig: _router,
-    builder: (context, child) => _PackWatcher(child: child!),
+    builder: (context, child) => _Shell(router: _router, child: child!),
   );
 }
 
-/// Reopens the dictionary when a language is installed or removed, on
-/// whichever screen the user is.
-class _PackWatcher extends ConsumerWidget {
-  const _PackWatcher({required this.child});
+/// Wraps every screen: reopens the dictionary when a language is installed
+/// or removed, and on Windows connects the hotkey popup. While the popup is
+/// on screen the app's screens stay alive behind it (offstage), so closing
+/// the popup returns to where the user was.
+class _Shell extends ConsumerStatefulWidget {
+  const _Shell({required this.router, required this.child});
 
+  final GoRouter router;
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Shell> createState() => _ShellState();
+}
+
+class _ShellState extends ConsumerState<_Shell> {
+  final _subscriptions = <StreamSubscription<void>>[];
+  AppSettings? _configured;
+  PopupSoak? _soak;
+  Locale? _configuredLocale;
+
+  DesktopIntegration get _desktop => ref.read(desktopProvider);
+
+  @override
+  void initState() {
+    super.initState();
+    final popup = ref.read(popupProvider.notifier);
+    _subscriptions
+      ..add(_desktop.lookups.listen((r) => popup.show(r)))
+      ..add(_desktop.hidden.listen((_) => popup.clear()))
+      ..add(
+        _desktop.settingsRequests.listen(
+          (_) => widget.router.push('/settings'),
+        ),
+      );
+    if (_desktop.isSupported) {
+      // Warm the dictionary for the first hotkey lookup, each time it opens.
+      ref.listenManual(gatewayProvider, (_, next) {
+        if (next.value case Ready(:final value)) {
+          value.warmUp().ignore();
+          _soak ??= PopupSoak.startIfRequested(popup, _desktop);
+        }
+      }, fireImmediately: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final s in _subscriptions) {
+      s.cancel();
+    }
+    _soak?.stop();
+    super.dispose();
+  }
+
+  /// Sends the hotkey, capture method and tray texts to the runner once
+  /// the settings are read, and again when they or the language change.
+  void _configure(AppSettings settings) {
+    final locale = Localizations.localeOf(context);
+    if (!_desktop.isSupported ||
+        (identical(settings, _configured) && locale == _configuredLocale)) {
+      return;
+    }
+    _configured = settings;
+    _configuredLocale = locale;
+    final l = AppLocalizations.of(context);
+    _desktop.configure(settings, (
+      open: l.trayOpen,
+      clipboard: l.trayClipboard,
+      settings: l.settingsTitle,
+      quit: l.trayQuit,
+      tooltip: l.appTitle,
+    )).ignore();
+  }
+
+  void _openInApp({String? language, String? headword, String? query}) {
+    if (headword != null && language != null) {
+      widget.router.push(entryPath(language, headword));
+    } else {
+      widget.router.go(
+        query == null || query.trim().isEmpty
+            ? '/'
+            : Uri(path: '/', queryParameters: {'q': query.trim()}).toString(),
+      );
+    }
+    ref.read(popupProvider.notifier).clear();
+    _desktop.openApp().ignore();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     ref.listen(languageStatesProvider, (prev, next) {
       final before = prev?.value;
       final after = next.value;
@@ -103,6 +196,27 @@ class _PackWatcher extends ConsumerWidget {
         ref.invalidate(appPathsProvider);
       }
     });
-    return child;
+    final settings = ref.watch(settingsProvider).value;
+    if (settings != null) _configure(settings);
+    final popupShown = ref.watch(
+      popupProvider.select((s) => s.phase != PopupPhase.idle),
+    );
+    return Stack(
+      children: [
+        Offstage(offstage: popupShown, child: widget.child),
+        if (popupShown)
+          Positioned.fill(
+            // Its own overlay: the shell is above the navigator's overlay,
+            // and tooltips need one.
+            child: Overlay(
+              initialEntries: [
+                OverlayEntry(
+                  builder: (_) => PopupView(onOpenInApp: _openInApp),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
   }
 }
