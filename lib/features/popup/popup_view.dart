@@ -181,7 +181,6 @@ class _Entry extends ConsumerWidget {
             IconButton(
               key: const Key('popup-pronounce'),
               tooltip: l.pronounce,
-              visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.volume_up),
               onPressed: () async {
                 final g = await ref.read(gatewayProvider.future);

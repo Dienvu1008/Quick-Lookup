@@ -11,6 +11,7 @@ import 'core/settings/app_settings.dart';
 import 'core/datasets/language_rules.dart';
 import 'core/providers.dart';
 import 'core/sdk/outcome.dart';
+import 'features/credits/credits_screen.dart';
 import 'features/datasets/languages_screen.dart';
 import 'features/entry/entry_screen.dart';
 import 'features/history/history_screen.dart';
@@ -27,7 +28,7 @@ import 'features/vocabulary/saved_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// Routes: `/` search, `/entry/:lang/:headword`, `/saved` (`item/:id`,
-/// `collection/:id`), `/history`, `/settings`, `/lookup?q=&origin=&lang=`,
+/// `collection/:id`), `/history`, `/settings`, `/credits`, `/lookup?q=&origin=&lang=`,
 /// `/status`, `/languages`.
 GoRouter buildRouter() => GoRouter(
   routes: [
@@ -44,6 +45,7 @@ GoRouter buildRouter() => GoRouter(
           ),
         ),
         GoRoute(path: 'status', builder: (_, _) => const StatusScreen()),
+        GoRoute(path: 'credits', builder: (_, _) => const CreditsScreen()),
         GoRoute(path: 'languages', builder: (_, _) => const LanguagesScreen()),
         GoRoute(path: 'history', builder: (_, _) => const HistoryScreen()),
         GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),

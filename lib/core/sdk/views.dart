@@ -268,3 +268,36 @@ final class HistoryEntryView {
   final String kind;
   final DateTime at;
 }
+
+/// One data source of the installed packs, for the credits screen.
+final class CreditView {
+  const CreditView({
+    required this.name,
+    required this.version,
+    required this.kind,
+    required this.licenseId,
+    required this.licenseUrl,
+    required this.attribution,
+    required this.sourceUrl,
+    required this.packIds,
+  });
+
+  final String name;
+  final String version;
+
+  /// `content`, `selection`, `audio`, `media` or `annotations`.
+  final String kind;
+  final String licenseId;
+  final String licenseUrl;
+  final String attribution;
+  final String sourceUrl;
+  final List<String> packIds;
+}
+
+/// A license text that must be shown in full with the data.
+final class LicenseTextView {
+  const LicenseTextView({required this.title, required this.text});
+
+  final String title;
+  final String text;
+}

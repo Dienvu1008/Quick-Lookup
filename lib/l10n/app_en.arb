@@ -157,5 +157,17 @@
   "trayOpen": "Open Quick Lookup",
   "trayClipboard": "Look up the clipboard",
   "trayQuit": "Quit",
-  "nothingToLookUp": "Nothing to look up."
+  "nothingToLookUp": "Nothing to look up.",
+  "creditsTitle": "Credits and licenses",
+  "creditsDataStatement": "The dictionary data comes from the sources below. The dictionary packs are licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): you may copy, change and share the data under that license, with attribution. Recordings and pictures keep the licenses shown for them.",
+  "creditKind": "{kind, select, content{Dictionary and example sentences} selection{Word selection and frequencies} audio{Pronunciation recordings} media{Pictures} annotations{Emoji names} other{Other}}",
+  "@creditKind": {"placeholders": {"kind": {"type": "String"}}},
+  "creditLicense": "License: {license}",
+  "@creditLicense": {"placeholders": {"license": {"type": "String"}}},
+  "creditPacks": "Packs: {packs}",
+  "@creditPacks": {"placeholders": {"packs": {"type": "String"}}},
+  "licenseTexts": "License texts and open-source software",
+  "appLicense": "Quick Lookup is open-source software under the Apache License 2.0. Its code does not include the dictionary data.",
+  "noSources": "No dictionary packs are open.",
+  "clearSearch": "Clear"
 }

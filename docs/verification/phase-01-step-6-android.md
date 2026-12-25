@@ -23,11 +23,12 @@ This replaces the spike's design, in which every selection-menu lookup created a
 
 The first attempt used `moveTaskToBack` for Back; Android showed the home screen instead of Chrome. Bringing the caller's task forward fixed it.
 
-## Owner checks still needed (A-13)
+## Owner checks (A-13), 2026-12-25
 
-| Check | Why |
+| Check | Result |
 |---|---|
-| Share from a messaging app | Spike S6 found no system share of message text in the chat apps on this phone; any app that offers it (Telegram, Samsung Messages) is enough |
-| A PDF reader's selection menu | Adobe Reader does not list other apps' text actions (spike S6, risk R-25); the tile is the fallback |
-| The Quick Settings tile | Add "Look up the clipboard", copy a word, tap the tile |
-| Timing by hand | The automated runs measured correctness, not latency (spike S6: warm about 90 ms, cold about 0.3 s after `onCreate`) |
+| Share from messaging apps | **Not offered by the apps.** Only Samsung Messages lets the user select text in a message, and its selection menu reaches Quick Lookup; the other chat apps copy the whole message only. A platform limit, as in spike S6; the tile with the clipboard is the fallback |
+| PDF in Samsung Notes | **Works**: the selected word opens in Quick Lookup |
+| Quick Settings tile | **Works** |
+
+A-13 is met with the selection menu in Chrome and a PDF reader (Samsung Notes) and share where apps offer it; messaging apps without text selection are covered by the clipboard tile. The store listing must say which paths need the tile (risk R-25).

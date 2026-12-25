@@ -433,7 +433,6 @@ class _Example extends StatelessWidget {
           IconButton(
             key: Key('lookup-${example.text}'),
             tooltip: l.lookUpWords,
-            visualDensity: VisualDensity.compact,
             icon: const Icon(Icons.touch_app_outlined, size: 20),
             onPressed: () => showLookupSheet(
               context,
@@ -466,7 +465,6 @@ class _SaveButton extends ConsumerWidget {
     return IconButton(
       key: Key('save-$senseId'),
       tooltip: saved ? l.unsaveSense : l.saveSense,
-      visualDensity: VisualDensity.compact,
       isSelected: saved,
       icon: const Icon(Icons.bookmark_border),
       selectedIcon: const Icon(Icons.bookmark),
