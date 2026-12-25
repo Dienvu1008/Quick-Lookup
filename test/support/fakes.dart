@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 import 'package:quicklookup/core/datasets/pack_delivery.dart';
 import 'package:quicklookup/core/platform/desktop.dart';
+import 'package:quicklookup/core/platform/intake.dart';
 import 'package:quicklookup/core/settings/app_settings.dart';
 import 'package:quicklookup/core/speech/device_voice.dart';
 
@@ -149,4 +150,20 @@ final class FakeDesktop implements DesktopIntegration {
 
   @override
   Future<void> log(String line) async {}
+}
+
+/// Android intake driven by the test.
+final class FakeIntake implements Intake {
+  FakeIntake({this.first});
+
+  final IntakeRequest? first;
+  final controller = StreamController<IntakeRequest>.broadcast();
+  int toCallerCalls = 0;
+
+  @override
+  Future<IntakeRequest?> initial() async => first;
+  @override
+  Stream<IntakeRequest> get requests => controller.stream;
+  @override
+  Future<void> toCaller() async => toCallerCalls++;
 }

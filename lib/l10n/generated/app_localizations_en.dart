@@ -528,4 +528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trayQuit => 'Quit';
+
+  @override
+  String get nothingToLookUp => 'Nothing to look up.';
 }

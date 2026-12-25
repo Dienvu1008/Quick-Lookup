@@ -509,4 +509,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get trayQuit => 'Thoát';
+
+  @override
+  String get nothingToLookUp => 'Không có gì để tra.';
 }
