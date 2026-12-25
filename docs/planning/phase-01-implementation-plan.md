@@ -86,6 +86,7 @@ Internal tracks first.
 4. Release pipeline dry run with real packs and signed artifacts ([release process](../engineering/release-process.md)).
 
 Exit: stage 3 of the definition of done (submission). Approval is stage 4.
+Status (2026-12-25, part 1): icons from the owner's artwork, MSIX package with the Store identity and a start-at-sign-in task, listing and privacy-policy drafts; owner decisions listed in the [release checklist](../distribution/release-checklist.md).
 
 ## Dependencies on owner
 
