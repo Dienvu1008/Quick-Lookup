@@ -531,4 +531,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nothingToLookUp => 'Nothing to look up.';
+
+  @override
+  String get creditsTitle => 'Credits and licenses';
+
+  @override
+  String get creditsDataStatement =>
+      'The dictionary data comes from the sources below. The dictionary packs are licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): you may copy, change and share the data under that license, with attribution. Recordings and pictures keep the licenses shown for them.';
+
+  @override
+  String creditKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'content': 'Dictionary and example sentences',
+      'selection': 'Word selection and frequencies',
+      'audio': 'Pronunciation recordings',
+      'media': 'Pictures',
+      'annotations': 'Emoji names',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String creditLicense(String license) {
+    return 'License: $license';
+  }
+
+  @override
+  String creditPacks(String packs) {
+    return 'Packs: $packs';
+  }
+
+  @override
+  String get licenseTexts => 'License texts and open-source software';
+
+  @override
+  String get appLicense =>
+      'Quick Lookup is open-source software under the Apache License 2.0. Its code does not include the dictionary data.';
+
+  @override
+  String get noSources => 'No dictionary packs are open.';
+
+  @override
+  String get clearSearch => 'Clear';
 }

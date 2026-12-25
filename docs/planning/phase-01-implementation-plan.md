@@ -68,13 +68,14 @@ Status (2026-12-24): one window is the app, the popup and the resident tray wind
 Share target, `PROCESS_TEXT`, deep links, optional tile, singleTop launch behavior, Android Auto Backup rules.
 
 Exit: A-13.
-Status (2026-12-25): `IntakeActivity` (selection menu, share, `quicklookup://lookup` links) and the clipboard tile hand the text to the running app in its own task; the lookup screen shows the entry, records the history and returns to the calling app on Back. Checked on the phone: Chrome's selection menu, cold start, share, links (including a bad language tag), one task ([record](../verification/phase-01-step-6-android.md)). Waiting for the owner: share from a messaging app, a PDF reader, the tile. Auto Backup rules were done in step 4.
+Status (2026-12-25): `IntakeActivity` (selection menu, share, `quicklookup://lookup` links) and the clipboard tile hand the text to the running app in its own task; the lookup screen shows the entry, records the history and returns to the calling app on Back. Checked on the phone: Chrome's selection menu, cold start, share, links (including a bad language tag), one task ([record](../verification/phase-01-step-6-android.md)). Owner checks: Samsung Notes (PDF) and the tile work; chat apps offer no text share (only Samsung Messages allows selection), so the tile covers them. A-13 met. Auto Backup rules were done in step 4.
 
 ## Step 7: Hardening (M)
 
 Performance and memory against [targets](../engineering/performance-requirements.md), accessibility pass, Vietnamese strings review, credits screen and license texts, error states, 8-hour soak, offline pass, permission audit.
 
 Exit: A-10, A-14, A-15 and zero open P0/P1 defects.
+Status (2026-12-25): Credits and licenses screen from `dataSources()` with the CC BY-SA 4.0 statement and the required license texts (A-14); accessibility guidelines (labels, 48 dp targets, contrast) pass on the main screens and the popup after four fixes, no overflow at 200 % text; no `INTERNET` permission on Android and no network code (A-10, airplane-mode pass by the owner still open); sizes and memory within the targets; Vietnamese strings reviewed ([record](../verification/phase-01-step-7-hardening.md)). Open: airplane mode and memory on the phone, Play declaration for the asset-delivery foreground service, screen readers by hand.
 
 ## Step 8: Release preparation (M)
 

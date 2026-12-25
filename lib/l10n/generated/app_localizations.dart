@@ -907,6 +907,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to look up.'**
   String get nothingToLookUp;
+
+  /// No description provided for @creditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits and licenses'**
+  String get creditsTitle;
+
+  /// No description provided for @creditsDataStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'The dictionary data comes from the sources below. The dictionary packs are licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): you may copy, change and share the data under that license, with attribution. Recordings and pictures keep the licenses shown for them.'**
+  String get creditsDataStatement;
+
+  /// No description provided for @creditKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, content{Dictionary and example sentences} selection{Word selection and frequencies} audio{Pronunciation recordings} media{Pictures} annotations{Emoji names} other{Other}}'**
+  String creditKind(String kind);
+
+  /// No description provided for @creditLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'License: {license}'**
+  String creditLicense(String license);
+
+  /// No description provided for @creditPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Packs: {packs}'**
+  String creditPacks(String packs);
+
+  /// No description provided for @licenseTexts.
+  ///
+  /// In en, this message translates to:
+  /// **'License texts and open-source software'**
+  String get licenseTexts;
+
+  /// No description provided for @appLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Lookup is open-source software under the Apache License 2.0. Its code does not include the dictionary data.'**
+  String get appLicense;
+
+  /// No description provided for @noSources.
+  ///
+  /// In en, this message translates to:
+  /// **'No dictionary packs are open.'**
+  String get noSources;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearSearch;
 }
 
 class _AppLocalizationsDelegate

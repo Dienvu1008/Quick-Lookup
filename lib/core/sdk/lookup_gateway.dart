@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:lexicon_sdk/lexicon_sdk.dart';
+import 'package:lexicon_sdk/licenses.dart';
 
 import 'outcome.dart';
 import 'user_data.dart';
@@ -624,6 +625,39 @@ final class LookupGateway {
           senseCount: c.senses.length,
         ),
     ];
+  }
+  // --- Credits -------------------------------------------------------------------
+
+  /// Every data source of the open packs, with their licenses (A-14), and
+  /// the license texts that must ship in full for them.
+  Future<Outcome<({List<CreditView> sources, List<LicenseTextView> texts})>>
+  credits() async {
+    final r = await _sdk.dataSources();
+    switch (r) {
+      case Success(:final value):
+        return Ready((
+          sources: [
+            for (final s in value)
+              CreditView(
+                name: s.name,
+                version: s.version,
+                kind: s.kind,
+                licenseId: s.licenseId,
+                licenseUrl: s.licenseUrl,
+                attribution: s.attribution,
+                sourceUrl: s.sourceUrl,
+                packIds: s.packIds,
+              ),
+          ],
+          texts: [
+            for (final t in requiredLicenseTexts(value))
+              LicenseTextView(title: t.title, text: t.text),
+          ],
+        ));
+      case Failure(:final error):
+        _logger.log(LogEvent.fromError(error, level: LogLevel.warning));
+        return Failed(error.message);
+    }
   }
 
   LanguageCode? _language(String? tag) =>

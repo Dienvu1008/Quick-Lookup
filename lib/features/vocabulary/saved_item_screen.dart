@@ -161,6 +161,7 @@ class _ItemViewState extends ConsumerState<_ItemView> {
               hintText: l.addTag,
               suffixIcon: IconButton(
                 key: const Key('add-tag'),
+                tooltip: l.addTag,
                 icon: const Icon(Icons.add),
                 onPressed: _addTag,
               ),

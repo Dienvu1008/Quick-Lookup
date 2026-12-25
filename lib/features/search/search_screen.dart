@@ -178,6 +178,7 @@ class _SearchBodyState extends State<_SearchBody> {
               suffixIcon: _controller.text.isEmpty
                   ? null
                   : IconButton(
+                      tooltip: l.clearSearch,
                       icon: const Icon(Icons.clear),
                       onPressed: () {
                         _controller.clear();

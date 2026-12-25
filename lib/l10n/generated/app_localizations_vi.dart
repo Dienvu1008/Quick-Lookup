@@ -132,7 +132,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get languagesNotManaged => 'Phiên bản này đã có sẵn tất cả ngôn ngữ.';
 
   @override
-  String get repair => 'Sửa';
+  String get repair => 'Sửa lỗi';
 
   @override
   String get repairStarted => 'Đang tải lại các tệp bị lỗi…';
@@ -283,7 +283,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notAvailable =>
-      'Không có trong các từ điển đã cài. Đang hiện nội dung đã lưu kèm.';
+      'Không có trong các từ điển đã cài. Đang hiện nội dung đã lưu lúc đó.';
 
   @override
   String get openEntry => 'Mở mục từ';
@@ -323,7 +323,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get deleteItemConfirm =>
-      'Xoá từ đã lưu này? Ghi chú, nhãn và việc thuộc các bộ sưu tập của nó cũng bị xoá.';
+      'Xoá từ đã lưu này? Ghi chú và nhãn của từ cũng bị xoá, và từ được gỡ khỏi mọi bộ sưu tập.';
 
   @override
   String deleteCollectionConfirm(String name) {
@@ -468,7 +468,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get captureUiaHint =>
-      'Không bao giờ đụng tới bộ nhớ tạm. Một số ứng dụng không cho đọc phần đang chọn theo cách này.';
+      'Không bao giờ dùng bộ nhớ tạm. Một số ứng dụng không cho đọc phần đang chọn theo cách này.';
 
   @override
   String get captureCopy => 'Chỉ sao chép';
@@ -484,7 +484,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get captureClipboardHint => 'Tự sao chép văn bản, rồi bấm phím tắt.';
 
   @override
-  String get keepInTray => 'Tiếp tục chạy ở khu vực thông báo';
+  String get keepInTray => 'Tiếp tục chạy ở khay hệ thống';
 
   @override
   String get keepInTrayHint =>
@@ -495,7 +495,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get startAtSignInHint =>
-      'Chạy ở khu vực thông báo khi bạn đăng nhập Windows.';
+      'Chạy ở khay hệ thống khi bạn đăng nhập Windows.';
 
   @override
   String get startupPackaged =>
@@ -512,4 +512,47 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get nothingToLookUp => 'Không có gì để tra.';
+
+  @override
+  String get creditsTitle => 'Nguồn dữ liệu và giấy phép';
+
+  @override
+  String get creditsDataStatement =>
+      'Dữ liệu từ điển lấy từ các nguồn dưới đây. Các gói từ điển được cấp phép CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): bạn được sao chép, sửa đổi và chia sẻ dữ liệu theo giấy phép đó, kèm ghi nguồn. Bản ghi âm và hình ảnh giữ giấy phép ghi bên cạnh.';
+
+  @override
+  String creditKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'content': 'Từ điển và câu ví dụ',
+      'selection': 'Chọn từ và tần suất',
+      'audio': 'Bản ghi âm phát âm',
+      'media': 'Hình ảnh',
+      'annotations': 'Tên emoji',
+      'other': 'Khác',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String creditLicense(String license) {
+    return 'Giấy phép: $license';
+  }
+
+  @override
+  String creditPacks(String packs) {
+    return 'Gói: $packs';
+  }
+
+  @override
+  String get licenseTexts => 'Văn bản giấy phép và phần mềm nguồn mở';
+
+  @override
+  String get appLicense =>
+      'Quick Lookup là phần mềm nguồn mở theo Giấy phép Apache 2.0. Mã nguồn không bao gồm dữ liệu từ điển.';
+
+  @override
+  String get noSources => 'Chưa mở gói từ điển nào.';
+
+  @override
+  String get clearSearch => 'Xoá nội dung';
 }
