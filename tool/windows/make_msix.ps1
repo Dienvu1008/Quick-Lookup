@@ -31,8 +31,8 @@ if (Test-Path $layout) { throw "$layout exists; move it away first" }
 New-Item -ItemType Directory $layout | Out-Null
 Copy-Item "$release\*" $layout -Recurse
 Copy-Item "$root\windows\msix\Assets" "$layout\Assets" -Recurse
-(Get-Content "$root\windows\msix\AppxManifest.xml" -Raw -Encoding UTF8).Replace('__VERSION__', $version) |
-  Set-Content "$layout\AppxManifest.xml" -Encoding UTF8
+$manifest = (Get-Content "$root\windows\msix\AppxManifest.xml" -Raw -Encoding UTF8).Replace('__VERSION__', $version)
+[IO.File]::WriteAllText("$layout\AppxManifest.xml", $manifest, (New-Object Text.UTF8Encoding $false))
 
 # Packs: the files of catalog.json, read in place by the app (ADR 0004).
 $catalog = Get-Content (Join-Path $PackDir 'catalog.json') -Raw | ConvertFrom-Json

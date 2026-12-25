@@ -51,7 +51,7 @@ New-Item -ItemType Directory "$res\mipmap-anydpi-v26" -Force | Out-Null
     <background android:drawable="@mipmap/ic_launcher_background"/>
     <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
 </adaptive-icon>
-'@ | Set-Content "$res\mipmap-anydpi-v26\ic_launcher.xml" -Encoding UTF8
+'@ | ForEach-Object { [IO.File]::WriteAllText("$res\mipmap-anydpi-v26\ic_launcher.xml", $_, (New-Object Text.UTF8Encoding $false)) }
 
 # Windows: the glyph up to 32 px (tray, title bar), the picture above.
 $ico = New-Object 'Collections.Generic.List[Drawing.Bitmap]'
