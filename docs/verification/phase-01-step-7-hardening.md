@@ -16,7 +16,8 @@ The Credits and licenses screen (Dictionary status, "Credits and licenses") is b
 | P-05 Android intake warm ≤ 500 ms, cold ≤ 2 s | warm about 90 ms, cold about 0.3 s after `onCreate` | Spike S6; step 6 kept one task, so warm requests no longer start a Flutter engine |
 | P-08 Windows resident ≤ 250 MB | 175 to 188 MB working set | Step 5 |
 | P-09 growth after 8 h ≤ 30 MB | 3 MB private (14 h, 2,639 lookups) | Step 5 soak |
-| P-10 Android ≤ 300 MB PSS | 118 MB (spike S6, four core packs) | Not re-measured: the phone was offline during this step |
+| P-10 Android ≤ 300 MB PSS | 203 MB after six lookups (en and vi packs, `dumpsys meminfo`, 2026-12-25) | Phone |
+| A-01 second start ≤ 3 s | Android cold start to the first frame 343 to 452 ms over 5 starts (`am start -W`) | Phone |
 | P-11 Windows idle CPU ≤ 0.5 % | 66 s CPU in 8 h 15 min with a lookup every 20 s | Step 5 soak |
 | P-13 Android base ≤ 40 MB | 23 MB (arm64 split 21.9 MB + master 1.1 MB) | Bundletool output |
 | P-13 MSIX code ≤ 60 MB | 32.5 MB (release folder without packs) | Windows build |
@@ -25,7 +26,7 @@ Accessibility, checked with Flutter's guidelines (`meetsGuideline`) on the searc
 
 ## A-10: offline
 
-The Android app has **no `INTERNET` permission** (`aapt2 dump permissions`), so it cannot reach the network; the Windows app has no network code (`lib/` uses no HTTP or sockets). Dictionary, search, lookup, pronunciation from packs, saved words, history and backup files are all local. Pack downloads go through Google Play, not the app. An airplane-mode pass on the phone is still to be done by the owner (adb runs over Wi-Fi on this phone).
+The Android app has **no `INTERNET` permission** (`aapt2 dump permissions`), so it cannot reach the network; the Windows app has no network code (`lib/` uses no HTTP or sockets). Dictionary, search, lookup, pronunciation from packs, saved words, history and backup files are all local. Pack downloads go through Google Play, not the app. **The owner ran the app in airplane mode on 2026-12-25: everything worked** (A-10 met).
 
 ## Permission audit (Android)
 
@@ -42,6 +43,5 @@ All 145 strings exist in Vietnamese. Reviewed for consistency: "khay hệ thốn
 
 ## Open
 
-- Airplane-mode pass and a fresh memory reading on the phone (owner, with the phone connected).
 - Play Console declaration for the data-sync foreground service, or removal of the WorkManager permissions after a real Play delivery test (step 8).
-- Screen readers (TalkBack, Narrator) by hand.
+- Screen readers (TalkBack, Narrator) by hand: not planned by the owner for Phase 01; the guideline tests cover labels.
