@@ -30,6 +30,17 @@ $layout = Join-Path $Out "layout_$version"
 if (Test-Path $layout) { throw "$layout exists; move it away first" }
 New-Item -ItemType Directory $layout | Out-Null
 Copy-Item "$release\*" $layout -Recurse
+# The runner links the MSVC runtime dynamically. The manifest declares no
+# VCLibs framework, so the package carries the DLLs app-locally; without them
+# the app does not start on a PC that has no Visual C++ Redistributable.
+$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+$vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+$crt = Get-ChildItem (Join-Path $vs 'VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT') -Directory |
+  Sort-Object FullName -Descending | Select-Object -First 1
+if (-not $crt) { throw "no VC++ redist CRT folder under $vs" }
+foreach ($dll in 'vcruntime140.dll', 'vcruntime140_1.dll', 'msvcp140.dll') {
+  Copy-Item (Join-Path $crt.FullName $dll) $layout
+}
 Copy-Item "$root\windows\msix\Assets" "$layout\Assets" -Recurse
 $manifest = (Get-Content "$root\windows\msix\AppxManifest.xml" -Raw -Encoding UTF8).Replace('__VERSION__', $version)
 [IO.File]::WriteAllText("$layout\AppxManifest.xml", $manifest, (New-Object Text.UTF8Encoding $false))
