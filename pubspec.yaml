@@ -2,7 +2,7 @@ name: quicklookup
 description: Quick Lookup Dictionary, a multilingual dictionary and language companion built on the Language Knowledge Platform SDK.
 publish_to: none
 # App version. Keep lib/core/app_info.dart in sync (checked by test/core/app_info_test.dart).
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.10.0

@@ -12,6 +12,9 @@ Status on 2026-12-25. "Owner" items need a decision or an account; the others ar
 | Privacy policy draft and Play Data safety answers | [privacy-policy.md](privacy-policy.md) |
 | Acceptance A-01 to A-15 | `docs/verification/` step records |
 
+| Windows release package 1.0.0.0 (unsigned for the Store, plus a test-signed copy), app-local VC++ runtime, no development path inside | [microsoft-store-submission.md](microsoft-store-submission.md); built 2026-12-29 |
+## Windows: next steps
+The submission steps, field by field, are in [microsoft-store-submission.md](microsoft-store-submission.md). Remaining owner items for Windows: merge the pull request, run WACK as administrator, privacy policy URL and contact email, screenshots, artwork terms, then Partner Center.
 ## Owner decisions
 
 | Item | Why it is needed | Proposal |
