@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/platform/ocr.dart';
+import '../../core/providers.dart';
 import '../../core/sdk/lookup_gateway.dart';
 import '../../core/sdk/outcome.dart';
 import '../../core/sdk/views.dart';
@@ -65,6 +67,11 @@ class _ReadingBodyState extends ConsumerState<_ReadingBody> {
   _Passage? _passage;
   bool _preparing = false;
 
+  /// The image the text came from, shown while the user checks the
+  /// recognized text. Memory only; cleared with the text.
+  Uint8List? _ocrImage;
+  bool _recognizing = false;
+
   List<String> get _installed => widget.gateway.status.languages;
 
   @override
@@ -79,6 +86,57 @@ class _ReadingBodyState extends ConsumerState<_ReadingBody> {
     if (text.isEmpty || !mounted) return;
     _input.text = text;
     setState(() => _language = guessLanguage(text, _installed));
+  }
+
+  /// Recognizes the text of [image] with the device's OCR in the chosen
+  /// language and puts it in the text box for checking.
+  Future<void> _recognize(Uint8List? image) async {
+    final l = AppLocalizations.of(context);
+    if (image == null || !mounted) return;
+    final ocr = ref.read(textRecognizerProvider);
+    setState(() => _recognizing = true);
+    final installed = await ocr.languages();
+    final wanted = _language;
+    final ocrLanguage = wanted == null
+        ? null
+        : ocrLanguageFor(wanted, installed);
+    final r = await ocr.recognize(image, language: ocrLanguage);
+    if (!mounted) return;
+    setState(() => _recognizing = false);
+    switch (r) {
+      case OcrText(:final text) when text.trim().isNotEmpty:
+        final reading = ocrTextForReading(text);
+        _input.text = reading;
+        setState(() {
+          _ocrImage = image;
+          _language = wanted ?? guessLanguage(reading, _installed);
+        });
+        if (wanted != null && ocrLanguage == null) {
+          showMessage(context, l.ocrNoLanguage(l.languageName(wanted)));
+        }
+      case OcrText():
+        showMessage(context, l.ocrNoText);
+      case OcrFailure(reason: 'no-language'):
+        showMessage(context, l.ocrNoEngine);
+      case OcrFailure(reason: 'bad-image'):
+        showMessage(context, l.ocrBadImage);
+      case OcrFailure():
+        showMessage(context, l.ocrFailed);
+    }
+  }
+
+  Future<void> _fromFile() async =>
+      _recognize(await ref.read(imageFilesProvider).pickImage());
+
+  Future<void> _fromClipboard() async {
+    final l = AppLocalizations.of(context);
+    final image = await ref.read(textRecognizerProvider).clipboardImage();
+    if (!mounted) return;
+    if (image == null) {
+      showMessage(context, l.ocrNoClipboardImage);
+      return;
+    }
+    await _recognize(image);
   }
 
   Future<void> _read() async {
@@ -129,8 +187,11 @@ class _ReadingBodyState extends ConsumerState<_ReadingBody> {
     );
   }
 
+  bool get _busy => _preparing || _recognizing;
+
   Widget _inputView(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final ocr = ref.watch(textRecognizerProvider);
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 800),
@@ -182,7 +243,7 @@ class _ReadingBodyState extends ConsumerState<_ReadingBody> {
                   key: const Key('reading-start'),
                   icon: const Icon(Icons.chrome_reader_mode_outlined),
                   label: Text(l.readingStart),
-                  onPressed: _preparing ? null : _read,
+                  onPressed: _busy ? null : _read,
                 ),
                 OutlinedButton.icon(
                   key: const Key('reading-paste'),
@@ -190,8 +251,73 @@ class _ReadingBodyState extends ConsumerState<_ReadingBody> {
                   label: Text(l.readingPaste),
                   onPressed: _preparing ? null : _paste,
                 ),
+                if (ocr.isSupported) ...[
+                  OutlinedButton.icon(
+                    key: const Key('reading-ocr-file'),
+                    icon: const Icon(Icons.image_outlined),
+                    label: Text(l.ocrFromFile),
+                    onPressed: _busy ? null : _fromFile,
+                  ),
+                  OutlinedButton.icon(
+                    key: const Key('reading-ocr-clipboard'),
+                    icon: const Icon(Icons.content_paste_search),
+                    label: Text(l.ocrFromClipboard),
+                    onPressed: _busy ? null : _fromClipboard,
+                  ),
+                ],
               ],
             ),
+            if (_recognizing)
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.ocrWorking),
+                    const SizedBox(height: 8),
+                    const LinearProgressIndicator(),
+                  ],
+                ),
+              ),
+            if (_ocrImage != null && !_recognizing)
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Card(
+                  key: const Key('reading-ocr-preview'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: 160,
+                            maxHeight: 120,
+                          ),
+                          child: Image.memory(
+                            _ocrImage!,
+                            fit: BoxFit.contain,
+                            semanticLabel: l.ocrImageLabel,
+                            errorBuilder: (_, _, _) =>
+                                const Icon(Icons.broken_image_outlined),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(child: Text(l.ocrCheckText)),
+                        IconButton(
+                          key: const Key('reading-ocr-clear'),
+                          tooltip: l.ocrClear,
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(() {
+                            _ocrImage = null;
+                            _input.clear();
+                          }),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             if (_preparing)
               const Padding(
                 padding: EdgeInsets.only(top: 16),

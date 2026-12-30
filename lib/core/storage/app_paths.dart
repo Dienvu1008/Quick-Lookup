@@ -14,6 +14,11 @@ final class AppPaths {
   /// The app's writable data folder. On Windows its name comes from the
   /// version resource (see `AppInfo.windowsCompanyName`).
   static Future<Directory> dataRoot() async {
+    // Development builds can point the data folder elsewhere, so that a
+    // manual check never touches the real user data. Release builds do not
+    // set this define (tool/windows/make_msix.ps1).
+    const devDataDir = String.fromEnvironment('QL_DATA_DIR');
+    if (devDataDir.isNotEmpty) return Directory(devDataDir);
     final support = await getApplicationSupportDirectory();
     return Directory('${support.path}${Platform.pathSeparator}data');
   }

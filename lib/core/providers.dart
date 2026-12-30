@@ -10,7 +10,9 @@ import 'platform/desktop.dart';
 import 'platform/intake.dart';
 import 'sdk/lookup_gateway.dart';
 import 'sdk/outcome.dart';
+import 'platform/ocr.dart';
 import 'settings/app_settings.dart';
+import 'storage/image_files.dart';
 import 'speech/clip_player.dart';
 import 'speech/device_voice.dart';
 import 'storage/app_paths.dart';
@@ -128,3 +130,13 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
 
 /// Text from other apps (Android); a no-op elsewhere and in tests.
 final intakeProvider = Provider<Intake>((ref) => AndroidIntake.forPlatform());
+
+/// On-device text recognition (Windows OCR; none elsewhere, ADR 0009).
+final textRecognizerProvider = Provider<TextRecognizer>(
+  (ref) => platformTextRecognizer(),
+);
+
+/// The image open dialog for text recognition.
+final imageFilesProvider = Provider<ImageFiles>(
+  (ref) => const PickerImageFiles(),
+);

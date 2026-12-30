@@ -1429,6 +1429,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Statistics'**
   String get statsOpen;
+
+  /// No description provided for @ocrFromFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Text from an image'**
+  String get ocrFromFile;
+
+  /// No description provided for @ocrFromClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Text from a copied image'**
+  String get ocrFromClipboard;
+
+  /// No description provided for @ocrWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognizing the text on this device…'**
+  String get ocrWorking;
+
+  /// No description provided for @ocrCheckText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text recognized from the image. Check and correct it before reading; recognition can miss letters and accents. The image is not saved.'**
+  String get ocrCheckText;
+
+  /// No description provided for @ocrImageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'The image the text was recognized from'**
+  String get ocrImageLabel;
+
+  /// No description provided for @ocrClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the image and its text'**
+  String get ocrClear;
+
+  /// No description provided for @ocrNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'No text was found in the image.'**
+  String get ocrNoText;
+
+  /// No description provided for @ocrNoClipboardImage.
+  ///
+  /// In en, this message translates to:
+  /// **'The clipboard holds no image. Copy a picture or a screenshot (Win+Shift+S), then try again.'**
+  String get ocrNoClipboardImage;
+
+  /// No description provided for @ocrNoLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows has no text recognition for {language}. Add the language in Settings, Time and language, Language and region, with its optical character recognition feature; the user\'s languages were used instead.'**
+  String ocrNoLanguage(String language);
+
+  /// No description provided for @ocrBadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not an image that can be read.'**
+  String get ocrBadImage;
+
+  /// No description provided for @ocrFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The text could not be recognized.'**
+  String get ocrFailed;
+
+  /// No description provided for @ocrNoEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows has no text recognition language installed. Add a language with its optical character recognition feature in Settings, Time and language, Language and region.'**
+  String get ocrNoEngine;
 }
 
 class _AppLocalizationsDelegate

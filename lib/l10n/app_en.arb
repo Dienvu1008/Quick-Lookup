@@ -267,5 +267,18 @@
   "@statsCollectionLine": {"placeholders": {"words": {"type": "int"}, "cards": {"type": "int"}, "due": {"type": "int"}, "recent": {"type": "int"}}},
   "statsDayBar": "{date}: {count} reviewed",
   "@statsDayBar": {"placeholders": {"date": {"type": "String"}, "count": {"type": "int"}}},
-  "statsOpen": "Statistics"
+  "statsOpen": "Statistics",
+  "ocrFromFile": "Text from an image",
+  "ocrFromClipboard": "Text from a copied image",
+  "ocrWorking": "Recognizing the text on this device…",
+  "ocrCheckText": "Text recognized from the image. Check and correct it before reading; recognition can miss letters and accents. The image is not saved.",
+  "ocrImageLabel": "The image the text was recognized from",
+  "ocrClear": "Remove the image and its text",
+  "ocrNoText": "No text was found in the image.",
+  "ocrNoClipboardImage": "The clipboard holds no image. Copy a picture or a screenshot (Win+Shift+S), then try again.",
+  "ocrNoLanguage": "Windows has no text recognition for {language}. Add the language in Settings, Time and language, Language and region, with its optical character recognition feature; the user's languages were used instead.",
+  "@ocrNoLanguage": {"placeholders": {"language": {"type": "String"}}},
+  "ocrBadImage": "This file is not an image that can be read.",
+  "ocrFailed": "The text could not be recognized.",
+  "ocrNoEngine": "Windows has no text recognition language installed. Add a language with its optical character recognition feature in Settings, Time and language, Language and region."
 }

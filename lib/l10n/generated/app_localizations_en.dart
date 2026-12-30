@@ -894,4 +894,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsOpen => 'Statistics';
+
+  @override
+  String get ocrFromFile => 'Text from an image';
+
+  @override
+  String get ocrFromClipboard => 'Text from a copied image';
+
+  @override
+  String get ocrWorking => 'Recognizing the text on this device…';
+
+  @override
+  String get ocrCheckText =>
+      'Text recognized from the image. Check and correct it before reading; recognition can miss letters and accents. The image is not saved.';
+
+  @override
+  String get ocrImageLabel => 'The image the text was recognized from';
+
+  @override
+  String get ocrClear => 'Remove the image and its text';
+
+  @override
+  String get ocrNoText => 'No text was found in the image.';
+
+  @override
+  String get ocrNoClipboardImage =>
+      'The clipboard holds no image. Copy a picture or a screenshot (Win+Shift+S), then try again.';
+
+  @override
+  String ocrNoLanguage(String language) {
+    return 'Windows has no text recognition for $language. Add the language in Settings, Time and language, Language and region, with its optical character recognition feature; the user\'s languages were used instead.';
+  }
+
+  @override
+  String get ocrBadImage => 'This file is not an image that can be read.';
+
+  @override
+  String get ocrFailed => 'The text could not be recognized.';
+
+  @override
+  String get ocrNoEngine =>
+      'Windows has no text recognition language installed. Add a language with its optical character recognition feature in Settings, Time and language, Language and region.';
 }

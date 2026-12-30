@@ -19,6 +19,8 @@ Effective date: 29 December 2026. Publisher: Điền Vũ. Contact: tgb19870810@g
 
 **Text from other apps.** When you press the lookup hotkey on Windows, or choose Quick Lookup in another app's selection or share menu on Android, the app reads the selected or shared text to look it up. On Windows it first asks the system's accessibility interface for the selection; if that is not available it copies the selection and then puts your previous clipboard content back. The text is used for that one lookup and is stored only in the history, if history is on. The app never watches the clipboard in the background; the Android tile reads the clipboard only when you tap it.
 
+**Text from images (Windows).** When you take text from an image or a copied picture in reading mode, Windows recognizes the text on your device. The image is kept in memory only while you check the text and is never saved or sent.
+
 **Network.** The Android app does not have the internet permission. The Windows app makes no network connections. Dictionary data is delivered with the app (on Android, by Google Play as part of the app's download).
 
 **Backups.** "Export backup" writes a file wherever you choose; it is not encrypted, so keep it private. On Android, the system's backup to your Google account may include the app's user database (saved words and history), encrypted by Android; dictionary data is excluded. You can turn device backup off in Android's settings.
