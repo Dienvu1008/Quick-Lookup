@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 import 'package:lexicon_sdk/licenses.dart';
 
+import '../languages/language_registry.dart';
 import '../storage/review_journal.dart';
+import 'assistant.dart';
 import 'outcome.dart';
 import 'reviews.dart';
 import 'user_data.dart';
@@ -56,6 +58,10 @@ final class LookupGateway {
   /// Flashcards and reviews of the saved words (FSRS, ADR 0007).
   late final Reviews reviews = Reviews(_sdk, userData, _logger, journal);
 
+  /// The optional AI assistant; unavailable unless a provider was given to
+  /// [open] (none ships, ADR 0012).
+  late final Assistant assistant = Assistant(_sdk, _logger);
+
   /// Opens the packs shipped in [packDirectory] (with their `catalog.json`)
   /// read-only and in place. [dataDirectory] must be writable; it holds the
   /// User Database and the verification state.
@@ -65,6 +71,7 @@ final class LookupGateway {
     required String appVersion,
     SpeechSetup? speech,
     LkpLogger logger = const NoopLogger(),
+    AiProviderAdapter? aiProvider,
   }) async {
     if (!File(
       '${packDirectory.path}${Platform.pathSeparator}catalog.json',
@@ -79,7 +86,17 @@ final class LookupGateway {
     // algorithm they were created with (ADR 0007).
     final builder = LexiconSdkBuilder()
       ..withLogger(logger)
-      ..withSrsAlgorithm(SrsAlgorithmChoice.fsrs);
+      ..withSrsAlgorithm(SrsAlgorithmChoice.fsrs)
+      // Consent decisions persist, so a cloud provider can never send text
+      // before the user agreed (ADR 0012).
+      ..withConsentStore(
+        FileConsentStore(
+          File(
+            '${dataDirectory.path}${Platform.pathSeparator}${FileConsentStore.fileName}',
+          ),
+        ),
+      );
+    if (aiProvider != null) builder.withAiProvider(aiProvider);
     if (speech != null) {
       builder.withTtsProviders(native: speech.voice);
       if (speech.playClip != null) builder.withAudioPlayer(speech.playClip!);
@@ -235,7 +252,10 @@ final class LookupGateway {
   Future<Outcome<HeadwordView>> headword(
     String headword,
     String languageTag, {
-    List<String> displayLanguages = const ['vi', 'en'],
+    List<String> displayLanguages = const [
+      Languages.translationTarget,
+      Languages.pivot,
+    ],
     bool withDetail = true,
   }) async {
     final lang = _language(languageTag);
@@ -313,7 +333,10 @@ final class LookupGateway {
   /// translations through English are included and labelled.
   Future<Outcome<EntryView>> entry(
     String lexemeId, {
-    List<String> displayLanguages = const ['vi', 'en'],
+    List<String> displayLanguages = const [
+      Languages.translationTarget,
+      Languages.pivot,
+    ],
     int examplesPerSense = 2,
     int detailed = detailedSenses,
   }) async {
@@ -560,9 +583,8 @@ final class LookupGateway {
   /// lookup does not pay for cold pages and lazy setup (spike S1 finding 6:
   /// the first Haus took 618 ms, later ones 60 to 130 ms).
   Future<void> warmUp() async {
-    const words = {'en': 'house', 'de': 'Haus', 'vi': 'nhà', 'zh': '学习'};
     for (final l in _sdk.installedLanguages) {
-      final w = words[l.language];
+      final w = Languages.of(l.language)?.warmUpWord;
       if (w != null) await lookupText(w, languageTag: l.tag);
     }
   }
@@ -577,16 +599,9 @@ final class LookupGateway {
     String text,
     List<LanguageCode> languages,
   ) {
-    final guess = RegExp(r'[\u3400-\u9fff\uf900-\ufaff]').hasMatch(text)
-        ? 'zh'
-        : RegExp(
-            r'[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]',
-            caseSensitive: false,
-          ).hasMatch(text)
-        ? 'vi'
-        : RegExp('[äöüß]', caseSensitive: false).hasMatch(text)
-        ? 'de'
-        : 'en';
+    final guess = Languages.guess(text, [
+      for (final l in languages) l.language,
+    ]);
     return [
       for (final l in languages)
         if (l.language == guess) l,

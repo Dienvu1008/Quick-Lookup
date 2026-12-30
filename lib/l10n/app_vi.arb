@@ -17,7 +17,7 @@
   "pronunciationFailed": "Không phát âm được.",
   "languagesButton": "Ngôn ngữ",
   "languagesTitle": "Ngôn ngữ từ điển",
-  "languageName": "{code, select, en{Tiếng Anh} vi{Tiếng Việt} de{Tiếng Đức} zh{Tiếng Trung} other{{code}}}",
+  "languageName": "{code, select, en{Tiếng Anh} vi{Tiếng Việt} de{Tiếng Đức} zh{Tiếng Trung} fr{Tiếng Pháp} ja{Tiếng Nhật} ko{Tiếng Hàn} other{{code}}}",
   "stateInstalled": "Đã cài",
   "stateNotInstalled": "Chưa cài",
   "stateDownloading": "Đang tải {percent}%",

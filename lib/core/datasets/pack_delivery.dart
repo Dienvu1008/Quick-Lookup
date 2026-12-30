@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../languages/language_registry.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,11 +19,8 @@ final class LanguagePacks {
 }
 
 /// The dictionary languages of dataset 2026.12.18.
-const dictionaryLanguages = [
-  LanguagePacks('en'),
-  LanguagePacks('vi'),
-  LanguagePacks('de'),
-  LanguagePacks('zh'),
+final dictionaryLanguages = [
+  for (final l in Languages.inDataset) LanguagePacks(l.tag),
 ];
 
 /// Asset pack of a pack id (`de-core` -> `lang_de`, `de-audio` -> `audio_de`).

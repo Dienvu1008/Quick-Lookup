@@ -1,10 +1,14 @@
+import '../languages/language_registry.dart';
 import 'pack_delivery.dart';
 
 /// Rules of the language manager (ADR 0004, OQ-2).
 abstract final class LanguageRules {
   /// German and Chinese reach Vietnamese through English senses (indirect
   /// translations), so English is installed with them.
-  static const needsEnglish = {'de', 'zh'};
+  static final needsEnglish = {
+    for (final l in Languages.all)
+      if (l.throughEnglish) l.tag,
+  };
 
   static bool isInstalled(
     Map<String, DeliveryState> states,

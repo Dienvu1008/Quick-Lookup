@@ -57,10 +57,13 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 | OCR on Windows (image file, copied image; Windows.Media.Ocr, offline) into reading mode | Tested; verified on Windows 2026-12-30 with a dev build on a separate data folder (test image recognized exactly) | 	est/core/ocr_test.dart (11), 	est/features/reading_test.dart (3 OCR cases); [ADR 0009](decisions/adr-0009-on-device-ocr.md) |
 | OCR on Android | Foundation complete, provider deferred: ML Kit needs the owner's acceptance of Google's terms; Tesseract is the open-source fallback | [ADR 0009](decisions/adr-0009-on-device-ocr.md) |
 | Subtitles, transcripts | Not started | |
-| AI explanations | Not started | Needs a provider decision with cost and privacy; the SDK has interfaces only. Off by default when built |
-| Speech recognition, pronunciation assessment | Not started | Same; the SDK has interfaces only |
-| More languages (fr, ja, ko) | Not started | Needs new LKP Dataset Releases with their language strategies |
-| Sync, browser extension, public API | Not started | Needs a backend decision (OQ-7, roadmap Phase 04) |
+| AI assistant foundation: task catalog with output schema, timeout, failure reasons, persistent consent, AI-generated label; no provider ships, no control shown | Tested (fake providers through the real SDK: no request before consent or after withdrawal, schema refusal, timeout) | 	est/core/assistant_test.dart (5); [ADR 0012](decisions/adr-0012-assistant-and-speech.md) |
+| AI provider (local model or cloud) | Owner decision: cost, privacy, offline | [ADR 0012](decisions/adr-0012-assistant-and-speech.md) |
+| Speech recognition, pronunciation assessment | Evaluated, not built: needs the microphone permission (store and policy changes) and, for assessment, a phoneme-scoring provider | [ADR 0012](decisions/adr-0012-assistant-and-speech.md) |
+| Language registry: one place for every language fact; one guesser (script, letters, words); fr, ja, ko prepared but not offered | Tested | 	est/core/language_registry_test.dart (7); [ADR 0010](decisions/adr-0010-language-registry.md) with the add-a-language checklist |
+| More languages (fr, ja, ko) as dictionary languages | Blocked on data: LKP Dataset_Release and language strategies | [ADR 0010](decisions/adr-0010-language-registry.md) |
+| Sync | Prepared: options compared, folder sync recommended, needs LKP L16 (merge); no provider chosen | [ADR 0011](decisions/adr-0011-sync-preparation.md) |
+| Browser extension, public API | Not started | |
 
 ## 5. Known limitations
 

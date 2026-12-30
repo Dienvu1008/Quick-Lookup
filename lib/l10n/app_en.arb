@@ -22,7 +22,7 @@
   "pronunciationFailed": "Pronunciation is not available.",
   "languagesButton": "Languages",
   "languagesTitle": "Dictionary languages",
-  "languageName": "{code, select, en{English} vi{Vietnamese} de{German} zh{Chinese} other{{code}}}",
+  "languageName": "{code, select, en{English} vi{Vietnamese} de{German} zh{Chinese} fr{French} ja{Japanese} ko{Korean} other{{code}}}",
   "@languageName": {"placeholders": {"code": {"type": "String"}}},
   "stateInstalled": "Installed",
   "stateNotInstalled": "Not installed",
