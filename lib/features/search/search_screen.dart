@@ -11,6 +11,7 @@ import '../../core/sdk/views.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../common/dictionary_gate.dart';
 import '../entry/entry_screen.dart';
+import '../review/review_providers.dart';
 
 /// Home screen: search box, language scope, suggestions and results.
 class SearchScreen extends ConsumerWidget {
@@ -28,6 +29,25 @@ class SearchScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.appTitle),
         actions: [
+          IconButton(
+            key: const Key('open-review'),
+            tooltip: l.reviewDueTooltip,
+            icon: Badge(
+              isLabelVisible: (ref.watch(dueCountProvider).value ?? 0) > 0,
+              label: Text('${ref.watch(dueCountProvider).value ?? 0}'),
+              child: const Icon(Icons.school_outlined),
+            ),
+            onPressed: () async {
+              await context.push('/review');
+              ref.invalidate(dueCountProvider);
+            },
+          ),
+          IconButton(
+            key: const Key('open-reading'),
+            tooltip: l.readingTooltip,
+            icon: const Icon(Icons.chrome_reader_mode_outlined),
+            onPressed: () => context.push('/read'),
+          ),
           IconButton(
             key: const Key('open-saved'),
             tooltip: l.savedTitle,

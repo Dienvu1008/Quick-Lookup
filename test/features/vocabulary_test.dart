@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_sdk/testing.dart' show Sample;
@@ -34,6 +36,11 @@ void main() {
   testWidgets('save a meaning, tag it, note it and file it in a collection', (
     tester,
   ) async {
+    // Tall enough that the "Note saved" message does not cover the
+    // collection switches at the bottom of the item page.
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final bundle = await _bundle(tester);
     await tester.pumpWidget(testApp(_paths(bundle)));
     await _saveHouse(tester);
@@ -73,6 +80,27 @@ void main() {
     await tapWhenThere(tester, find.byKey(const Key('tab-collections')));
     await pumpUntil(tester, find.text('1 word'));
     expect(find.text('1 word'), findsOneWidget);
+    await closeScope(tester);
+  });
+
+  testWidgets('the word list exports as a CSV file', (tester) async {
+    final bundle = await _bundle(tester);
+    final files = MemoryBackupFiles();
+    await tester.pumpWidget(testApp(_paths(bundle), backup: files));
+    await _saveHouse(tester);
+    await tapWhenThere(tester, find.byKey(const Key('open-saved')));
+    await pumpUntil(tester, find.byKey(const Key('saved-house')));
+
+    await tapWhenThere(tester, find.byKey(const Key('backup-menu')));
+    await tapWhenThere(tester, find.byKey(const Key('export-csv')));
+    await pumpUntil(tester, find.byKey(const Key('message')));
+    await io(tester);
+    expect(find.text('Exported 1 word.'), findsOneWidget);
+    expect(files.savedName, startsWith('quicklookup-words-'));
+    expect(files.savedName, endsWith('.csv'));
+    final text = utf8.decode(files.stored!.skip(3).toList());
+    expect(text, startsWith('headword,definition,language,'));
+    expect(text, contains('house,a building to live in,en,'));
     await closeScope(tester);
   });
 

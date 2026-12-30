@@ -7,9 +7,16 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- Fixes from the review of PR #19: exported CSV values that start like a formula get a leading apostrophe (CSV injection), removed again on import; a quote inside an unquoted CSV field is text and an unclosed quote is refused instead of swallowing rows; import reads semicolon and tab separated files and UTF-16, counts partial write failures, and stops before writing when collections cannot be read; the review keys keep working after a mouse click; a failed rating can be retried; the offer to add all words appears only while no card exists; the due badge refreshes after a restore or an import; the reading screen keeps its tap recognizers per sentence and locks the language while preparing; the reading intro says that an opened word is kept in history with its sentence.
 - `lexicon_sdk` `sdk-v0.10.0`: search finds base forms itself (the app's tokenizer workaround is removed) and tap-to-lookup of "looked" offers "look". A headword spelled exactly as typed ranks first ("house" before "House").
 
 ### Added
+- Reading mode: a Words tab lists the distinct words of the passage (repeats counted once), looks each up in its sentence, shows the Vietnamese translation and definition, marks words already saved and words not in the dictionary, filters them, and saves one, several or all unsaved words, optionally into an existing or new collection.
+- Phase 03 step 1: reading mode. Paste or type a text, then tap any word or phrase to see its meaning in the context of its sentence. The language is guessed from the text and can be changed; nothing is stored except the lookup history entry of an opened word. Each candidate shows its Vietnamese translation above the definition.
+- A CSV word list imports back (matched by sense id; tags and collections merged, empty notes filled, nothing deleted; rows that match no installed meaning are counted, not guessed).
+- Review: Space shows the answer, 1 to 4 rate it. A collection can be reviewed on its own from its page.
+- Saved words export as a CSV file (headword, definition, language, tags, note, collections, saved date, sense id; UTF-8 with a byte order mark) from the Saved words menu.
+- Phase 02 step 1: review of saved words. A saved word can join the review deck; the review screen shows the due cards (question, answer, Again, Hard, Good, Easy) with the SDK's FSRS scheduler; the home screen shows how many cards are due. Cards are in the User Database, so backup and restore include them. ADR 0007.
 - Windows release candidate 1.0.0 (`pubspec.yaml` 1.0.0+1): MSIX 1.0.0.0 with the MSVC runtime DLLs inside the package, and a Microsoft Store submission guide (`docs/distribution/microsoft-store-submission.md`).
 - Phase 01 step 8 (part 1): app icon on Android and Windows, MSIX packaging with start at sign-in, store listing and privacy policy drafts.
 - Phase 01 step 7: Credits and licenses screen (sources from the SDK, CC BY-SA 4.0 statement, license texts); accessibility fixes (labels, 48 dp tap targets) checked by guideline tests; Vietnamese strings reviewed.

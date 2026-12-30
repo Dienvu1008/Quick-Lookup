@@ -555,4 +555,233 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get clearSearch => 'Xoá nội dung';
+
+  @override
+  String get reviewTitle => 'Ôn tập';
+
+  @override
+  String get reviewDueTooltip => 'Ôn thẻ';
+
+  @override
+  String get reviewShowAnswer => 'Hiện đáp án';
+
+  @override
+  String get reviewAgain => 'Quên';
+
+  @override
+  String get reviewHard => 'Khó';
+
+  @override
+  String get reviewGood => 'Tốt';
+
+  @override
+  String get reviewEasy => 'Dễ';
+
+  @override
+  String reviewProgress(int done, int left) {
+    return 'Đã ôn $done, còn $left';
+  }
+
+  @override
+  String reviewWaiting(String time) {
+    return 'Thẻ tiếp theo đến hạn sau $time.';
+  }
+
+  @override
+  String get reviewFinish => 'Kết thúc';
+
+  @override
+  String get reviewDoneTitle => 'Đã xong phiên ôn tập';
+
+  @override
+  String reviewDoneSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bạn đã ôn $count thẻ.',
+      zero: 'Chưa ôn thẻ nào.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewAgainCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count thẻ cần ôn lại sớm.',
+      zero: '',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewNoneDue => 'Chưa có thẻ nào đến hạn. Hãy quay lại sau.';
+
+  @override
+  String get reviewNoCards => 'Thêm các từ đã lưu vào bộ ôn tập để luyện tập.';
+
+  @override
+  String get reviewAddAll => 'Thêm tất cả từ đã lưu';
+
+  @override
+  String reviewAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã thêm $count từ vào bộ ôn tập.',
+      zero: 'Tất cả từ đã lưu đã có trong bộ ôn tập.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewAddItem => 'Thêm vào ôn tập';
+
+  @override
+  String get reviewInDeck => 'Đã có trong bộ ôn tập';
+
+  @override
+  String get reviewItemAdded => 'Đã thêm vào bộ ôn tập.';
+
+  @override
+  String get reviewSaveFailed => 'Không lưu được đánh giá. Hãy thử lại.';
+
+  @override
+  String get reviewBackToSearch => 'Về trang tìm kiếm';
+
+  @override
+  String get exportWordList => 'Xuất danh sách từ (CSV)';
+
+  @override
+  String wordListExported(String words) {
+    return 'Đã xuất $words.';
+  }
+
+  @override
+  String get wordListEmpty => 'Chưa có từ đã lưu để xuất.';
+
+  @override
+  String get reviewKeysAnswer =>
+      'Bàn phím: Space hiện đáp án; 1 Quên, 2 Khó, 3 Tốt, 4 Dễ.';
+
+  @override
+  String get importWordList => 'Nhập danh sách từ (CSV)';
+
+  @override
+  String wordListImported(int added, int updated, int skipped) {
+    return 'Đã thêm $added từ, $updated từ đã có, $skipped từ không có trong từ điển đã cài.';
+  }
+
+  @override
+  String get notAWordList =>
+      'Tệp này không phải danh sách từ của Quick Lookup (cần cột sense_id).';
+
+  @override
+  String reviewOf(String name) {
+    return 'Ôn tập: $name';
+  }
+
+  @override
+  String get readingTitle => 'Đọc';
+
+  @override
+  String get readingTooltip => 'Đọc một đoạn văn';
+
+  @override
+  String get readingIntro =>
+      'Dán hoặc gõ một đoạn văn, chọn ngôn ngữ, rồi chạm vào từ bất kỳ để xem nghĩa trong câu, hoặc mở thẻ Từ để lưu những từ muốn học. Đoạn văn chỉ ở trên thiết bị này và không được lưu; khi lịch sử tra cứu đang bật, từ được mở sẽ được lưu vào lịch sử cùng câu chứa nó.';
+
+  @override
+  String get readingHint => 'Đoạn văn cần đọc';
+
+  @override
+  String get readingStart => 'Đọc';
+
+  @override
+  String get readingPaste => 'Dán';
+
+  @override
+  String get readingEdit => 'Sửa đoạn văn';
+
+  @override
+  String readingCut(int count) {
+    return 'Chỉ hiện $count ký tự đầu tiên.';
+  }
+
+  @override
+  String get reviewCollectionGone => 'Bộ sưu tập này không còn nữa.';
+
+  @override
+  String wordListIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Với $count từ, không lưu được nhãn, ghi chú hoặc bộ sưu tập.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingTextTab => 'Văn bản';
+
+  @override
+  String readingWordsTab(int count) {
+    return 'Từ ($count)';
+  }
+
+  @override
+  String get readingTokenizeFailed =>
+      'Một số câu không tách được thành từ; không chạm được vào các từ đó.';
+
+  @override
+  String get readingNoWords => 'Đoạn văn này không có từ nào để tra.';
+
+  @override
+  String get readingFilterHint => 'Lọc danh sách từ';
+
+  @override
+  String get readingFilterAll => 'Tất cả';
+
+  @override
+  String get readingFilterNew => 'Chưa lưu';
+
+  @override
+  String get readingFilterSaved => 'Đã lưu';
+
+  @override
+  String get readingFilterNotFound => 'Không có trong từ điển';
+
+  @override
+  String readingSaveSelected(int count) {
+    return 'Lưu các từ đã chọn ($count)';
+  }
+
+  @override
+  String readingSaveAllNew(int count) {
+    return 'Lưu tất cả từ chưa lưu ($count)';
+  }
+
+  @override
+  String get readingLooking => 'Đang tra…';
+
+  @override
+  String get readingNotFound => 'Không có trong từ điển đã cài';
+
+  @override
+  String get readingAlreadySaved => 'Đã lưu';
+
+  @override
+  String readingSaved(int saved, int already, int unavailable) {
+    return 'Đã lưu $saved, đã có $already, không lưu được $unavailable.';
+  }
+
+  @override
+  String get readingSaveTo => 'Lưu vào';
+
+  @override
+  String get readingNoCollection => 'Không vào bộ sưu tập nào';
+
+  @override
+  String get readingNewCollection => 'Bộ sưu tập mới…';
 }

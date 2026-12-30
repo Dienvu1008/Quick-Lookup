@@ -301,3 +301,32 @@ final class LicenseTextView {
   final String title;
   final String text;
 }
+
+/// How well the user recalled a card. FSRS names; the SDK maps them to its
+/// own rating scale.
+enum ReviewGrade { again, hard, good, easy }
+
+/// One flashcard of a review session. Front and back are the snapshots taken
+/// when the word was saved (SDK `Flashcard`).
+final class FlashcardView {
+  const FlashcardView({
+    required this.id,
+    required this.savedItemId,
+    required this.front,
+    required this.back,
+    required this.dueAt,
+    this.language,
+  });
+
+  final String id;
+  final String savedItemId;
+  final String front;
+  final String back;
+
+  /// When the card is next due. At or before now means it can be shown.
+  final DateTime dueAt;
+
+  /// Language tag of the word, when its entry is still installed; used to
+  /// pronounce the front.
+  final String? language;
+}

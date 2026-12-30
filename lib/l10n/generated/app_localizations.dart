@@ -961,6 +961,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearSearch;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewDueTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Review cards'**
+  String get reviewDueTooltip;
+
+  /// No description provided for @reviewShowAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show answer'**
+  String get reviewShowAnswer;
+
+  /// No description provided for @reviewAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get reviewAgain;
+
+  /// No description provided for @reviewHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get reviewHard;
+
+  /// No description provided for @reviewGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reviewGood;
+
+  /// No description provided for @reviewEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get reviewEasy;
+
+  /// No description provided for @reviewProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} reviewed, {left} left'**
+  String reviewProgress(int done, int left);
+
+  /// No description provided for @reviewWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The next card is due in {time}.'**
+  String reviewWaiting(String time);
+
+  /// No description provided for @reviewFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get reviewFinish;
+
+  /// No description provided for @reviewDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete'**
+  String get reviewDoneTitle;
+
+  /// No description provided for @reviewDoneSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cards were reviewed.} =1{You reviewed 1 card.} other{You reviewed {count} cards.}}'**
+  String reviewDoneSummary(int count);
+
+  /// No description provided for @reviewAgainCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{} =1{1 card to repeat soon.} other{{count} cards to repeat soon.}}'**
+  String reviewAgainCount(int count);
+
+  /// No description provided for @reviewNoneDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards are due. Come back later.'**
+  String get reviewNoneDue;
+
+  /// No description provided for @reviewNoCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your saved words to the review deck to practice them.'**
+  String get reviewNoCards;
+
+  /// No description provided for @reviewAddAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Add all saved words'**
+  String get reviewAddAll;
+
+  /// No description provided for @reviewAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{All saved words are already in your review deck.} =1{Added 1 word to your review deck.} other{Added {count} words to your review deck.}}'**
+  String reviewAdded(int count);
+
+  /// No description provided for @reviewAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to review'**
+  String get reviewAddItem;
+
+  /// No description provided for @reviewInDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'In your review deck'**
+  String get reviewInDeck;
+
+  /// No description provided for @reviewItemAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your review deck.'**
+  String get reviewItemAdded;
+
+  /// No description provided for @reviewSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The rating could not be saved. Try again.'**
+  String get reviewSaveFailed;
+
+  /// No description provided for @reviewBackToSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to search'**
+  String get reviewBackToSearch;
+
+  /// No description provided for @exportWordList.
+  ///
+  /// In en, this message translates to:
+  /// **'Export word list (CSV)'**
+  String get exportWordList;
+
+  /// No description provided for @wordListExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {words}.'**
+  String wordListExported(String words);
+
+  /// No description provided for @wordListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no saved words to export.'**
+  String get wordListEmpty;
+
+  /// No description provided for @reviewKeysAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy.'**
+  String get reviewKeysAnswer;
+
+  /// No description provided for @importWordList.
+  ///
+  /// In en, this message translates to:
+  /// **'Import word list (CSV)'**
+  String get importWordList;
+
+  /// No description provided for @wordListImported.
+  ///
+  /// In en, this message translates to:
+  /// **'{added, plural, =1{1 word added} other{{added} words added}}, {updated} already saved, {skipped} not found in the installed dictionary.'**
+  String wordListImported(int added, int updated, int skipped);
+
+  /// No description provided for @notAWordList.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a Quick Lookup word list (it needs a sense_id column).'**
+  String get notAWordList;
+
+  /// No description provided for @reviewOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Review: {name}'**
+  String reviewOf(String name);
+
+  /// No description provided for @readingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get readingTitle;
+
+  /// No description provided for @readingTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a text'**
+  String get readingTooltip;
+
+  /// No description provided for @readingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste or type a text, choose its language, then tap any word to see its meaning in its sentence, or open the Words tab to save the words you want to learn. The text stays on this device and is not saved; when lookup history is on, an opened word is kept there with its sentence.'**
+  String get readingIntro;
+
+  /// No description provided for @readingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to read'**
+  String get readingHint;
+
+  /// No description provided for @readingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get readingStart;
+
+  /// No description provided for @readingPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get readingPaste;
+
+  /// No description provided for @readingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit text'**
+  String get readingEdit;
+
+  /// No description provided for @readingCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {count} characters are shown.'**
+  String readingCut(int count);
+
+  /// No description provided for @reviewCollectionGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This collection no longer exists.'**
+  String get reviewCollectionGone;
+
+  /// No description provided for @wordListIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{For 1 word a tag, the note or a collection could not be saved.} other{For {count} words a tag, the note or a collection could not be saved.}}'**
+  String wordListIncomplete(int count);
+
+  /// No description provided for @readingTextTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get readingTextTab;
+
+  /// No description provided for @readingWordsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Words ({count})'**
+  String readingWordsTab(int count);
+
+  /// No description provided for @readingTokenizeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some sentences could not be split into words; their words cannot be tapped.'**
+  String get readingTokenizeFailed;
+
+  /// No description provided for @readingNoWords.
+  ///
+  /// In en, this message translates to:
+  /// **'This text has no words to look up.'**
+  String get readingNoWords;
+
+  /// No description provided for @readingFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter the words'**
+  String get readingFilterHint;
+
+  /// No description provided for @readingFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get readingFilterAll;
+
+  /// No description provided for @readingFilterNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get readingFilterNew;
+
+  /// No description provided for @readingFilterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get readingFilterSaved;
+
+  /// No description provided for @readingFilterNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the dictionary'**
+  String get readingFilterNotFound;
+
+  /// No description provided for @readingSaveSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Save selected ({count})'**
+  String readingSaveSelected(int count);
+
+  /// No description provided for @readingSaveAllNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all not saved ({count})'**
+  String readingSaveAllNew(int count);
+
+  /// No description provided for @readingLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up…'**
+  String get readingLooking;
+
+  /// No description provided for @readingNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the installed dictionary'**
+  String get readingNotFound;
+
+  /// No description provided for @readingAlreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Already saved'**
+  String get readingAlreadySaved;
+
+  /// No description provided for @readingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved}, already saved {already}, not available {unavailable}.'**
+  String readingSaved(int saved, int already, int unavailable);
+
+  /// No description provided for @readingSaveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to'**
+  String get readingSaveTo;
+
+  /// No description provided for @readingNoCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'No collection'**
+  String get readingNoCollection;
+
+  /// No description provided for @readingNewCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'New collection…'**
+  String get readingNewCollection;
 }
 
 class _AppLocalizationsDelegate

@@ -574,4 +574,245 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear';
+
+  @override
+  String get reviewTitle => 'Review';
+
+  @override
+  String get reviewDueTooltip => 'Review cards';
+
+  @override
+  String get reviewShowAnswer => 'Show answer';
+
+  @override
+  String get reviewAgain => 'Again';
+
+  @override
+  String get reviewHard => 'Hard';
+
+  @override
+  String get reviewGood => 'Good';
+
+  @override
+  String get reviewEasy => 'Easy';
+
+  @override
+  String reviewProgress(int done, int left) {
+    return '$done reviewed, $left left';
+  }
+
+  @override
+  String reviewWaiting(String time) {
+    return 'The next card is due in $time.';
+  }
+
+  @override
+  String get reviewFinish => 'Finish';
+
+  @override
+  String get reviewDoneTitle => 'Session complete';
+
+  @override
+  String reviewDoneSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You reviewed $count cards.',
+      one: 'You reviewed 1 card.',
+      zero: 'No cards were reviewed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewAgainCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards to repeat soon.',
+      one: '1 card to repeat soon.',
+      zero: '',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewNoneDue => 'No cards are due. Come back later.';
+
+  @override
+  String get reviewNoCards =>
+      'Add your saved words to the review deck to practice them.';
+
+  @override
+  String get reviewAddAll => 'Add all saved words';
+
+  @override
+  String reviewAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count words to your review deck.',
+      one: 'Added 1 word to your review deck.',
+      zero: 'All saved words are already in your review deck.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewAddItem => 'Add to review';
+
+  @override
+  String get reviewInDeck => 'In your review deck';
+
+  @override
+  String get reviewItemAdded => 'Added to your review deck.';
+
+  @override
+  String get reviewSaveFailed => 'The rating could not be saved. Try again.';
+
+  @override
+  String get reviewBackToSearch => 'Back to search';
+
+  @override
+  String get exportWordList => 'Export word list (CSV)';
+
+  @override
+  String wordListExported(String words) {
+    return 'Exported $words.';
+  }
+
+  @override
+  String get wordListEmpty => 'There are no saved words to export.';
+
+  @override
+  String get reviewKeysAnswer =>
+      'Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy.';
+
+  @override
+  String get importWordList => 'Import word list (CSV)';
+
+  @override
+  String wordListImported(int added, int updated, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      added,
+      locale: localeName,
+      other: '$added words added',
+      one: '1 word added',
+    );
+    return '$_temp0, $updated already saved, $skipped not found in the installed dictionary.';
+  }
+
+  @override
+  String get notAWordList =>
+      'This file is not a Quick Lookup word list (it needs a sense_id column).';
+
+  @override
+  String reviewOf(String name) {
+    return 'Review: $name';
+  }
+
+  @override
+  String get readingTitle => 'Read';
+
+  @override
+  String get readingTooltip => 'Read a text';
+
+  @override
+  String get readingIntro =>
+      'Paste or type a text, choose its language, then tap any word to see its meaning in its sentence, or open the Words tab to save the words you want to learn. The text stays on this device and is not saved; when lookup history is on, an opened word is kept there with its sentence.';
+
+  @override
+  String get readingHint => 'Text to read';
+
+  @override
+  String get readingStart => 'Read';
+
+  @override
+  String get readingPaste => 'Paste';
+
+  @override
+  String get readingEdit => 'Edit text';
+
+  @override
+  String readingCut(int count) {
+    return 'Only the first $count characters are shown.';
+  }
+
+  @override
+  String get reviewCollectionGone => 'This collection no longer exists.';
+
+  @override
+  String wordListIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'For $count words a tag, the note or a collection could not be saved.',
+      one: 'For 1 word a tag, the note or a collection could not be saved.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingTextTab => 'Text';
+
+  @override
+  String readingWordsTab(int count) {
+    return 'Words ($count)';
+  }
+
+  @override
+  String get readingTokenizeFailed =>
+      'Some sentences could not be split into words; their words cannot be tapped.';
+
+  @override
+  String get readingNoWords => 'This text has no words to look up.';
+
+  @override
+  String get readingFilterHint => 'Filter the words';
+
+  @override
+  String get readingFilterAll => 'All';
+
+  @override
+  String get readingFilterNew => 'Not saved';
+
+  @override
+  String get readingFilterSaved => 'Saved';
+
+  @override
+  String get readingFilterNotFound => 'Not in the dictionary';
+
+  @override
+  String readingSaveSelected(int count) {
+    return 'Save selected ($count)';
+  }
+
+  @override
+  String readingSaveAllNew(int count) {
+    return 'Save all not saved ($count)';
+  }
+
+  @override
+  String get readingLooking => 'Looking up…';
+
+  @override
+  String get readingNotFound => 'Not in the installed dictionary';
+
+  @override
+  String get readingAlreadySaved => 'Already saved';
+
+  @override
+  String readingSaved(int saved, int already, int unavailable) {
+    return 'Saved $saved, already saved $already, not available $unavailable.';
+  }
+
+  @override
+  String get readingSaveTo => 'Save to';
+
+  @override
+  String get readingNoCollection => 'No collection';
+
+  @override
+  String get readingNewCollection => 'New collection…';
 }
