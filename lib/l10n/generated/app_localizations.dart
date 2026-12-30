@@ -1111,6 +1111,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There are no saved words to export.'**
   String get wordListEmpty;
+
+  /// No description provided for @reviewKeysAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy.'**
+  String get reviewKeysAnswer;
 }
 
 class _AppLocalizationsDelegate

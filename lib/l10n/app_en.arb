@@ -200,5 +200,6 @@
   "exportWordList": "Export word list (CSV)",
   "wordListExported": "Exported {words}.",
   "@wordListExported": {"placeholders": {"words": {"type": "String"}}},
-  "wordListEmpty": "There are no saved words to export."
+  "wordListEmpty": "There are no saved words to export.",
+  "reviewKeysAnswer": "Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy."
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_sdk/testing.dart' show Sample;
 import 'package:quicklookup/core/storage/app_paths.dart';
@@ -92,6 +93,28 @@ void main() {
     await pumpUntil(tester, find.byKey(const Key('review-front')));
     expect(find.text('Added 1 word to your review deck.'), findsOneWidget);
     expect(find.byKey(const Key('review-front')), findsOneWidget);
+
+    await closeScope(tester);
+  });
+
+  testWidgets('Space shows the answer and 3 rates it Good', (tester) async {
+    final bundle = await _bundle(tester);
+    await tester.pumpWidget(testApp(_paths(bundle)));
+    await _saveHouse(tester);
+    await tapWhenThere(tester, find.byKey(const Key('open-review')));
+    await tapWhenThere(tester, find.byKey(const Key('review-add-all')));
+    await io(tester);
+    await pumpUntil(tester, find.byKey(const Key('review-front')));
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await settle(tester);
+    expect(find.byKey(const Key('review-back')), findsOneWidget);
+    expect(find.byKey(const Key('review-keys')), findsOneWidget);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
+    await io(tester);
+    await pumpUntil(tester, find.byKey(const Key('review-waiting')));
+    expect(find.text('1 reviewed, 1 left'), findsOneWidget);
 
     await closeScope(tester);
   });

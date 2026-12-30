@@ -683,4 +683,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordListEmpty => 'There are no saved words to export.';
+
+  @override
+  String get reviewKeysAnswer =>
+      'Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy.';
 }

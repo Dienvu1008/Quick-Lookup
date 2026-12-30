@@ -174,5 +174,6 @@
   "exportWordList": "Xuất danh sách từ (CSV)",
   "wordListExported": "Đã xuất {words}.",
   "@wordListExported": {"placeholders": {"words": {"type": "String"}}},
-  "wordListEmpty": "Chưa có từ đã lưu để xuất."
+  "wordListEmpty": "Chưa có từ đã lưu để xuất.",
+  "reviewKeysAnswer": "Bàn phím: Space hiện đáp án; 1 Quên, 2 Khó, 3 Tốt, 4 Dễ."
 }

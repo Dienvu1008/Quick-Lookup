@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -83,18 +84,51 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
     }
   }
 
+  /// Keyboard: Space or Enter shows the answer, 1 to 4 rate it.
+  KeyEventResult _onKey(FocusNode _, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final key = event.logicalKey;
+    if (_session.phase == ReviewPhase.question &&
+        (key == LogicalKeyboardKey.space || key == LogicalKeyboardKey.enter)) {
+      _session.reveal();
+      return KeyEventResult.handled;
+    }
+    if (_session.phase == ReviewPhase.answer) {
+      final grade = switch (key) {
+        LogicalKeyboardKey.digit1 ||
+        LogicalKeyboardKey.numpad1 => ReviewGrade.again,
+        LogicalKeyboardKey.digit2 ||
+        LogicalKeyboardKey.numpad2 => ReviewGrade.hard,
+        LogicalKeyboardKey.digit3 ||
+        LogicalKeyboardKey.numpad3 => ReviewGrade.good,
+        LogicalKeyboardKey.digit4 ||
+        LogicalKeyboardKey.numpad4 => ReviewGrade.easy,
+        _ => null,
+      };
+      if (grade != null) {
+        _session.answer(grade);
+        return KeyEventResult.handled;
+      }
+    }
+    return KeyEventResult.ignored;
+  }
+
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: _session,
-    builder: (context, _) => switch (_session.phase) {
-      ReviewPhase.loading => const Center(child: CircularProgressIndicator()),
-      ReviewPhase.question || ReviewPhase.answer => _CardView(
-        session: _session,
-        gateway: widget.gateway,
-      ),
-      ReviewPhase.waiting => _Waiting(session: _session),
-      ReviewPhase.done => _Done(session: _session, onAddAll: _addAll),
-    },
+  Widget build(BuildContext context) => Focus(
+    autofocus: true,
+    onKeyEvent: _onKey,
+    child: ListenableBuilder(
+      listenable: _session,
+      builder: (context, _) => switch (_session.phase) {
+        ReviewPhase.loading => const Center(child: CircularProgressIndicator()),
+        ReviewPhase.question || ReviewPhase.answer => _CardView(
+          session: _session,
+          gateway: widget.gateway,
+        ),
+        ReviewPhase.waiting => _Waiting(session: _session),
+        ReviewPhase.done => _Done(session: _session, onAddAll: _addAll),
+      },
+    ),
   );
 }
 
@@ -185,6 +219,12 @@ class _CardView extends StatelessWidget {
                       child: Text(label),
                     ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                l.reviewKeysAnswer,
+                key: const Key('review-keys'),
+                style: theme.textTheme.bodySmall,
               ),
             ],
           ],

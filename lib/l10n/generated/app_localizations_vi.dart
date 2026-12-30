@@ -660,4 +660,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wordListEmpty => 'Chưa có từ đã lưu để xuất.';
+
+  @override
+  String get reviewKeysAnswer =>
+      'Bàn phím: Space hiện đáp án; 1 Quên, 2 Khó, 3 Tốt, 4 Dễ.';
 }
