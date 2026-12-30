@@ -28,6 +28,7 @@ class SavedScreen extends ConsumerWidget {
               onSelected: (v) => switch (v) {
                 'export' => exportBackup(context, ref),
                 'csv' => exportWordList(context, ref),
+                'csv-import' => importWordListFile(context, ref),
                 _ => restoreBackup(context, ref),
               },
               itemBuilder: (_) => [
@@ -40,6 +41,11 @@ class SavedScreen extends ConsumerWidget {
                   key: const Key('export-csv'),
                   value: 'csv',
                   child: Text(l.exportWordList),
+                ),
+                PopupMenuItem(
+                  key: const Key('import-csv'),
+                  value: 'csv-import',
+                  child: Text(l.importWordList),
                 ),
                 PopupMenuItem(
                   key: const Key('restore-backup'),

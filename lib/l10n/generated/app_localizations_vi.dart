@@ -664,4 +664,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get reviewKeysAnswer =>
       'Bàn phím: Space hiện đáp án; 1 Quên, 2 Khó, 3 Tốt, 4 Dễ.';
+
+  @override
+  String get importWordList => 'Nhập danh sách từ (CSV)';
+
+  @override
+  String wordListImported(int added, int updated, int skipped) {
+    return 'Đã thêm $added từ, $updated từ đã có, $skipped từ không có trong từ điển đã cài.';
+  }
+
+  @override
+  String get notAWordList =>
+      'Tệp này không phải danh sách từ của Quick Lookup (cần cột sense_id).';
 }

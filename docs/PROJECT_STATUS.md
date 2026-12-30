@@ -45,7 +45,7 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 | 3. Remove a card, end a session, review intensity | Blocked on LKP L14 and L15 | same |
 | 4. Word families, collocations, synonyms | Blocked on data: the dataset has no word relations (`wordRelation = 0`, LKP L6) | [roadmap](planning/roadmap.md) |
 | 5. Vocabulary export as CSV | Tested | `test/features/vocabulary_csv_test.dart` (6), `test/features/vocabulary_test.dart` (export case) |
-| 6. Vocabulary import from CSV | Not started. A row must map to a WordSense; matching by `sense_id` works only for packs of the same dataset. Design needed for other files | |
+| 6. Vocabulary import from CSV | Tested. Rows are matched by `sense_id` only: rows from another dataset are skipped and counted, never guessed. Merges tags and collections, fills empty notes, deletes nothing | `test/core/word_list_import_test.dart` (8) |
 
 ## 4. Phases 03 and 04
 
@@ -66,4 +66,4 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 
 ## 6. Next task
 
-CSV import by sense_id; then the review flow on the Android phone (needs wireless debugging from the owner).
+Review flow on the Android phone (needs wireless debugging from the owner). Meanwhile: Phase 02 learning views that need no new SDK data (word list filters by collection inside review).

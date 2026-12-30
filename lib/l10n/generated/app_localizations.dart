@@ -1117,6 +1117,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy.'**
   String get reviewKeysAnswer;
+
+  /// No description provided for @importWordList.
+  ///
+  /// In en, this message translates to:
+  /// **'Import word list (CSV)'**
+  String get importWordList;
+
+  /// No description provided for @wordListImported.
+  ///
+  /// In en, this message translates to:
+  /// **'{added, plural, =1{1 word added} other{{added} words added}}, {updated} already saved, {skipped} not found in the installed dictionary.'**
+  String wordListImported(int added, int updated, int skipped);
+
+  /// No description provided for @notAWordList.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a Quick Lookup word list (it needs a sense_id column).'**
+  String get notAWordList;
 }
 
 class _AppLocalizationsDelegate

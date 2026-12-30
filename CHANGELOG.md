@@ -10,6 +10,8 @@ All notable changes to this project are recorded here. The format follows
 - `lexicon_sdk` `sdk-v0.10.0`: search finds base forms itself (the app's tokenizer workaround is removed) and tap-to-lookup of "looked" offers "look". A headword spelled exactly as typed ranks first ("house" before "House").
 
 ### Added
+- A CSV word list imports back (matched by sense id; tags and collections merged, empty notes filled, nothing deleted; rows that match no installed meaning are counted, not guessed).
+- Review: Space shows the answer, 1 to 4 rate it.
 - Saved words export as a CSV file (headword, definition, language, tags, note, collections, saved date, sense id; UTF-8 with a byte order mark) from the Saved words menu.
 - Phase 02 step 1: review of saved words. A saved word can join the review deck; the review screen shows the due cards (question, answer, Again, Hard, Good, Easy) with the SDK's FSRS scheduler; the home screen shows how many cards are due. Cards are in the User Database, so backup and restore include them. ADR 0007.
 - Windows release candidate 1.0.0 (`pubspec.yaml` 1.0.0+1): MSIX 1.0.0.0 with the MSVC runtime DLLs inside the package, and a Microsoft Store submission guide (`docs/distribution/microsoft-store-submission.md`).

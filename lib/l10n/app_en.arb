@@ -201,5 +201,9 @@
   "wordListExported": "Exported {words}.",
   "@wordListExported": {"placeholders": {"words": {"type": "String"}}},
   "wordListEmpty": "There are no saved words to export.",
-  "reviewKeysAnswer": "Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy."
+  "reviewKeysAnswer": "Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy.",
+  "importWordList": "Import word list (CSV)",
+  "wordListImported": "{added, plural, =1{1 word added} other{{added} words added}}, {updated} already saved, {skipped} not found in the installed dictionary.",
+  "@wordListImported": {"placeholders": {"added": {"type": "int"}, "updated": {"type": "int"}, "skipped": {"type": "int"}}},
+  "notAWordList": "This file is not a Quick Lookup word list (it needs a sense_id column)."
 }

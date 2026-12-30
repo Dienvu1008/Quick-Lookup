@@ -103,3 +103,27 @@ Future<void> exportWordList(BuildContext context, WidgetRef ref) async {
     showMessage(context, l.wordListExported(l.wordCount(items.value.length)));
   }
 }
+
+/// Adds the words of a CSV word list (see [importWordList]). Nothing that
+/// is saved is removed.
+Future<void> importWordListFile(BuildContext context, WidgetRef ref) async {
+  final l = AppLocalizations.of(context);
+  final u = await ref.read(userDataProvider.future);
+  if (u == null || !context.mounted) return;
+  final data = await ref.read(backupFilesProvider).open();
+  if (data == null || !context.mounted) return;
+  final r = await importWordList(u, data);
+  if (!context.mounted) return;
+  switch (r) {
+    case Ready(:final value):
+      refreshUserData(ref);
+      showMessage(
+        context,
+        l.wordListImported(value.added, value.updated, value.skipped),
+      );
+    case Unavailable(reason: 'not-a-word-list'):
+      showMessage(context, l.notAWordList);
+    case _:
+      showMessage(context, l.actionFailed);
+  }
+}

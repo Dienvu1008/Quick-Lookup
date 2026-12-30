@@ -687,4 +687,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewKeysAnswer =>
       'Keyboard: Space shows the answer; 1 Again, 2 Hard, 3 Good, 4 Easy.';
+
+  @override
+  String get importWordList => 'Import word list (CSV)';
+
+  @override
+  String wordListImported(int added, int updated, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      added,
+      locale: localeName,
+      other: '$added words added',
+      one: '1 word added',
+    );
+    return '$_temp0, $updated already saved, $skipped not found in the installed dictionary.';
+  }
+
+  @override
+  String get notAWordList =>
+      'This file is not a Quick Lookup word list (it needs a sense_id column).';
 }
