@@ -155,6 +155,52 @@ void main() {
     expect(s.reviewed, 1);
   });
 
+  test('a rating that throws keeps the card and can be retried', () async {
+    var calls = 0;
+    final s = ReviewSessionController(
+      clock: clock,
+      loadDue: (_, _) async => [_card('a', now)],
+      rate: (card, grade, at) async {
+        calls++;
+        if (calls == 1) throw StateError('disk full');
+        return _card(card.id, at.add(const Duration(days: 1)));
+      },
+    );
+    await s.start();
+    s.reveal();
+    await s.answer(ReviewGrade.good);
+    expect(s.saveFailed, isTrue);
+    expect(s.phase, ReviewPhase.answer);
+    await s.answer(ReviewGrade.good);
+    expect(s.phase, ReviewPhase.done);
+    expect(calls, 2);
+  });
+
+  test('a second rating while the first is saved is ignored', () async {
+    var calls = 0;
+    final s = session(
+      [_card('a', now)],
+      next: (_, _) {
+        calls++;
+        return const Duration(days: 1);
+      },
+    );
+    await s.start();
+    s.reveal();
+    final first = s.answer(ReviewGrade.good);
+    final second = s.answer(ReviewGrade.easy);
+    await Future.wait([first, second]);
+    expect(calls, 1);
+    expect(s.reviewed, 1);
+  });
+
+  test('no notification after dispose', () async {
+    final s = session([_card('a', now)]);
+    final started = s.start();
+    s.dispose();
+    await started; // Must not throw.
+  });
+
   test('the session asks for at most its limit', () async {
     final limits = <int>[];
     final s = session([_card('a', now)], limit: 7, limits: limits);

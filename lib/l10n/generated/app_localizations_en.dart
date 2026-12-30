@@ -719,7 +719,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingIntro =>
-      'Paste or type a text, choose its language, then tap any word to see its meaning in its sentence. The text stays on this device and is not saved.';
+      'Paste or type a text, choose its language, then tap any word to see its meaning in its sentence, or open the Words tab to save the words you want to learn. The text stays on this device and is not saved; when lookup history is on, an opened word is kept there with its sentence.';
 
   @override
   String get readingHint => 'Text to read';
@@ -737,4 +737,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String readingCut(int count) {
     return 'Only the first $count characters are shown.';
   }
+
+  @override
+  String get reviewCollectionGone => 'This collection no longer exists.';
+
+  @override
+  String wordListIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'For $count words a tag, the note or a collection could not be saved.',
+      one: 'For 1 word a tag, the note or a collection could not be saved.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingTextTab => 'Text';
+
+  @override
+  String readingWordsTab(int count) {
+    return 'Words ($count)';
+  }
+
+  @override
+  String get readingTokenizeFailed =>
+      'Some sentences could not be split into words; their words cannot be tapped.';
+
+  @override
+  String get readingNoWords => 'This text has no words to look up.';
+
+  @override
+  String get readingFilterHint => 'Filter the words';
+
+  @override
+  String get readingFilterAll => 'All';
+
+  @override
+  String get readingFilterNew => 'Not saved';
+
+  @override
+  String get readingFilterSaved => 'Saved';
+
+  @override
+  String get readingFilterNotFound => 'Not in the dictionary';
+
+  @override
+  String readingSaveSelected(int count) {
+    return 'Save selected ($count)';
+  }
+
+  @override
+  String readingSaveAllNew(int count) {
+    return 'Save all not saved ($count)';
+  }
+
+  @override
+  String get readingLooking => 'Looking up…';
+
+  @override
+  String get readingNotFound => 'Not in the installed dictionary';
+
+  @override
+  String get readingAlreadySaved => 'Already saved';
+
+  @override
+  String readingSaved(int saved, int already, int unavailable) {
+    return 'Saved $saved, already saved $already, not available $unavailable.';
+  }
+
+  @override
+  String get readingSaveTo => 'Save to';
+
+  @override
+  String get readingNoCollection => 'No collection';
+
+  @override
+  String get readingNewCollection => 'New collection…';
 }

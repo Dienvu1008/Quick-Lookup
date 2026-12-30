@@ -119,6 +119,52 @@ void main() {
     await closeScope(tester);
   });
 
+  testWidgets('keys keep working after the buttons are clicked', (
+    tester,
+  ) async {
+    final bundle = await _bundle(tester);
+    await tester.pumpWidget(testApp(_paths(bundle)));
+    await _saveHouse(tester);
+    await tapWhenThere(tester, find.byKey(const Key('open-review')));
+    await tapWhenThere(tester, find.byKey(const Key('review-add-all')));
+    await io(tester);
+    await pumpUntil(tester, find.byKey(const Key('review-reveal')));
+    // A click moves the focus to the button, which then disappears.
+    await tester.tap(find.byKey(const Key('review-reveal')));
+    await settle(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+    await io(tester);
+    await pumpUntil(tester, find.byKey(const Key('review-waiting')));
+    expect(find.text('1 reviewed, 1 left'), findsOneWidget);
+    await closeScope(tester);
+  });
+
+  testWidgets('cards that are not due: no offer to add the words again', (
+    tester,
+  ) async {
+    final bundle = await _bundle(tester);
+    await tester.pumpWidget(testApp(_paths(bundle)));
+    await _saveHouse(tester);
+    await tapWhenThere(tester, find.byKey(const Key('open-review')));
+    await tapWhenThere(tester, find.byKey(const Key('review-add-all')));
+    await io(tester);
+    await tapWhenThere(tester, find.byKey(const Key('review-reveal')));
+    // Easy puts a new card days ahead, so the session ends at once.
+    await tester.tap(find.byKey(const Key('review-easy')));
+    await io(tester);
+    await pumpUntil(tester, find.text('Session complete'));
+    expect(find.text('Session complete'), findsOneWidget);
+    // Back on the home screen and in again: the card exists but is not due.
+    await tester.pageBack();
+    await settle(tester);
+    await tapWhenThere(tester, find.byKey(const Key('open-review')));
+    await pumpUntil(tester, find.byKey(const Key('review-done-title')));
+    await io(tester);
+    expect(find.text('No cards are due. Come back later.'), findsOneWidget);
+    expect(find.byKey(const Key('review-add-all')), findsNothing);
+    await closeScope(tester);
+  });
+
   testWidgets('no saved words: the empty state offers the way back', (
     tester,
   ) async {

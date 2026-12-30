@@ -1157,7 +1157,7 @@ abstract class AppLocalizations {
   /// No description provided for @readingIntro.
   ///
   /// In en, this message translates to:
-  /// **'Paste or type a text, choose its language, then tap any word to see its meaning in its sentence. The text stays on this device and is not saved.'**
+  /// **'Paste or type a text, choose its language, then tap any word to see its meaning in its sentence, or open the Words tab to save the words you want to learn. The text stays on this device and is not saved; when lookup history is on, an opened word is kept there with its sentence.'**
   String get readingIntro;
 
   /// No description provided for @readingHint.
@@ -1189,6 +1189,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the first {count} characters are shown.'**
   String readingCut(int count);
+
+  /// No description provided for @reviewCollectionGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This collection no longer exists.'**
+  String get reviewCollectionGone;
+
+  /// No description provided for @wordListIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{For 1 word a tag, the note or a collection could not be saved.} other{For {count} words a tag, the note or a collection could not be saved.}}'**
+  String wordListIncomplete(int count);
+
+  /// No description provided for @readingTextTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get readingTextTab;
+
+  /// No description provided for @readingWordsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Words ({count})'**
+  String readingWordsTab(int count);
+
+  /// No description provided for @readingTokenizeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some sentences could not be split into words; their words cannot be tapped.'**
+  String get readingTokenizeFailed;
+
+  /// No description provided for @readingNoWords.
+  ///
+  /// In en, this message translates to:
+  /// **'This text has no words to look up.'**
+  String get readingNoWords;
+
+  /// No description provided for @readingFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter the words'**
+  String get readingFilterHint;
+
+  /// No description provided for @readingFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get readingFilterAll;
+
+  /// No description provided for @readingFilterNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get readingFilterNew;
+
+  /// No description provided for @readingFilterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get readingFilterSaved;
+
+  /// No description provided for @readingFilterNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the dictionary'**
+  String get readingFilterNotFound;
+
+  /// No description provided for @readingSaveSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Save selected ({count})'**
+  String readingSaveSelected(int count);
+
+  /// No description provided for @readingSaveAllNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all not saved ({count})'**
+  String readingSaveAllNew(int count);
+
+  /// No description provided for @readingLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up…'**
+  String get readingLooking;
+
+  /// No description provided for @readingNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the installed dictionary'**
+  String get readingNotFound;
+
+  /// No description provided for @readingAlreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Already saved'**
+  String get readingAlreadySaved;
+
+  /// No description provided for @readingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved}, already saved {already}, not available {unavailable}.'**
+  String readingSaved(int saved, int already, int unavailable);
+
+  /// No description provided for @readingSaveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to'**
+  String get readingSaveTo;
+
+  /// No description provided for @readingNoCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'No collection'**
+  String get readingNoCollection;
+
+  /// No description provided for @readingNewCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'New collection…'**
+  String get readingNewCollection;
 }
 
 class _AppLocalizationsDelegate

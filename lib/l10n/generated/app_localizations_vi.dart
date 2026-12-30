@@ -690,7 +690,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get readingIntro =>
-      'Dán hoặc gõ một đoạn văn, chọn ngôn ngữ, rồi chạm vào từ bất kỳ để xem nghĩa của nó trong câu. Đoạn văn chỉ ở trên thiết bị này và không được lưu.';
+      'Dán hoặc gõ một đoạn văn, chọn ngôn ngữ, rồi chạm vào từ bất kỳ để xem nghĩa trong câu, hoặc mở thẻ Từ để lưu những từ muốn học. Đoạn văn chỉ ở trên thiết bị này và không được lưu; khi lịch sử tra cứu đang bật, từ được mở sẽ được lưu vào lịch sử cùng câu chứa nó.';
 
   @override
   String get readingHint => 'Đoạn văn cần đọc';
@@ -708,4 +708,80 @@ class AppLocalizationsVi extends AppLocalizations {
   String readingCut(int count) {
     return 'Chỉ hiện $count ký tự đầu tiên.';
   }
+
+  @override
+  String get reviewCollectionGone => 'Bộ sưu tập này không còn nữa.';
+
+  @override
+  String wordListIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Với $count từ, không lưu được nhãn, ghi chú hoặc bộ sưu tập.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingTextTab => 'Văn bản';
+
+  @override
+  String readingWordsTab(int count) {
+    return 'Từ ($count)';
+  }
+
+  @override
+  String get readingTokenizeFailed =>
+      'Một số câu không tách được thành từ; không chạm được vào các từ đó.';
+
+  @override
+  String get readingNoWords => 'Đoạn văn này không có từ nào để tra.';
+
+  @override
+  String get readingFilterHint => 'Lọc danh sách từ';
+
+  @override
+  String get readingFilterAll => 'Tất cả';
+
+  @override
+  String get readingFilterNew => 'Chưa lưu';
+
+  @override
+  String get readingFilterSaved => 'Đã lưu';
+
+  @override
+  String get readingFilterNotFound => 'Không có trong từ điển';
+
+  @override
+  String readingSaveSelected(int count) {
+    return 'Lưu các từ đã chọn ($count)';
+  }
+
+  @override
+  String readingSaveAllNew(int count) {
+    return 'Lưu tất cả từ chưa lưu ($count)';
+  }
+
+  @override
+  String get readingLooking => 'Đang tra…';
+
+  @override
+  String get readingNotFound => 'Không có trong từ điển đã cài';
+
+  @override
+  String get readingAlreadySaved => 'Đã lưu';
+
+  @override
+  String readingSaved(int saved, int already, int unavailable) {
+    return 'Đã lưu $saved, đã có $already, không lưu được $unavailable.';
+  }
+
+  @override
+  String get readingSaveTo => 'Lưu vào';
+
+  @override
+  String get readingNoCollection => 'Không vào bộ sưu tập nào';
+
+  @override
+  String get readingNewCollection => 'Bộ sưu tập mới…';
 }

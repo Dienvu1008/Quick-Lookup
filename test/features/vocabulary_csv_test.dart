@@ -57,7 +57,7 @@ void main() {
     );
     expect(
       csv.split('\r\n')[1],
-      'house,a building to live in,en,b1; home,to revise,Trip; Week 2,'
+      'house,a building to live in,en,"b1; home",to revise,"Trip; Week 2",'
       '2026-12-30T08:05:09.000Z,sense-a',
     );
   });
@@ -93,5 +93,13 @@ void main() {
       vocabularyCsvFileName(DateTime(2027, 1, 5)),
       'quicklookup-words-2027-01-05.csv',
     );
+  });
+
+  test('values that start like a formula are kept as text', () {
+    expect(csvField('=1+1'), "'=1+1");
+    expect(csvField('-ness'), "'-ness");
+    expect(csvField('+44'), "'+44");
+    expect(csvField('@home'), "'@home");
+    expect(csvField('a-b'), 'a-b', reason: 'only the first character counts');
   });
 }

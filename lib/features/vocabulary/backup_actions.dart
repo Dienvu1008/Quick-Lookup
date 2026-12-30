@@ -117,9 +117,16 @@ Future<void> importWordListFile(BuildContext context, WidgetRef ref) async {
   switch (r) {
     case Ready(:final value):
       refreshUserData(ref);
+      final summary = l.wordListImported(
+        value.added,
+        value.updated,
+        value.skipped,
+      );
       showMessage(
         context,
-        l.wordListImported(value.added, value.updated, value.skipped),
+        value.incomplete == 0
+            ? summary
+            : '$summary ${l.wordListIncomplete(value.incomplete)}',
       );
     case Unavailable(reason: 'not-a-word-list'):
       showMessage(context, l.notAWordList);

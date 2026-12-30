@@ -60,6 +60,7 @@ class ReviewSessionController extends ChangeNotifier {
   int _again = 0;
   bool _saveFailed = false;
   bool _busy = false;
+  bool _disposed = false;
 
   ReviewPhase get phase => _phase;
 
@@ -83,8 +84,11 @@ class ReviewSessionController extends ChangeNotifier {
 
   Future<void> start() async {
     _phase = ReviewPhase.loading;
-    notifyListeners();
+    _busy = false;
+    _saveFailed = false;
+    _notify();
     final cards = await loadDue(_clock(), limit);
+    if (_disposed) return;
     _queue
       ..clear()
       ..addAll(cards);
@@ -95,7 +99,7 @@ class ReviewSessionController extends ChangeNotifier {
   void reveal() {
     if (_phase != ReviewPhase.question) return;
     _phase = ReviewPhase.answer;
-    notifyListeners();
+    _notify();
   }
 
   /// Rates the current card and moves on.
@@ -104,11 +108,18 @@ class ReviewSessionController extends ChangeNotifier {
     if (_phase != ReviewPhase.answer || card == null || _busy) return;
     _busy = true;
     final now = _clock();
-    final updated = await rate(card, grade, now);
-    _busy = false;
+    FlashcardView? updated;
+    try {
+      updated = await rate(card, grade, now);
+    } catch (_) {
+      updated = null;
+    } finally {
+      _busy = false;
+    }
+    if (_disposed) return;
     if (updated == null) {
       _saveFailed = true;
-      notifyListeners();
+      _notify();
       return;
     }
     _saveFailed = false;
@@ -130,7 +141,17 @@ class ReviewSessionController extends ChangeNotifier {
     _current = null;
     _nextDueAt = null;
     _phase = ReviewPhase.done;
-    notifyListeners();
+    _notify();
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   void _advance() {
@@ -151,6 +172,6 @@ class ReviewSessionController extends ChangeNotifier {
       _nextDueAt = null;
       _phase = ReviewPhase.done;
     }
-    notifyListeners();
+    _notify();
   }
 }

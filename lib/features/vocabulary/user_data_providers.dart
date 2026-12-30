@@ -4,6 +4,7 @@ import '../../core/providers.dart';
 import '../../core/sdk/outcome.dart';
 import '../../core/sdk/user_data.dart';
 import '../../core/sdk/views.dart';
+import '../review/review_providers.dart';
 
 /// The user data of the opened dictionary, or null while none is open.
 final userDataProvider = FutureProvider<UserData?>((ref) async {
@@ -43,11 +44,16 @@ final historyEnabledProvider = FutureProvider<bool>((ref) async {
   return u != null && await u.historyEnabled();
 });
 
-/// Rereads every user-data list, after a change or a restore.
+/// Rereads every user-data list and the review counts, after a change, an
+/// import or a restore.
 void refreshUserData(WidgetRef ref) {
   ref
     ..invalidate(savedItemsProvider)
     ..invalidate(collectionsProvider)
     ..invalidate(historyProvider)
-    ..invalidate(historyEnabledProvider);
+    ..invalidate(historyEnabledProvider)
+    // A restore or an import changes the review deck too.
+    ..invalidate(dueCountProvider)
+    ..invalidate(hasCardProvider)
+    ..invalidate(cardCountProvider);
 }

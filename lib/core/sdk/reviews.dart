@@ -71,6 +71,16 @@ final class Reviews {
     return Ready([for (final c in taken) await _view(c)]);
   }
 
+  /// How many cards exist, due or not (optionally only of [only]).
+  Future<int> cardCount({Set<String>? only}) async {
+    // The SDK lists cards only by due time; every card is due by year 9999.
+    final all =
+        (await _l.getDueFlashcards(DateTime.utc(9999))).valueOrNull ?? const [];
+    return only == null
+        ? all.length
+        : all.where((c) => only.contains(c.savedItemId.value)).length;
+  }
+
   /// How many cards are due at [now].
   Future<int> dueCount(DateTime now) async =>
       ((await _l.getDueFlashcards(now)).valueOrNull ?? const []).length;
@@ -91,7 +101,22 @@ final class Reviews {
     });
     final r = await _l.submitReview(id, rating, now);
     if (r case Failure()) return outcomeOfResult(r, _logger).castTo();
-    return Ready(await _view(r.valueOrNull!.flashcard));
+    // The rating is stored. Building the view only reads; a failure there
+    // must not look like a failed rating, which the user would repeat.
+    final card = r.valueOrNull!.flashcard;
+    try {
+      return Ready(await _view(card));
+    } catch (_) {
+      return Ready(
+        FlashcardView(
+          id: card.id.value,
+          savedItemId: card.savedItemId.value,
+          front: card.front,
+          back: card.back,
+          dueAt: card.nextReviewTime,
+        ),
+      );
+    }
   }
 
   Future<FlashcardView> _view(Flashcard c) async {

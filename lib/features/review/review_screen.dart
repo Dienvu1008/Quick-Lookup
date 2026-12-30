@@ -13,6 +13,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../common/dialogs.dart';
 import '../common/dictionary_gate.dart';
 import '../vocabulary/user_data_providers.dart';
+import 'review_providers.dart';
 import 'review_session.dart';
 
 /// Review of the cards that are due: question, answer, four ratings. With
@@ -25,15 +26,21 @@ class ReviewScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final collections = ref.watch(collectionsProvider);
     final collection = collectionId == null
         ? null
-        : ref
-              .watch(collectionsProvider)
-              .value
-              ?.where((c) => c.id == collectionId)
-              .firstOrNull;
+        : collections.value?.where((c) => c.id == collectionId).firstOrNull;
     if (collectionId != null && collection == null) {
-      return Scaffold(appBar: AppBar(title: Text(l.reviewTitle)));
+      // Still loading, or the collection was deleted meanwhile.
+      return Scaffold(
+        appBar: AppBar(title: Text(l.reviewTitle)),
+        body: collections.isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(l.reviewCollectionGone),
+              ),
+      );
     }
     return Scaffold(
       appBar: AppBar(
@@ -46,6 +53,7 @@ class ReviewScreen extends ConsumerWidget {
           key: ValueKey(gateway),
           gateway: gateway,
           only: collection?.itemIds,
+          collectionId: collectionId,
         ),
       ),
     );
@@ -53,12 +61,18 @@ class ReviewScreen extends ConsumerWidget {
 }
 
 class _ReviewBody extends ConsumerStatefulWidget {
-  const _ReviewBody({super.key, required this.gateway, this.only});
+  const _ReviewBody({
+    super.key,
+    required this.gateway,
+    this.only,
+    this.collectionId,
+  });
 
   final LookupGateway gateway;
 
   /// Saved item ids of the collection being reviewed; null for all.
   final Set<String>? only;
+  final String? collectionId;
 
   @override
   ConsumerState<_ReviewBody> createState() => _ReviewBodyState();
@@ -66,6 +80,7 @@ class _ReviewBody extends ConsumerStatefulWidget {
 
 class _ReviewBodyState extends ConsumerState<_ReviewBody> {
   late final ReviewSessionController _session;
+  final _focus = FocusNode(debugLabel: 'review');
   Timer? _timer;
 
   Reviews get _reviews => widget.gateway.reviews;
@@ -85,6 +100,11 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
             _ => null,
           },
     )..start();
+    // A clicked button takes the focus and is then removed with its card;
+    // take the focus back so that Space and 1 to 4 keep working.
+    _session.addListener(() {
+      if (mounted && !_focus.hasPrimaryFocus) _focus.requestFocus();
+    });
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_session.phase == ReviewPhase.waiting) setState(_session.tick);
     });
@@ -94,6 +114,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
   void dispose() {
     _timer?.cancel();
     _session.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -101,9 +122,13 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
     final l = AppLocalizations.of(context);
     final r = await _reviews.enableAll(only: widget.only);
     if (!mounted) return;
-    if (r case Ready(:final value)) {
-      showMessage(context, l.reviewAdded(value));
-      if (value > 0) await _session.start();
+    switch (r) {
+      case Ready(:final value):
+        ref.invalidate(cardCountProvider);
+        showMessage(context, l.reviewAdded(value));
+        if (value > 0) await _session.start();
+      case _:
+        showMessage(context, l.actionFailed);
     }
   }
 
@@ -138,6 +163,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
 
   @override
   Widget build(BuildContext context) => Focus(
+    focusNode: _focus,
     autofocus: true,
     onKeyEvent: _onKey,
     child: ListenableBuilder(
@@ -153,6 +179,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
           session: _session,
           onAddAll: _addAll,
           only: widget.only,
+          collectionId: widget.collectionId,
         ),
       },
     ),
@@ -306,11 +333,17 @@ class _Waiting extends StatelessWidget {
 }
 
 class _Done extends ConsumerWidget {
-  const _Done({required this.session, required this.onAddAll, this.only});
+  const _Done({
+    required this.session,
+    required this.onAddAll,
+    this.only,
+    this.collectionId,
+  });
 
   final ReviewSessionController session;
   final Future<void> Function() onAddAll;
   final Set<String>? only;
+  final String? collectionId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -321,6 +354,7 @@ class _Done extends ConsumerWidget {
         if (only == null || only!.contains(i.id)) i,
     ];
     final empty = session.reviewed == 0;
+    final cards = ref.watch(cardCountProvider(collectionId)).value;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 480),
@@ -354,7 +388,9 @@ class _Done extends ConsumerWidget {
                     textAlign: TextAlign.center,
                   ),
               ],
-              if (empty && saved.isNotEmpty) ...[
+              // Offer to add words only while none of them has a card; with
+              // cards that are simply not due, adding would do nothing.
+              if (empty && saved.isNotEmpty && cards == 0) ...[
                 const SizedBox(height: 8),
                 Text(l.reviewNoCards, textAlign: TextAlign.center),
                 const SizedBox(height: 16),

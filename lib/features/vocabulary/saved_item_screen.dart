@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/sdk/outcome.dart';
 import '../../core/sdk/user_data.dart';
 import '../../core/sdk/views.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -64,11 +65,13 @@ class _ItemViewState extends ConsumerState<_ItemView> {
   Future<void> _addToReview(AppLocalizations l) async {
     final r = await ref.read(reviewsProvider.future);
     if (r == null) return;
-    await r.enable(widget.item.id);
+    final done = await r.enable(widget.item.id);
     ref
       ..invalidate(hasCardProvider(widget.item.id))
-      ..invalidate(dueCountProvider);
-    if (mounted) showMessage(context, l.reviewItemAdded);
+      ..invalidate(dueCountProvider)
+      ..invalidate(cardCountProvider);
+    if (!mounted) return;
+    showMessage(context, done is Ready ? l.reviewItemAdded : l.actionFailed);
   }
 
   Future<void> _addTag() async {

@@ -7,9 +7,11 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- Fixes from the review of PR #19: exported CSV values that start like a formula get a leading apostrophe (CSV injection), removed again on import; a quote inside an unquoted CSV field is text and an unclosed quote is refused instead of swallowing rows; import reads semicolon and tab separated files and UTF-16, counts partial write failures, and stops before writing when collections cannot be read; the review keys keep working after a mouse click; a failed rating can be retried; the offer to add all words appears only while no card exists; the due badge refreshes after a restore or an import; the reading screen keeps its tap recognizers per sentence and locks the language while preparing; the reading intro says that an opened word is kept in history with its sentence.
 - `lexicon_sdk` `sdk-v0.10.0`: search finds base forms itself (the app's tokenizer workaround is removed) and tap-to-lookup of "looked" offers "look". A headword spelled exactly as typed ranks first ("house" before "House").
 
 ### Added
+- Reading mode: a Words tab lists the distinct words of the passage (repeats counted once), looks each up in its sentence, shows the Vietnamese translation and definition, marks words already saved and words not in the dictionary, filters them, and saves one, several or all unsaved words, optionally into an existing or new collection.
 - Phase 03 step 1: reading mode. Paste or type a text, then tap any word or phrase to see its meaning in the context of its sentence. The language is guessed from the text and can be changed; nothing is stored except the lookup history entry of an opened word. Each candidate shows its Vietnamese translation above the definition.
 - A CSV word list imports back (matched by sense id; tags and collections merged, empty notes filled, nothing deleted; rows that match no installed meaning are counted, not guessed).
 - Review: Space shows the answer, 1 to 4 rate it. A collection can be reviewed on its own from its page.

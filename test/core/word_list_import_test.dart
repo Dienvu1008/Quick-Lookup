@@ -45,6 +45,42 @@ void main() {
       ]);
     });
 
+    test('a quote inside an unquoted field is text', () {
+      expect(parseCsv('say "hi" now,x\r\nnext,row\r\n'), [
+        ['say "hi" now', 'x'],
+        ['next', 'row'],
+      ]);
+    });
+
+    test('an unclosed quote is an error, not a swallowed file', () {
+      expect(() => parseCsv('"open,x\r\nnext,row'), throwsFormatException);
+    });
+
+    test('semicolon and tab separated files', () {
+      const semi = 'headword;sense_id\r\n"a; b";s1\r\n';
+      expect(detectCsvDelimiter(semi), ';');
+      expect(parseCsv(semi, delimiter: ';'), [
+        ['headword', 'sense_id'],
+        ['a; b', 's1'],
+      ]);
+      expect(detectCsvDelimiter('a\tb\tc\r\n1,2\t3'), '\t');
+      expect(detectCsvDelimiter('a,b\r\n'), ',');
+    });
+
+    test('UTF-8 with and without BOM, and UTF-16 with BOM', () {
+      expect(decodeCsvBytes(utf8.encode('nhà')), 'nhà');
+      expect(decodeCsvBytes([0xEF, 0xBB, 0xBF, ...utf8.encode('nhà')]), 'nhà');
+      final le = [0xFF, 0xFE];
+      final be = [0xFE, 0xFF];
+      for (final u in 'nhà'.codeUnits) {
+        le.addAll([u & 0xFF, u >> 8]);
+        be.addAll([u >> 8, u & 0xFF]);
+      }
+      expect(decodeCsvBytes(le), 'nhà');
+      expect(decodeCsvBytes(be), 'nhà');
+      expect(decodeCsvBytes([0xC3, 0x28]), isNull);
+    });
+
     test('reads back what the export writes', () {
       final bytes = vocabularyCsv(const [], const []);
       final rows = parseCsv(utf8.decode(bytes));
@@ -128,6 +164,35 @@ void main() {
       );
       final r = _ready(await importWordList(gw.userData, csv));
       expect((r.added, r.updated, r.skipped), (1, 0, 2));
+    });
+
+    test('formula-guarded values and a semicolon file import', () async {
+      final gw = await _open(bundle.packs, bundle.data);
+      addTearDown(gw.close);
+      final csv = _csv(
+        'headword;sense_id;tags;note\r\n'
+        "house;${Sample.houseSense};\"'-suffix; home\";'=not a formula\r\n",
+      );
+      final r = _ready(await importWordList(gw.userData, csv));
+      expect((r.added, r.updated, r.skipped, r.incomplete), (1, 0, 0, 0));
+      final item = _ready(await gw.userData.savedItems()).single;
+      expect(item.tags, ['-suffix', 'home']);
+      expect(item.note, '=not a formula');
+    });
+
+    test('the same meaning twice in one file is added once', () async {
+      final gw = await _open(bundle.packs, bundle.data);
+      addTearDown(gw.close);
+      final csv = _csv(
+        'sense_id,tags,note\r\n'
+        '${Sample.houseSense},a,first\r\n'
+        '${Sample.houseSense},b,second\r\n',
+      );
+      final r = _ready(await importWordList(gw.userData, csv));
+      expect((r.added, r.updated), (1, 1));
+      final item = _ready(await gw.userData.savedItems()).single;
+      expect(item.tags, ['a', 'b']);
+      expect(item.note, 'first', reason: 'a note is written only once');
     });
 
     test('a file without a sense_id column is refused', () async {

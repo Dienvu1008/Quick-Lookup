@@ -52,6 +52,7 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 
 | Area | Status | Why |
 |---|---|---|
+| Reading mode, Words tab: distinct words of the passage with translation, context sentence, saved and not-found marks, filter, save one, selected or all into a collection | Tested | 	est/features/reading_vocabulary_test.dart (4), 	est/features/reading_test.dart (Words tab case) |
 | Reading mode: paste a text, tap any word or phrase, meaning in its sentence's context; language guessed from the script; offline; the text is not stored | Tested; checked by hand on Windows 2026-12-30 | 	est/features/reading_text_test.dart (10), 	est/features/reading_test.dart (2) |
 | OCR, subtitles | Not started | Needs an OCR engine choice per platform (roadmap) |
 | AI explanations | Not started | Needs a provider decision with cost and privacy; the SDK has interfaces only. Off by default when built |
