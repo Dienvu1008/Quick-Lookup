@@ -1,4 +1,4 @@
-﻿# Microsoft Store submission: Quick Lookup Dictionary 1.0.0
+# Microsoft Store submission: Quick Lookup Dictionary 1.0.0
 
 Status on 2026-12-29. The package is built; the steps below are the owner's work in Partner Center. Labels of Partner Center fields change over time; where a label is a guess it is marked *check wording*.
 
@@ -25,7 +25,7 @@ Built with `tool/windows/make_msix.ps1 -PackDir <packs> -TestSign`, from the com
 | 2 | Run the Windows App Certification Kit on the package | Needs administrator rights, so the agent cannot do it. Install the test-signed package first, then run `appcert.exe` (Windows Kits) as administrator, test "Validate Windows Desktop app" or "Validate Store app" on the installed package. Expected: PASS with the two optional warnings explained in the certification notes (§5) |
 | 3 | Clean-machine test | USB test on the other PC (in progress). Check: first start, Ctrl+Alt+D in Notepad, tray menu, Credits and licenses, uninstall. Use the 1.0.0.0 test-signed package, not the 0.1.0.0 one on the USB |
 | 4 | Privacy policy URL | Publish `docs/distribution/privacy-policy.md` with GitHub Pages (Settings, Pages, branch `main`, folder `/docs` or a small `gh-pages` branch). Fill `[email]` and the effective date first |
-| 5 | Contact email | Used in the policy, the listing "support contact" and Partner Center |
+| 5 | Contact email | Decided: tgb19870810@gmail.com (already in the policy). Use it as the support contact in Partner Center |
 | 6 | Screenshots | At least 1, up to 10; PNG or JPG, recommended 1366 × 768 or larger, 16:9 (*check wording*). Suggested set: search result for "house", entry view with examples, the Ctrl+Alt+D popup over Notepad, saved words, Credits. Capture on the Windows PC with Win+Shift+S |
 | 7 | Artwork terms | Confirm the image generator allows the picture as a commercial app icon (open item since step 8 part 1) |
 

@@ -1,12 +1,12 @@
 # Privacy policy: Quick Lookup Dictionary
 
-Draft for the page linked from Google Play and the Microsoft Store (step 8). Hosting (GitHub Pages proposed) and the contact address are owner decisions. Facts are taken from [privacy and security](../engineering/privacy-and-security.md); update both together.
+Draft for the page linked from Google Play and the Microsoft Store (step 8). Hosting (GitHub Pages proposed) is an owner decision. Contact address: set. The effective date is the draft date; set it to the date of the first release if that is later. Facts are taken from [privacy and security](../engineering/privacy-and-security.md); update both together.
 
 ---
 
 **Quick Lookup Dictionary — Privacy policy**
 
-Effective date: [date of the first release]. Publisher: Điền Vũ. Contact: [email].
+Effective date: 29 December 2026. Publisher: Điền Vũ. Contact: tgb19870810@gmail.com.
 
 **Summary.** Quick Lookup works offline. It has no account, no advertising, no analytics and no tracking. Nothing you look up, save or type leaves your device unless you export a backup file yourself or your device's own backup copies the app's data.
 
