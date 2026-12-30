@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/languages/language_registry.dart';
 import '../../core/platform/ocr.dart';
 import '../../core/providers.dart';
 import '../../core/sdk/lookup_gateway.dart';
@@ -385,14 +386,14 @@ class _PassageViewState extends State<_PassageView> {
       _result = result;
       _vietnamese = const {};
     });
-    if (result.language == 'vi') return;
+    if (result.language == Languages.translationTarget) return;
     final vi = <String, String>{};
     for (final c in result.candidates.take(5)) {
       final e = await widget.gateway.entry(c.lexemeId, detailed: 0);
       if (e case Ready(:final value)) {
         final words = [
           for (final t in value.generalTranslations)
-            if (t.language == 'vi') t.text,
+            if (t.language == Languages.translationTarget) t.text,
         ];
         if (words.isNotEmpty) vi[c.lexemeId] = words.take(4).join(', ');
       }

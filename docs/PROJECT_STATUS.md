@@ -59,8 +59,10 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 | Subtitles, transcripts | Not started | |
 | AI explanations | Not started | Needs a provider decision with cost and privacy; the SDK has interfaces only. Off by default when built |
 | Speech recognition, pronunciation assessment | Not started | Same; the SDK has interfaces only |
-| More languages (fr, ja, ko) | Not started | Needs new LKP Dataset Releases with their language strategies |
-| Sync, browser extension, public API | Not started | Needs a backend decision (OQ-7, roadmap Phase 04) |
+| Language registry: one place for every language fact; one guesser (script, letters, words); fr, ja, ko prepared but not offered | Tested | 	est/core/language_registry_test.dart (7); [ADR 0010](decisions/adr-0010-language-registry.md) with the add-a-language checklist |
+| More languages (fr, ja, ko) as dictionary languages | Blocked on data: LKP Dataset_Release and language strategies | [ADR 0010](decisions/adr-0010-language-registry.md) |
+| Sync | Prepared: options compared, folder sync recommended, needs LKP L16 (merge); no provider chosen | [ADR 0011](decisions/adr-0011-sync-preparation.md) |
+| Browser extension, public API | Not started | |
 
 ## 5. Known limitations
 

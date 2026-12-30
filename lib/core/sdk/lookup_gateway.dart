@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 import 'package:lexicon_sdk/licenses.dart';
 
+import '../languages/language_registry.dart';
 import '../storage/review_journal.dart';
 import 'outcome.dart';
 import 'reviews.dart';
@@ -235,7 +236,10 @@ final class LookupGateway {
   Future<Outcome<HeadwordView>> headword(
     String headword,
     String languageTag, {
-    List<String> displayLanguages = const ['vi', 'en'],
+    List<String> displayLanguages = const [
+      Languages.translationTarget,
+      Languages.pivot,
+    ],
     bool withDetail = true,
   }) async {
     final lang = _language(languageTag);
@@ -313,7 +317,10 @@ final class LookupGateway {
   /// translations through English are included and labelled.
   Future<Outcome<EntryView>> entry(
     String lexemeId, {
-    List<String> displayLanguages = const ['vi', 'en'],
+    List<String> displayLanguages = const [
+      Languages.translationTarget,
+      Languages.pivot,
+    ],
     int examplesPerSense = 2,
     int detailed = detailedSenses,
   }) async {
@@ -560,9 +567,8 @@ final class LookupGateway {
   /// lookup does not pay for cold pages and lazy setup (spike S1 finding 6:
   /// the first Haus took 618 ms, later ones 60 to 130 ms).
   Future<void> warmUp() async {
-    const words = {'en': 'house', 'de': 'Haus', 'vi': 'nhà', 'zh': '学习'};
     for (final l in _sdk.installedLanguages) {
-      final w = words[l.language];
+      final w = Languages.of(l.language)?.warmUpWord;
       if (w != null) await lookupText(w, languageTag: l.tag);
     }
   }
@@ -577,16 +583,9 @@ final class LookupGateway {
     String text,
     List<LanguageCode> languages,
   ) {
-    final guess = RegExp(r'[\u3400-\u9fff\uf900-\ufaff]').hasMatch(text)
-        ? 'zh'
-        : RegExp(
-            r'[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]',
-            caseSensitive: false,
-          ).hasMatch(text)
-        ? 'vi'
-        : RegExp('[äöüß]', caseSensitive: false).hasMatch(text)
-        ? 'de'
-        : 'en';
+    final guess = Languages.guess(text, [
+      for (final l in languages) l.language,
+    ]);
     return [
       for (final l in languages)
         if (l.language == guess) l,

@@ -80,6 +80,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'vi': 'Vietnamese',
       'de': 'German',
       'zh': 'Chinese',
+      'fr': 'French',
+      'ja': 'Japanese',
+      'ko': 'Korean',
       'other': '$code',
     });
     return '$_temp0';

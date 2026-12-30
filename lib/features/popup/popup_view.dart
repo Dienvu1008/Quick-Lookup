@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/languages/language_registry.dart';
 import '../../core/providers.dart';
 import '../../core/sdk/lookup_gateway.dart';
 import '../../core/sdk/outcome.dart';
@@ -158,11 +159,11 @@ class _Entry extends ConsumerWidget {
     final ipa = e?.pronunciations.take(2).map((p) => p.ipa).join('  ') ?? '';
     final vi = [
       for (final t in e?.generalTranslations ?? const <TranslationView>[])
-        if (t.language == 'vi') t.text,
+        if (t.language == Languages.translationTarget) t.text,
     ];
     final other = [
       for (final t in e?.generalTranslations ?? const <TranslationView>[])
-        if (t.language != 'vi') t,
+        if (t.language != Languages.translationTarget) t,
     ];
     final senses = e?.senses.take(3).toList();
     return ListView(

@@ -71,6 +71,6 @@ void main() {
   );
 
   test('unknown languages fall back to their own tag', () {
-    expect(DeviceVoice.localeFor(LanguageCode('fr')), 'fr');
+    expect(DeviceVoice.localeFor(LanguageCode('sw')), 'sw');
   });
 }

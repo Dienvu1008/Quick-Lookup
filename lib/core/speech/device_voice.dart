@@ -1,4 +1,5 @@
 import 'package:flutter_tts/flutter_tts.dart';
+import '../languages/language_registry.dart';
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 
 /// One installed device voice.
@@ -82,12 +83,7 @@ final class DeviceVoice implements NativeOsTtsProvider {
   final VoiceEngine _engine;
 
   /// Locale asked from the engine for each dictionary language.
-  static const locales = {
-    'en': 'en-US',
-    'vi': 'vi-VN',
-    'de': 'de-DE',
-    'zh': 'zh-CN',
-  };
+  static final locales = {for (final l in Languages.all) l.tag: l.ttsLocale};
 
   static String localeFor(LanguageCode language) =>
       locales[language.language] ?? language.tag;

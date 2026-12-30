@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageName.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, en{English} vi{Vietnamese} de{German} zh{Chinese} other{{code}}}'**
+  /// **'{code, select, en{English} vi{Vietnamese} de{German} zh{Chinese} fr{French} ja{Japanese} ko{Korean} other{{code}}}'**
   String languageName(String code);
 
   /// No description provided for @stateInstalled.

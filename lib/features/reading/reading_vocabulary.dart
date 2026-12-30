@@ -1,3 +1,4 @@
+import '../../core/languages/language_registry.dart';
 import '../../core/sdk/lookup_gateway.dart';
 import '../../core/sdk/outcome.dart';
 import '../../core/sdk/views.dart';
@@ -124,9 +125,11 @@ Future<ResolvedWord> resolvePassageWord(
       senseId = value.senses.isEmpty ? null : value.senses.first.id;
       final vi = [
         for (final t in value.generalTranslations)
-          if (t.language == 'vi') t.text,
+          if (t.language == Languages.translationTarget) t.text,
       ];
-      if (vi.isNotEmpty && language != 'vi') vietnamese = vi.take(4).join(', ');
+      if (vi.isNotEmpty && language != Languages.translationTarget) {
+        vietnamese = vi.take(4).join(', ');
+      }
     }
     return ResolvedWord(
       word: word,

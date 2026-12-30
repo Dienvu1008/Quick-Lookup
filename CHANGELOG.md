@@ -7,6 +7,7 @@ All notable changes to this project are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- Language facts (voice locales, English pivot rule, asset packs, warm-up words, translation target) come from one language registry, and lookup and reading mode share one language guesser; French, Japanese and Korean are registered but not offered until a dataset has them (ADR 0010).
 - Fixes from the review of PR #19: exported CSV values that start like a formula get a leading apostrophe (CSV injection), removed again on import; a quote inside an unquoted CSV field is text and an unclosed quote is refused instead of swallowing rows; import reads semicolon and tab separated files and UTF-16, counts partial write failures, and stops before writing when collections cannot be read; the review keys keep working after a mouse click; a failed rating can be retried; the offer to add all words appears only while no card exists; the due badge refreshes after a restore or an import; the reading screen keeps its tap recognizers per sentence and locks the language while preparing; the reading intro says that an opened word is kept in history with its sentence.
 - `lexicon_sdk` `sdk-v0.10.0`: search finds base forms itself (the app's tokenizer workaround is removed) and tap-to-lookup of "looked" offers "look". A headword spelled exactly as typed ranks first ("house" before "House").
 

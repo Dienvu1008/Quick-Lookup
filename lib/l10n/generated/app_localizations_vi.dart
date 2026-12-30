@@ -79,6 +79,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'vi': 'Tiếng Việt',
       'de': 'Tiếng Đức',
       'zh': 'Tiếng Trung',
+      'fr': 'Tiếng Pháp',
+      'ja': 'Tiếng Nhật',
+      'ko': 'Tiếng Hàn',
       'other': '$code',
     });
     return '$_temp0';
