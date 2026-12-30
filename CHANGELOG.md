@@ -10,6 +10,7 @@ All notable changes to this project are recorded here. The format follows
 - `lexicon_sdk` `sdk-v0.10.0`: search finds base forms itself (the app's tokenizer workaround is removed) and tap-to-lookup of "looked" offers "look". A headword spelled exactly as typed ranks first ("house" before "House").
 
 ### Added
+- Phase 03 step 1: reading mode. Paste or type a text, then tap any word or phrase to see its meaning in the context of its sentence. The language is guessed from the text and can be changed; nothing is stored except the lookup history entry of an opened word.
 - A CSV word list imports back (matched by sense id; tags and collections merged, empty notes filled, nothing deleted; rows that match no installed meaning are counted, not guessed).
 - Review: Space shows the answer, 1 to 4 rate it. A collection can be reviewed on its own from its page.
 - Saved words export as a CSV file (headword, definition, language, tags, note, collections, saved date, sense id; UTF-8 with a byte order mark) from the Saved words menu.

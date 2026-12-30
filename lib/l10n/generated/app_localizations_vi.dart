@@ -681,4 +681,31 @@ class AppLocalizationsVi extends AppLocalizations {
   String reviewOf(String name) {
     return 'Ôn tập: $name';
   }
+
+  @override
+  String get readingTitle => 'Đọc';
+
+  @override
+  String get readingTooltip => 'Đọc một đoạn văn';
+
+  @override
+  String get readingIntro =>
+      'Dán hoặc gõ một đoạn văn, chọn ngôn ngữ, rồi chạm vào từ bất kỳ để xem nghĩa của nó trong câu. Đoạn văn chỉ ở trên thiết bị này và không được lưu.';
+
+  @override
+  String get readingHint => 'Đoạn văn cần đọc';
+
+  @override
+  String get readingStart => 'Đọc';
+
+  @override
+  String get readingPaste => 'Dán';
+
+  @override
+  String get readingEdit => 'Sửa đoạn văn';
+
+  @override
+  String readingCut(int count) {
+    return 'Chỉ hiện $count ký tự đầu tiên.';
+  }
 }

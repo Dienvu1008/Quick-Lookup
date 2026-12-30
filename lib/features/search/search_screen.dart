@@ -43,6 +43,12 @@ class SearchScreen extends ConsumerWidget {
             },
           ),
           IconButton(
+            key: const Key('open-reading'),
+            tooltip: l.readingTooltip,
+            icon: const Icon(Icons.chrome_reader_mode_outlined),
+            onPressed: () => context.push('/read'),
+          ),
+          IconButton(
             key: const Key('open-saved'),
             tooltip: l.savedTitle,
             icon: const Icon(Icons.bookmarks_outlined),

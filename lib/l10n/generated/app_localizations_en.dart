@@ -710,4 +710,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String reviewOf(String name) {
     return 'Review: $name';
   }
+
+  @override
+  String get readingTitle => 'Read';
+
+  @override
+  String get readingTooltip => 'Read a text';
+
+  @override
+  String get readingIntro =>
+      'Paste or type a text, choose its language, then tap any word to see its meaning in its sentence. The text stays on this device and is not saved.';
+
+  @override
+  String get readingHint => 'Text to read';
+
+  @override
+  String get readingStart => 'Read';
+
+  @override
+  String get readingPaste => 'Paste';
+
+  @override
+  String get readingEdit => 'Edit text';
+
+  @override
+  String readingCut(int count) {
+    return 'Only the first $count characters are shown.';
+  }
 }

@@ -207,5 +207,14 @@
   "@wordListImported": {"placeholders": {"added": {"type": "int"}, "updated": {"type": "int"}, "skipped": {"type": "int"}}},
   "notAWordList": "This file is not a Quick Lookup word list (it needs a sense_id column).",
   "reviewOf": "Review: {name}",
-  "@reviewOf": {"placeholders": {"name": {"type": "String"}}}
+  "@reviewOf": {"placeholders": {"name": {"type": "String"}}},
+  "readingTitle": "Read",
+  "readingTooltip": "Read a text",
+  "readingIntro": "Paste or type a text, choose its language, then tap any word to see its meaning in its sentence. The text stays on this device and is not saved.",
+  "readingHint": "Text to read",
+  "readingStart": "Read",
+  "readingPaste": "Paste",
+  "readingEdit": "Edit text",
+  "readingCut": "Only the first {count} characters are shown.",
+  "@readingCut": {"placeholders": {"count": {"type": "int"}}}
 }

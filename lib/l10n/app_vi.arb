@@ -181,5 +181,14 @@
   "@wordListImported": {"placeholders": {"added": {"type": "int"}, "updated": {"type": "int"}, "skipped": {"type": "int"}}},
   "notAWordList": "Tệp này không phải danh sách từ của Quick Lookup (cần cột sense_id).",
   "reviewOf": "Ôn tập: {name}",
-  "@reviewOf": {"placeholders": {"name": {"type": "String"}}}
+  "@reviewOf": {"placeholders": {"name": {"type": "String"}}},
+  "readingTitle": "Đọc",
+  "readingTooltip": "Đọc một đoạn văn",
+  "readingIntro": "Dán hoặc gõ một đoạn văn, chọn ngôn ngữ, rồi chạm vào từ bất kỳ để xem nghĩa của nó trong câu. Đoạn văn chỉ ở trên thiết bị này và không được lưu.",
+  "readingHint": "Đoạn văn cần đọc",
+  "readingStart": "Đọc",
+  "readingPaste": "Dán",
+  "readingEdit": "Sửa đoạn văn",
+  "readingCut": "Chỉ hiện {count} ký tự đầu tiên.",
+  "@readingCut": {"placeholders": {"count": {"type": "int"}}}
 }

@@ -1141,6 +1141,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review: {name}'**
   String reviewOf(String name);
+
+  /// No description provided for @readingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get readingTitle;
+
+  /// No description provided for @readingTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a text'**
+  String get readingTooltip;
+
+  /// No description provided for @readingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste or type a text, choose its language, then tap any word to see its meaning in its sentence. The text stays on this device and is not saved.'**
+  String get readingIntro;
+
+  /// No description provided for @readingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to read'**
+  String get readingHint;
+
+  /// No description provided for @readingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get readingStart;
+
+  /// No description provided for @readingPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get readingPaste;
+
+  /// No description provided for @readingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit text'**
+  String get readingEdit;
+
+  /// No description provided for @readingCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {count} characters are shown.'**
+  String readingCut(int count);
 }
 
 class _AppLocalizationsDelegate
