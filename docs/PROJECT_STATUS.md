@@ -66,6 +66,22 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 - On Windows the SDK's SQLite work runs on the window thread; keyboard input can wait 50 to 400 ms after a lookup (risk R-29, LKP L12).
 - Review: no statistics, streaks or per-user scheduling settings yet (LKP L13 to L15).
 
-## 6. Next task
+## 6. Decisions and actions needed from the owner
 
-Review flow on the Android phone (needs wireless debugging from the owner). Meanwhile: Phase 02 learning views that need no new SDK data (word list filters by collection inside review).
+| Item | Blocks | What is needed |
+|---|---|---|
+| Microsoft Store certification result | Windows 1.0.0 publication | Watch Partner Center; send the report if it fails |
+| WACK run as administrator | Evidence for the Store package | Run `appcert.exe` on the installed test-signed 1.0.0 package |
+| Play Console account, upload key, 12 testers for 14 days | Android 1.0.0 | Account and identity are the owner's; the key must stay outside the repository |
+| Merge PR #19 | Phase 02 and reading mode on `main` | Review |
+| LKP L9b, L11 (prompt given), L13 to L15 | Phrasal verbs, Vietnamese forms, review statistics and settings | Work in the LKP repository, then a new SDK tag |
+| AI and speech provider (cloud or on-device), with cost and privacy | Phase 03 AI explanations, speech recognition, pronunciation assessment | A provider choice; API keys are never stored in the repository |
+| OCR engine per platform | Phase 03 OCR lookup | Choice between the Windows OCR API (`Windows.Media.Ocr`, built in) and ML Kit on Android (Google terms) |
+| Dataset with word relations; new languages | Phase 02 word families, Phase 04 languages | New LKP Dataset Releases |
+| Sync backend | Phase 04 sync | Cost and privacy comparison (OQ-7) |
+
+## 7. Next task
+
+1. Android: check review and reading mode on the phone (needs wireless debugging, owner turns it on and sends the address).
+2. Reading mode: "words in this text" list with one-tap save, from the same tokenization.
+3. Phase 03 OCR on Windows with the built-in `Windows.Media.Ocr` API (no new dependency, offline), after the owner's choice above.

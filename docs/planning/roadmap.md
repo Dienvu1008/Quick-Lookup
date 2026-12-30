@@ -1,5 +1,7 @@
 # Roadmap
 
+Current status of each phase, with evidence: [project status](../PROJECT_STATUS.md).
+
 Phases are ordered by evidence and dependency, not by calendar. Dates are deliberately absent until the spikes in Phase 01 give real effort numbers.
 Phases 02 to 04 are options. Each is confirmed or changed by usage data from the previous release.
 
