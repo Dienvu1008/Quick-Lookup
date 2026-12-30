@@ -1,6 +1,6 @@
 # Project status
 
-The single place that says what exists, with evidence. Updated 2026-12-30. Code and test results win over older plan text.
+The single place that says what exists, with evidence. Updated 2026-12-30 (evening): PRs #19 to #22 merged; main at `df18a90`, CI green including the Windows and Android release builds. Code and test results win over older plan text.
 
 Status words: **Verified** (checked on a real device or by a store, record linked), **Tested** (automated tests pass in CI), **Implemented** (code exists, no automated check yet), **Partial**, **Blocked** (needs an outside action, named), **Not started**.
 
@@ -72,22 +72,32 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 - On Windows the SDK's SQLite work runs on the window thread; keyboard input can wait 50 to 400 ms after a lookup (risk R-29, LKP L12).
 - Review: no statistics, streaks or per-user scheduling settings yet (LKP L13 to L15).
 
-## 6. Decisions and actions needed from the owner
+## 6. Android verification
+
+| Check | Status |
+|---|---|
+| Release build of the AAB on CI (`main`, run after #21) | Passed |
+| Unit and widget tests (shared Dart code, 198) | Passed on CI and locally |
+| Physical device (review, reading mode, Words tab, statistics, Auto Backup of the journal) | **Blocked**: the phone is unavailable |
+| Emulator | **Blocked**: the AVD `Medium_Phone_API_37.0` has no downloaded system image, and the PC has no hypervisor driver (`emulator -accel-check`); installing either needs administrator rights |
+
+## 7. Decisions and actions needed from the owner
 
 | Item | Blocks | What is needed |
 |---|---|---|
 | Microsoft Store certification result | Windows 1.0.0 publication | Watch Partner Center; send the report if it fails |
 | WACK run as administrator | Evidence for the Store package | Run `appcert.exe` on the installed test-signed 1.0.0 package |
 | Play Console account, upload key, 12 testers for 14 days | Android 1.0.0 | Account and identity are the owner's; the key must stay outside the repository |
-| Merge PR #19 | Phase 02 and reading mode on `main` | Review |
-| LKP L9b, L11 (prompt given), L13 to L15 | Phrasal verbs, Vietnamese forms, review statistics and settings | Work in the LKP repository, then a new SDK tag |
-| AI and speech provider (cloud or on-device), with cost and privacy | Phase 03 AI explanations, speech recognition, pronunciation assessment | A provider choice; API keys are never stored in the repository |
-| OCR engine per platform | Phase 03 OCR lookup | Choice between the Windows OCR API (`Windows.Media.Ocr`, built in) and ML Kit on Android (Google terms) |
-| Dataset with word relations; new languages | Phase 02 word families, Phase 04 languages | New LKP Dataset Releases |
-| Sync backend | Phase 04 sync | Cost and privacy comparison (OQ-7) |
+| Phone or emulator for Android checks | Section 6 | Phone with wireless debugging, or an x86_64 system image plus the hypervisor driver |
+| LKP L9b, L11 (prompt given), L13 to L16 | Phrasal verbs, Vietnamese forms, full review history, card removal, FSRS settings, sync merge | Work in the LKP repository, then a new SDK tag |
+| AI provider (local model or cloud) | Assistant features | ADR 0012 options; a consent screen and policy update come with it |
+| Microphone for speech | Speech recognition, practice | Accept the permission and store declaration change (ADR 0012) |
+| Android OCR engine | OCR on Android | Accept Google ML Kit terms, or choose Tesseract (ADR 0009) |
+| Datasets with word relations; fr, ja, ko | Word families, new languages | New LKP Dataset_Releases (ADR 0010 checklist) |
+| Sync | Cross-device data | Approve folder sync (ADR 0011) and LKP L16 |
 
-## 7. Next task
+## 8. Next task
 
-1. Android: check review and reading mode on the phone (needs wireless debugging, owner turns it on and sends the address).
-2. Reading mode: "words in this text" list with one-tap save, from the same tokenization.
-3. Phase 03 OCR on Windows with the built-in `Windows.Media.Ocr` API (no new dependency, offline), after the owner's choice above.
+1. Release 1.1.0 for Windows from `main` (review, statistics, reading mode with Words tab and OCR): version bump, `make_msix.ps1`, test-signed install on the other PC, then a Store update submission after 1.0.0 is published.
+2. When LKP tags a new SDK: upgrade PR with the integration suite as gate (L9b, L11, L13).
+3. Phase 02 relationships as soon as a dataset has word relations: entry sections behind a capability check.
