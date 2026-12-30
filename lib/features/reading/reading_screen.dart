@@ -55,6 +55,10 @@ class _ReadingBodyState extends State<_ReadingBody> {
   bool _preparing = false;
   (int, TokenView)? _selected;
   LookupView? _result;
+
+  /// Vietnamese translations of the candidates, by lexeme id, for the
+  /// app's first audience (OQ-2). Loaded after the candidates.
+  Map<String, String> _vietnamese = const {};
   bool _looking = false;
   final _recognizers = <TapGestureRecognizer>[];
 
@@ -132,17 +136,33 @@ class _ReadingBodyState extends State<_ReadingBody> {
       _language!,
     );
     if (!mounted || _selected != (index, token)) return;
+    final result = switch (r) {
+      Ready(:final value) => value,
+      _ => LookupView(
+        query: token.text,
+        language: _language!,
+        candidates: const [],
+      ),
+    };
     setState(() {
       _looking = false;
-      _result = switch (r) {
-        Ready(:final value) => value,
-        _ => LookupView(
-          query: token.text,
-          language: _language!,
-          candidates: const [],
-        ),
-      };
+      _result = result;
+      _vietnamese = const {};
     });
+    if (result.language == 'vi') return;
+    final vi = <String, String>{};
+    for (final c in result.candidates.take(5)) {
+      final e = await widget.gateway.entry(c.lexemeId, detailed: 0);
+      if (e case Ready(:final value)) {
+        final words = [
+          for (final t in value.generalTranslations)
+            if (t.language == 'vi') t.text,
+        ];
+        if (words.isNotEmpty) vi[c.lexemeId] = words.take(4).join(', ');
+      }
+    }
+    if (!mounted || _selected != (index, token)) return;
+    setState(() => _vietnamese = vi);
   }
 
   void _open(CandidateView c) {
@@ -330,7 +350,11 @@ class _ReadingBodyState extends State<_ReadingBody> {
                         padding: EdgeInsets.all(16),
                         child: LinearProgressIndicator(),
                       )
-                    : _ResultPanel(result: result!, onOpen: _open),
+                    : _ResultPanel(
+                        result: result!,
+                        vietnamese: _vietnamese,
+                        onOpen: _open,
+                      ),
               ),
             ),
           ),
@@ -340,9 +364,14 @@ class _ReadingBodyState extends State<_ReadingBody> {
 }
 
 class _ResultPanel extends StatelessWidget {
-  const _ResultPanel({required this.result, required this.onOpen});
+  const _ResultPanel({
+    required this.result,
+    required this.vietnamese,
+    required this.onOpen,
+  });
 
   final LookupView result;
+  final Map<String, String> vietnamese;
   final void Function(CandidateView c) onOpen;
 
   @override
@@ -367,19 +396,33 @@ class _ResultPanel extends StatelessWidget {
           ListTile(
             key: Key('reading-candidate-${c.lemma}'),
             title: Text('${c.lemma} · ${c.partOfSpeech}'),
-            subtitle: c.firstDefinition.isEmpty
-                ? null
-                : Text(
-                    c.firstDefinition,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+            subtitle: _subtitle(theme, c),
             trailing: Text(
               l.matchKind(c.matchKind),
               style: theme.textTheme.labelSmall,
             ),
             onTap: () => onOpen(c),
           ),
+      ],
+    );
+  }
+
+  Widget? _subtitle(ThemeData theme, CandidateView c) {
+    final vi = vietnamese[c.lexemeId];
+    if (vi == null && c.firstDefinition.isEmpty) return null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (vi != null)
+          Text(
+            vi,
+            key: Key('reading-vi-${c.lemma}'),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        if (c.firstDefinition.isNotEmpty)
+          Text(c.firstDefinition, maxLines: 2, overflow: TextOverflow.ellipsis),
       ],
     );
   }

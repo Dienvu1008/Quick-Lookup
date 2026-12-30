@@ -44,6 +44,10 @@ void main() {
     await io(tester);
     await pumpUntil(tester, find.byKey(const Key('reading-candidate-house')));
     expect(find.text('a building to live in'), findsOneWidget);
+    // The Vietnamese translation follows once the entry is read.
+    await pumpUntil(tester, find.byKey(const Key('reading-vi-house')));
+    expect(find.byKey(const Key('reading-vi-house')), findsOneWidget);
+    expect(find.textContaining('nhà'), findsOneWidget);
 
     // A word of the second sentence, looked up in that sentence.
     await tester.tapOnText(find.textRange.ofSubstring('look at'));
