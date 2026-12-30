@@ -75,7 +75,7 @@ Status (2026-12-25): `IntakeActivity` (selection menu, share, `quicklookup://loo
 Performance and memory against [targets](../engineering/performance-requirements.md), accessibility pass, Vietnamese strings review, credits screen and license texts, error states, 8-hour soak, offline pass, permission audit.
 
 Exit: A-10, A-14, A-15 and zero open P0/P1 defects.
-Status (2026-12-25): Credits and licenses screen from `dataSources()` with the CC BY-SA 4.0 statement and the required license texts (A-14); accessibility guidelines (labels, 48 dp targets, contrast) pass on the main screens and the popup after four fixes, no overflow at 200 % text; no `INTERNET` permission on Android and no network code (A-10, airplane-mode pass by the owner still open); sizes and memory within the targets; Vietnamese strings reviewed ([record](../verification/phase-01-step-7-hardening.md)). Open: airplane mode and memory on the phone, Play declaration for the asset-delivery foreground service, screen readers by hand.
+Status (2026-12-25): Credits and licenses screen from `dataSources()` with the CC BY-SA 4.0 statement and the required license texts (A-14); accessibility guidelines (labels, 48 dp targets, contrast) pass on the main screens and the popup after four fixes, no overflow at 200 % text; no `INTERNET` permission on Android and no network code (A-10); sizes and memory within the targets; Vietnamese strings reviewed ([record](../verification/phase-01-step-7-hardening.md)). Owner: airplane mode passes (A-10); phone 203 MB PSS, cold start 343 to 452 ms. Open: Play declaration for the asset-delivery foreground service.
 
 ## Step 8: Release preparation (M)
 
@@ -86,6 +86,7 @@ Internal tracks first.
 4. Release pipeline dry run with real packs and signed artifacts ([release process](../engineering/release-process.md)).
 
 Exit: stage 3 of the definition of done (submission). Approval is stage 4.
+Status (2026-12-25, part 1): icons from the owner's artwork, MSIX package with the Store identity and a start-at-sign-in task, listing and privacy-policy drafts; owner decisions listed in the [release checklist](../distribution/release-checklist.md).
 
 ## Dependencies on owner
 
