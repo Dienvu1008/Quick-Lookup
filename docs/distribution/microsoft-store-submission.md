@@ -26,7 +26,7 @@ Built with `tool/windows/make_msix.ps1 -PackDir <packs> -TestSign`, from the com
 | 3 | Clean-machine test | USB test on the other PC (in progress). Check: first start, Ctrl+Alt+D in Notepad, tray menu, Credits and licenses, uninstall. Use the 1.0.0.0 test-signed package, not the 0.1.0.0 one on the USB |
 | 4 | Privacy policy URL | Decided: GitHub Pages, source in site/, deployed by .github/workflows/pages.yml after the merge to main. URL: https://dienvu1008.github.io/Quick-Lookup/privacy.html (Vietnamese: privacy-vi.html). Open it in a browser after the merge and before pasting it into Partner Center. When the policy changes, edit docs/distribution/privacy-policy.md and both pages in site/ together |
 | 5 | Contact email | Decided: tgb19870810@gmail.com (already in the policy). Use it as the support contact in Partner Center |
-| 6 | Screenshots | At least 1, up to 10; PNG or JPG, recommended 1366 × 768 or larger, 16:9 (*check wording*). Suggested set: search result for "house", entry view with examples, the Ctrl+Alt+D popup over Notepad, saved words, Credits. Capture on the Windows PC with Win+Shift+S |
+| 6 | Screenshots | Done 2026-12-30: five PNG files, 1366 × 768, from the 1.0.0 build with a clean data folder, in `C:\Users\Dienv\ql-store-screenshots`: 01-search, 02-entry, 03-popup (Ctrl+Alt+D over Notepad), 04-settings, 05-credits. Captions: search across four languages; full entry with translations and examples; lookup of the selected word in any app; choose how the selection is read; credits and licenses for every source |
 | 7 | Artwork terms | Confirm the image generator allows the picture as a commercial app icon (open item since step 8 part 1) |
 
 ## 3. Partner Center steps
