@@ -170,5 +170,9 @@
   "reviewInDeck": "Đã có trong bộ ôn tập",
   "reviewItemAdded": "Đã thêm vào bộ ôn tập.",
   "reviewSaveFailed": "Không lưu được đánh giá. Hãy thử lại.",
-  "reviewBackToSearch": "Về trang tìm kiếm"
+  "reviewBackToSearch": "Về trang tìm kiếm",
+  "exportWordList": "Xuất danh sách từ (CSV)",
+  "wordListExported": "Đã xuất {words}.",
+  "@wordListExported": {"placeholders": {"words": {"type": "String"}}},
+  "wordListEmpty": "Chưa có từ đã lưu để xuất."
 }

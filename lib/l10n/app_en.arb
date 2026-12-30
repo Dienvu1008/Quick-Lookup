@@ -196,5 +196,9 @@
   "reviewInDeck": "In your review deck",
   "reviewItemAdded": "Added to your review deck.",
   "reviewSaveFailed": "The rating could not be saved. Try again.",
-  "reviewBackToSearch": "Back to search"
+  "reviewBackToSearch": "Back to search",
+  "exportWordList": "Export word list (CSV)",
+  "wordListExported": "Exported {words}.",
+  "@wordListExported": {"placeholders": {"words": {"type": "String"}}},
+  "wordListEmpty": "There are no saved words to export."
 }

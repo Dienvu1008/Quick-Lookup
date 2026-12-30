@@ -672,4 +672,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewBackToSearch => 'Back to search';
+
+  @override
+  String get exportWordList => 'Export word list (CSV)';
+
+  @override
+  String wordListExported(String words) {
+    return 'Exported $words.';
+  }
+
+  @override
+  String get wordListEmpty => 'There are no saved words to export.';
 }

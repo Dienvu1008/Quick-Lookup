@@ -649,4 +649,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reviewBackToSearch => 'Về trang tìm kiếm';
+
+  @override
+  String get exportWordList => 'Xuất danh sách từ (CSV)';
+
+  @override
+  String wordListExported(String words) {
+    return 'Đã xuất $words.';
+  }
+
+  @override
+  String get wordListEmpty => 'Chưa có từ đã lưu để xuất.';
 }

@@ -6,9 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers.dart';
 import '../../core/sdk/outcome.dart';
 import '../../core/sdk/user_data.dart';
+import '../../core/sdk/views.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../common/dialogs.dart';
 import 'user_data_providers.dart';
+import 'vocabulary_csv.dart';
 
 /// Backup file name with the date, e.g. `quicklookup-backup-2026-12-24.db`.
 String backupFileName(DateTime now) {
@@ -71,5 +73,33 @@ Future<void> restoreBackup(BuildContext context, WidgetRef ref) async {
       showMessage(context, l.badBackup);
     case _:
       showMessage(context, l.actionFailed);
+  }
+}
+
+/// Exports the saved words as a CSV file (for a spreadsheet or another
+/// flashcard app). Nothing is changed in the User Database.
+Future<void> exportWordList(BuildContext context, WidgetRef ref) async {
+  final l = AppLocalizations.of(context);
+  final u = await ref.read(userDataProvider.future);
+  if (u == null || !context.mounted) return;
+  final items = await u.savedItems();
+  final collections = await u.collections();
+  if (items is! Ready<List<SavedItemView>> ||
+      collections is! Ready<List<CollectionView>>) {
+    if (context.mounted) showMessage(context, l.actionFailed);
+    return;
+  }
+  if (items.value.isEmpty) {
+    if (context.mounted) showMessage(context, l.wordListEmpty);
+    return;
+  }
+  final saved = await ref
+      .read(backupFilesProvider)
+      .save(
+        vocabularyCsvFileName(DateTime.now()),
+        vocabularyCsv(items.value, collections.value),
+      );
+  if (saved && context.mounted) {
+    showMessage(context, l.wordListExported(l.wordCount(items.value.length)));
   }
 }

@@ -1093,6 +1093,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to search'**
   String get reviewBackToSearch;
+
+  /// No description provided for @exportWordList.
+  ///
+  /// In en, this message translates to:
+  /// **'Export word list (CSV)'**
+  String get exportWordList;
+
+  /// No description provided for @wordListExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {words}.'**
+  String wordListExported(String words);
+
+  /// No description provided for @wordListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no saved words to export.'**
+  String get wordListEmpty;
 }
 
 class _AppLocalizationsDelegate
