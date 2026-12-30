@@ -12,6 +12,7 @@ All notable changes to this project are recorded here. The format follows
 - `lexicon_sdk` `sdk-v0.10.0`: search finds base forms itself (the app's tokenizer workaround is removed) and tap-to-lookup of "looked" offers "look". A headword spelled exactly as typed ranks first ("house" before "House").
 
 ### Added
+- Assistant foundation (no provider, nothing visible): tasks with an output schema, timeout, persistent consent for cloud providers (`consent.json`), answers typed as AI-generated (ADR 0012).
 - Phase 03 step 2: text from images on Windows. Reading mode takes the text of an image file or a copied picture with the built-in Windows OCR (on the device, offline), in the OCR language that matches the chosen reading language; the text is joined into paragraphs and shown with the image for checking before reading. Images are never saved. Android has no OCR yet (ADR 0009).
 - Development builds accept `--dart-define=QL_DATA_DIR=<folder>` so manual checks use a separate data folder.
 - Phase 02 step 2: review statistics. Today's ratings against a daily goal (default 20, changeable), current and longest streak, total, days the goal was reached, share of Again, the last 30 days as bars, and per collection words, cards, due cards and ratings in 7 days. They come from an app-level review journal (one line per rating, keyed by the SDK's review history id, local day from the stored UTC offset); scheduling stays in the SDK. Backups are now format 2 (User Database plus journal); format 1 backups still restore. ADR 0008.
