@@ -4,6 +4,7 @@ import 'package:lexicon_sdk/lexicon_sdk.dart';
 import 'package:lexicon_sdk/licenses.dart';
 
 import 'outcome.dart';
+import 'reviews.dart';
 import 'user_data.dart';
 import 'views.dart';
 
@@ -48,6 +49,9 @@ final class LookupGateway {
   /// Saved words, collections, history and backup.
   late final UserData userData = UserData(_sdk, _logger);
 
+  /// Flashcards and reviews of the saved words (FSRS, ADR 0007).
+  late final Reviews reviews = Reviews(_sdk, userData, _logger);
+
   /// Opens the packs shipped in [packDirectory] (with their `catalog.json`)
   /// read-only and in place. [dataDirectory] must be writable; it holds the
   /// User Database and the verification state.
@@ -67,7 +71,11 @@ final class LookupGateway {
     if (!dataDirectory.existsSync()) {
       dataDirectory.createSync(recursive: true);
     }
-    final builder = LexiconSdkBuilder()..withLogger(logger);
+    // FSRS from the first card: the SDK default is SM-2, and cards keep the
+    // algorithm they were created with (ADR 0007).
+    final builder = LexiconSdkBuilder()
+      ..withLogger(logger)
+      ..withSrsAlgorithm(SrsAlgorithmChoice.fsrs);
     if (speech != null) {
       builder.withTtsProviders(native: speech.voice);
       if (speech.playClip != null) builder.withAudioPlayer(speech.playClip!);

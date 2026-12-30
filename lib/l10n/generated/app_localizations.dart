@@ -961,6 +961,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get clearSearch;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewDueTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Review cards'**
+  String get reviewDueTooltip;
+
+  /// No description provided for @reviewShowAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show answer'**
+  String get reviewShowAnswer;
+
+  /// No description provided for @reviewAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get reviewAgain;
+
+  /// No description provided for @reviewHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get reviewHard;
+
+  /// No description provided for @reviewGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reviewGood;
+
+  /// No description provided for @reviewEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get reviewEasy;
+
+  /// No description provided for @reviewProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} reviewed, {left} left'**
+  String reviewProgress(int done, int left);
+
+  /// No description provided for @reviewWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The next card is due in {time}.'**
+  String reviewWaiting(String time);
+
+  /// No description provided for @reviewFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get reviewFinish;
+
+  /// No description provided for @reviewDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete'**
+  String get reviewDoneTitle;
+
+  /// No description provided for @reviewDoneSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cards were reviewed.} =1{You reviewed 1 card.} other{You reviewed {count} cards.}}'**
+  String reviewDoneSummary(int count);
+
+  /// No description provided for @reviewAgainCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{} =1{1 card to repeat soon.} other{{count} cards to repeat soon.}}'**
+  String reviewAgainCount(int count);
+
+  /// No description provided for @reviewNoneDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards are due. Come back later.'**
+  String get reviewNoneDue;
+
+  /// No description provided for @reviewNoCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your saved words to the review deck to practice them.'**
+  String get reviewNoCards;
+
+  /// No description provided for @reviewAddAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Add all saved words'**
+  String get reviewAddAll;
+
+  /// No description provided for @reviewAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{All saved words are already in your review deck.} =1{Added 1 word to your review deck.} other{Added {count} words to your review deck.}}'**
+  String reviewAdded(int count);
+
+  /// No description provided for @reviewAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to review'**
+  String get reviewAddItem;
+
+  /// No description provided for @reviewInDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'In your review deck'**
+  String get reviewInDeck;
+
+  /// No description provided for @reviewItemAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your review deck.'**
+  String get reviewItemAdded;
+
+  /// No description provided for @reviewSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The rating could not be saved. Try again.'**
+  String get reviewSaveFailed;
+
+  /// No description provided for @reviewBackToSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to search'**
+  String get reviewBackToSearch;
 }
 
 class _AppLocalizationsDelegate

@@ -34,6 +34,11 @@ void main() {
   testWidgets('save a meaning, tag it, note it and file it in a collection', (
     tester,
   ) async {
+    // Tall enough that the "Note saved" message does not cover the
+    // collection switches at the bottom of the item page.
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final bundle = await _bundle(tester);
     await tester.pumpWidget(testApp(_paths(bundle)));
     await _saveHouse(tester);

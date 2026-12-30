@@ -7,6 +7,7 @@ import '../../core/sdk/views.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../common/dialogs.dart';
 import '../entry/entry_screen.dart';
+import '../review/review_providers.dart';
 import 'user_data_providers.dart';
 
 /// One saved word: its snapshot, note, tags and collections.
@@ -58,6 +59,16 @@ class _ItemViewState extends ConsumerState<_ItemView> {
       ..invalidate(savedItemsProvider)
       ..invalidate(collectionsProvider);
     if (done != null && mounted) showMessage(context, done);
+  }
+
+  Future<void> _addToReview(AppLocalizations l) async {
+    final r = await ref.read(reviewsProvider.future);
+    if (r == null) return;
+    await r.enable(widget.item.id);
+    ref
+      ..invalidate(hasCardProvider(widget.item.id))
+      ..invalidate(dueCountProvider);
+    if (mounted) showMessage(context, l.reviewItemAdded);
   }
 
   Future<void> _addTag() async {
@@ -119,6 +130,22 @@ class _ItemViewState extends ConsumerState<_ItemView> {
                 ),
               ),
             ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: (ref.watch(hasCardProvider(item.id)).value ?? false)
+                ? Chip(
+                    key: const Key('in-review-deck'),
+                    avatar: const Icon(Icons.school_outlined, size: 18),
+                    label: Text(l.reviewInDeck),
+                  )
+                : OutlinedButton.icon(
+                    key: const Key('add-to-review'),
+                    icon: const Icon(Icons.school_outlined),
+                    label: Text(l.reviewAddItem),
+                    onPressed: () => _addToReview(l),
+                  ),
+          ),
           const SizedBox(height: 16),
           TextField(
             key: const Key('note-field'),

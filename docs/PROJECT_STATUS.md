@@ -1,0 +1,68 @@
+# Project status
+
+The single place that says what exists, with evidence. Updated 2026-12-30. Code and test results win over older plan text.
+
+Status words: **Verified** (checked on a real device or by a store, record linked), **Tested** (automated tests pass in CI), **Implemented** (code exists, no automated check yet), **Partial**, **Blocked** (needs an outside action, named), **Not started**.
+
+## 1. Releases
+
+| Item | Status | Evidence |
+|---|---|---|
+| Windows 1.0.0 (MSIX 1.0.0.0, x64) | Submitted to the Microsoft Store, **in certification** (owner, 2026-12-30). Not published | Package SHA-256 `50E294FF1D2E0A52D43B61D18AFBD7565CEF2EEF45C419519885671C9A919782`, built from `fea8fb0`; [submission guide](distribution/microsoft-store-submission.md) |
+| Android 1.0.0 | **Blocked**: Play Console account, upload key, closed test of 12 testers for 14 days | [release checklist](distribution/release-checklist.md) |
+| Privacy policy page | Verified: https://dienvu1008.github.io/Quick-Lookup/privacy.html returns 200 (2026-12-30) | Pages run on `b7d10a9` |
+
+## 2. Phase 01: Universal Dictionary
+
+Acceptance criteria from [Phase 01](product/phase-01-universal-dictionary.md):
+
+| ID | Status | Evidence |
+|---|---|---|
+| A-01 Fresh install, second start ≤ 3 s | Verified on this PC and the Note10+ (cold start 343 to 452 ms). Store install not yet seen | [step 7](verification/phase-01-step-7-hardening.md) |
+| A-02 Search golden list | Tested (40/40 on the real packs) | `test/golden/real_packs_test.dart`, needs `QL_REAL_PACK_DIR` |
+| A-03 Lookup golden sentences | Tested, 19/20. Sentence 5 waits for LKP L9b | same |
+| A-04 Entry view | Tested | `test/features/search_entry_test.dart` |
+| A-05 Pronunciation | Tested; verified on the phone | `test/core/pronunciation_test.dart`, [step 2](verification/phase-01-step-2-android.md) |
+| A-06 User data survives restart and repair | Tested | `test/core/user_data_test.dart` |
+| A-07 Backup restore | Tested; verified on the phone | same, [step 4 notes in the changelog](../CHANGELOG.md) |
+| A-08, A-09 Missing or damaged pack | Tested | `test/core/lookup_gateway_test.dart` |
+| A-10 Airplane mode | Verified on the phone (owner, 2026-12-26) | [step 7](verification/phase-01-step-7-hardening.md) |
+| A-11 Windows hotkey in common apps | Verified | [step 5](verification/phase-01-step-5-windows.md) |
+| A-12 8 h resident | Verified: 14 h, 2,639 lookups, 155 to 170 MB private | [step 5](verification/phase-01-step-5-windows.md) |
+| A-13 Android share and selection menu | Verified (Chrome, Samsung Notes, Samsung Messages). Chat apps have no share button | [step 6](verification/phase-01-step-6-android.md) |
+| A-14 Credits | Tested; verified on screen | `test/features/credits_a11y_test.dart` |
+| A-15 Performance and accessibility | Verified on the reference devices; screen readers not tested (owner decision) | [step 7](verification/phase-01-step-7-hardening.md) |
+| A-16 Store checklists | Windows done. Android blocked (see section 1) | [release checklist](distribution/release-checklist.md) |
+
+Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owner); artwork terms of the icon (owner); Android release signing and Play listing (blocked on the account); LKP L9b and L11 (sent to the LKP repository by the owner, not merged).
+
+## 3. Phase 02: Vocabulary Intelligence
+
+| Step | Status | Evidence |
+|---|---|---|
+| 1. Review of saved words (FSRS through the SDK, review screen, due badge, add one or all saved words) | Tested | `test/core/reviews_test.dart` (8), `test/features/review_session_test.dart` (9), `test/features/review_test.dart` (3); [ADR 0007](decisions/adr-0007-flashcards-fsrs.md) |
+| 2. Review statistics, daily goal, streak | Blocked on LKP L13 (no read access to review history) | [SDK integration §6](architecture/sdk-integration.md) |
+| 3. Remove a card, end a session, review intensity | Blocked on LKP L14 and L15 | same |
+| 4. Word families, collocations, synonyms | Blocked on data: the dataset has no word relations (`wordRelation = 0`, LKP L6) | [roadmap](planning/roadmap.md) |
+| 5. Vocabulary import and export (CSV) | Not started | |
+
+## 4. Phases 03 and 04
+
+| Area | Status | Why |
+|---|---|---|
+| Reading mode, OCR, subtitles | Not started | Needs an OCR engine choice per platform (roadmap) |
+| AI explanations | Not started | Needs a provider decision with cost and privacy; the SDK has interfaces only. Off by default when built |
+| Speech recognition, pronunciation assessment | Not started | Same; the SDK has interfaces only |
+| More languages (fr, ja, ko) | Not started | Needs new LKP Dataset Releases with their language strategies |
+| Sync, browser extension, public API | Not started | Needs a backend decision (OQ-7, roadmap Phase 04) |
+
+## 5. Known limitations
+
+- Lookup of an inflected phrasal verb ("looked up") finds "look", not "look up" (LKP L9b).
+- Vietnamese packs store combining words as `inflection` forms; the SDK ignores them for Vietnamese (LKP L11).
+- On Windows the SDK's SQLite work runs on the window thread; keyboard input can wait 50 to 400 ms after a lookup (risk R-29, LKP L12).
+- Review: no statistics, streaks or per-user scheduling settings yet (LKP L13 to L15).
+
+## 6. Next task
+
+Phase 02 step 5, vocabulary export and import as CSV (app-only, no SDK change), then a UX review of the review flow on Windows and Android.

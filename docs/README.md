@@ -4,6 +4,8 @@ Status of every document: **Draft for owner approval** (Phase 00), dated 2026-12
 Labels used: Verified (observed or read from an official source, with the source cited), Experimental (measured once on one machine),
 Recommendation, Open (needs a decision or a spike).
 
+[Project status](PROJECT_STATUS.md): what is implemented, tested and verified, with evidence.
+
 ## Product
 
 - [Product vision](product/product-vision.md)

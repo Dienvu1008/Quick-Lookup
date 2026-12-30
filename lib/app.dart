@@ -19,6 +19,7 @@ import 'features/intake/intake_screen.dart';
 import 'features/popup/popup_controller.dart';
 import 'features/popup/popup_view.dart';
 import 'features/popup/soak.dart';
+import 'features/review/review_screen.dart';
 import 'features/search/search_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/status/status_screen.dart';
@@ -48,6 +49,7 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: 'credits', builder: (_, _) => const CreditsScreen()),
         GoRoute(path: 'languages', builder: (_, _) => const LanguagesScreen()),
         GoRoute(path: 'history', builder: (_, _) => const HistoryScreen()),
+        GoRoute(path: 'review', builder: (_, _) => const ReviewScreen()),
         GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
         GoRoute(
           path: 'lookup',

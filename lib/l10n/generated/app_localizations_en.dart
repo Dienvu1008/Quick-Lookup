@@ -574,4 +574,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear';
+
+  @override
+  String get reviewTitle => 'Review';
+
+  @override
+  String get reviewDueTooltip => 'Review cards';
+
+  @override
+  String get reviewShowAnswer => 'Show answer';
+
+  @override
+  String get reviewAgain => 'Again';
+
+  @override
+  String get reviewHard => 'Hard';
+
+  @override
+  String get reviewGood => 'Good';
+
+  @override
+  String get reviewEasy => 'Easy';
+
+  @override
+  String reviewProgress(int done, int left) {
+    return '$done reviewed, $left left';
+  }
+
+  @override
+  String reviewWaiting(String time) {
+    return 'The next card is due in $time.';
+  }
+
+  @override
+  String get reviewFinish => 'Finish';
+
+  @override
+  String get reviewDoneTitle => 'Session complete';
+
+  @override
+  String reviewDoneSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You reviewed $count cards.',
+      one: 'You reviewed 1 card.',
+      zero: 'No cards were reviewed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewAgainCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards to repeat soon.',
+      one: '1 card to repeat soon.',
+      zero: '',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewNoneDue => 'No cards are due. Come back later.';
+
+  @override
+  String get reviewNoCards =>
+      'Add your saved words to the review deck to practice them.';
+
+  @override
+  String get reviewAddAll => 'Add all saved words';
+
+  @override
+  String reviewAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count words to your review deck.',
+      one: 'Added 1 word to your review deck.',
+      zero: 'All saved words are already in your review deck.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewAddItem => 'Add to review';
+
+  @override
+  String get reviewInDeck => 'In your review deck';
+
+  @override
+  String get reviewItemAdded => 'Added to your review deck.';
+
+  @override
+  String get reviewSaveFailed => 'The rating could not be saved. Try again.';
+
+  @override
+  String get reviewBackToSearch => 'Back to search';
 }

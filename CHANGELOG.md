@@ -10,6 +10,7 @@ All notable changes to this project are recorded here. The format follows
 - `lexicon_sdk` `sdk-v0.10.0`: search finds base forms itself (the app's tokenizer workaround is removed) and tap-to-lookup of "looked" offers "look". A headword spelled exactly as typed ranks first ("house" before "House").
 
 ### Added
+- Phase 02 step 1: review of saved words. A saved word can join the review deck; the review screen shows the due cards (question, answer, Again, Hard, Good, Easy) with the SDK's FSRS scheduler; the home screen shows how many cards are due. Cards are in the User Database, so backup and restore include them. ADR 0007.
 - Windows release candidate 1.0.0 (`pubspec.yaml` 1.0.0+1): MSIX 1.0.0.0 with the MSVC runtime DLLs inside the package, and a Microsoft Store submission guide (`docs/distribution/microsoft-store-submission.md`).
 - Phase 01 step 8 (part 1): app icon on Android and Windows, MSIX packaging with start at sign-in, store listing and privacy policy drafts.
 - Phase 01 step 7: Credits and licenses screen (sources from the SDK, CC BY-SA 4.0 statement, license texts); accessibility fixes (labels, 48 dp tap targets) checked by guideline tests; Vietnamese strings reviewed.

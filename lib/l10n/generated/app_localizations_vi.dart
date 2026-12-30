@@ -555,4 +555,98 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get clearSearch => 'Xoá nội dung';
+
+  @override
+  String get reviewTitle => 'Ôn tập';
+
+  @override
+  String get reviewDueTooltip => 'Ôn thẻ';
+
+  @override
+  String get reviewShowAnswer => 'Hiện đáp án';
+
+  @override
+  String get reviewAgain => 'Quên';
+
+  @override
+  String get reviewHard => 'Khó';
+
+  @override
+  String get reviewGood => 'Tốt';
+
+  @override
+  String get reviewEasy => 'Dễ';
+
+  @override
+  String reviewProgress(int done, int left) {
+    return 'Đã ôn $done, còn $left';
+  }
+
+  @override
+  String reviewWaiting(String time) {
+    return 'Thẻ tiếp theo đến hạn sau $time.';
+  }
+
+  @override
+  String get reviewFinish => 'Kết thúc';
+
+  @override
+  String get reviewDoneTitle => 'Đã xong phiên ôn tập';
+
+  @override
+  String reviewDoneSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bạn đã ôn $count thẻ.',
+      zero: 'Chưa ôn thẻ nào.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewAgainCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count thẻ cần ôn lại sớm.',
+      zero: '',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewNoneDue => 'Chưa có thẻ nào đến hạn. Hãy quay lại sau.';
+
+  @override
+  String get reviewNoCards => 'Thêm các từ đã lưu vào bộ ôn tập để luyện tập.';
+
+  @override
+  String get reviewAddAll => 'Thêm tất cả từ đã lưu';
+
+  @override
+  String reviewAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã thêm $count từ vào bộ ôn tập.',
+      zero: 'Tất cả từ đã lưu đã có trong bộ ôn tập.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewAddItem => 'Thêm vào ôn tập';
+
+  @override
+  String get reviewInDeck => 'Đã có trong bộ ôn tập';
+
+  @override
+  String get reviewItemAdded => 'Đã thêm vào bộ ôn tập.';
+
+  @override
+  String get reviewSaveFailed => 'Không lưu được đánh giá. Hãy thử lại.';
+
+  @override
+  String get reviewBackToSearch => 'Về trang tìm kiếm';
 }
