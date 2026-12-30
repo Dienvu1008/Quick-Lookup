@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 
+import '../storage/review_journal.dart';
 import 'outcome.dart';
 import 'result_outcome.dart';
 import 'user_data.dart';
@@ -9,11 +12,12 @@ import 'views.dart';
 /// FSRS (ADR 0007). The app adds no scheduling code. Created by
 /// `LookupGateway`.
 final class Reviews {
-  Reviews(this._sdk, this._userData, this._logger);
+  Reviews(this._sdk, this._userData, this._logger, this._journal);
 
   final LexiconSdk _sdk;
   final UserData _userData;
   final LkpLogger _logger;
+  final ReviewJournal _journal;
 
   SdkLearning get _l => _sdk.learning;
 
@@ -85,12 +89,15 @@ final class Reviews {
   Future<int> dueCount(DateTime now) async =>
       ((await _l.getDueFlashcards(now)).valueOrNull ?? const []).length;
 
-  /// Rates [cardId] at [now]. Returns the card with its new due time.
+  /// Rates [cardId] at [now] and records the rating in the review journal.
+  /// Returns the card with its new due time. [collectionId] names the
+  /// collection being reviewed, for statistics.
   Future<Outcome<FlashcardView>> rate(
     String cardId,
     ReviewGrade grade,
-    DateTime now,
-  ) async {
+    DateTime now, {
+    String? collectionId,
+  }) async {
     final id = _id(cardId);
     if (id == null) return const Unavailable('invalid');
     final rating = reviewRatingOf(switch (grade) {
@@ -103,7 +110,33 @@ final class Reviews {
     if (r case Failure()) return outcomeOfResult(r, _logger).castTo();
     // The rating is stored. Building the view only reads; a failure there
     // must not look like a failed rating, which the user would repeat.
-    final card = r.valueOrNull!.flashcard;
+    final outcome = r.valueOrNull!;
+    final card = outcome.flashcard;
+    // The SDK stored the rating; the journal follows. Its id is the SDK's
+    // review history id, so a repeated append is ignored. A journal that
+    // cannot be written loses this one event for statistics only.
+    try {
+      await _journal.append(
+        ReviewEvent(
+          id: outcome.reviewHistoryId.value,
+          cardId: card.id.value,
+          savedItemId: card.savedItemId.value,
+          grade: grade.name,
+          at: now.toUtc(),
+          utcOffsetMinutes: now.toLocal().timeZoneOffset.inMinutes,
+          nextDueAt: card.nextReviewTime,
+          collectionId: collectionId,
+        ),
+      );
+    } on FileSystemException catch (e) {
+      _logger.log(
+        LogEvent(
+          LogLevel.warning,
+          'review_journal_write_failed',
+          context: {'error': e.osError?.errorCode ?? 0},
+        ),
+      );
+    }
     try {
       return Ready(await _view(card));
     } catch (_) {

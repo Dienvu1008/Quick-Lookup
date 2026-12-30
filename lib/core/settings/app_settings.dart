@@ -76,7 +76,11 @@ final class AppSettings {
     this.hotkey = Hotkey.standard,
     this.capture = CaptureMethod.auto,
     this.keepInTray = true,
+    this.dailyGoal = defaultDailyGoal,
   });
+
+  static const defaultDailyGoal = 20;
+  static const maxDailyGoal = 500;
 
   final Hotkey hotkey;
   final CaptureMethod capture;
@@ -85,14 +89,19 @@ final class AppSettings {
   /// keeps working.
   final bool keepInTray;
 
+  /// Ratings per day the user aims for (review statistics).
+  final int dailyGoal;
+
   AppSettings copyWith({
     Hotkey? hotkey,
     CaptureMethod? capture,
     bool? keepInTray,
+    int? dailyGoal,
   }) => AppSettings(
     hotkey: hotkey ?? this.hotkey,
     capture: capture ?? this.capture,
     keepInTray: keepInTray ?? this.keepInTray,
+    dailyGoal: dailyGoal ?? this.dailyGoal,
   );
 
   Map<String, Object?> toJson() => {
@@ -100,6 +109,7 @@ final class AppSettings {
     'hotkeyKey': hotkey.key,
     'capture': capture.name,
     'keepInTray': keepInTray,
+    'dailyGoal': dailyGoal,
   };
 
   /// Unknown or damaged values fall back to the defaults one by one.
@@ -118,6 +128,10 @@ final class AppSettings {
       keepInTray: json['keepInTray'] is bool
           ? json['keepInTray']! as bool
           : d.keepInTray,
+      dailyGoal: switch (json['dailyGoal']) {
+        final int g when g >= 1 && g <= maxDailyGoal => g,
+        _ => d.dailyGoal,
+      },
     );
   }
 }

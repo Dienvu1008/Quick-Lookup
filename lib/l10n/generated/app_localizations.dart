@@ -1309,6 +1309,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New collection…'**
   String get readingNewCollection;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get statsTitle;
+
+  /// No description provided for @statsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics start with your first review. Ratings made before this version are not counted.'**
+  String get statsEmpty;
+
+  /// No description provided for @statsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get statsToday;
+
+  /// No description provided for @statsTodayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {goal} cards'**
+  String statsTodayCount(int done, int goal);
+
+  /// No description provided for @statsGoalMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal reached.'**
+  String get statsGoalMet;
+
+  /// No description provided for @statsGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get statsGoalTitle;
+
+  /// No description provided for @statsGoalSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get statsGoalSave;
+
+  /// No description provided for @statsGoalInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to {max}.'**
+  String statsGoalInvalid(int max);
+
+  /// No description provided for @statsCurrentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get statsCurrentStreak;
+
+  /// No description provided for @statsLongestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get statsLongestStreak;
+
+  /// No description provided for @statsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards reviewed'**
+  String get statsTotal;
+
+  /// No description provided for @statsGoalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with the goal reached'**
+  String get statsGoalDays;
+
+  /// No description provided for @statsAgainShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated Again'**
+  String get statsAgainShare;
+
+  /// No description provided for @statsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String statsDays(int count);
+
+  /// No description provided for @statsLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get statsLast30Days;
+
+  /// No description provided for @statsSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted since {date}.'**
+  String statsSince(String date);
+
+  /// No description provided for @statsCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get statsCollections;
+
+  /// No description provided for @statsCollectionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{words} words, {cards} cards, {due} due, {recent} reviewed in 7 days'**
+  String statsCollectionLine(int words, int cards, int due, int recent);
+
+  /// No description provided for @statsDayBar.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {count} reviewed'**
+  String statsDayBar(String date, int count);
+
+  /// No description provided for @statsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get statsOpen;
 }
 
 class _AppLocalizationsDelegate

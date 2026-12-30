@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 import 'package:lexicon_sdk/licenses.dart';
 
+import '../storage/review_journal.dart';
 import 'outcome.dart';
 import 'reviews.dart';
 import 'user_data.dart';
@@ -40,17 +41,20 @@ final class SpeechSetup {
 /// The only owner of the [LexiconSdk] instance (ADR 0003). Features talk to
 /// services built on this class, never to the SDK directly.
 final class LookupGateway {
-  LookupGateway._(this._sdk, this.status, this._logger);
+  LookupGateway._(this._sdk, this.status, this._logger, this.journal);
 
   final LexiconSdk _sdk;
   final DictionaryStatus status;
   final LkpLogger _logger;
 
+  /// The app's own record of ratings, for statistics (ADR 0008).
+  final ReviewJournal journal;
+
   /// Saved words, collections, history and backup.
-  late final UserData userData = UserData(_sdk, _logger);
+  late final UserData userData = UserData(_sdk, _logger, journal: journal);
 
   /// Flashcards and reviews of the saved words (FSRS, ADR 0007).
-  late final Reviews reviews = Reviews(_sdk, userData, _logger);
+  late final Reviews reviews = Reviews(_sdk, userData, _logger, journal);
 
   /// Opens the packs shipped in [packDirectory] (with their `catalog.json`)
   /// read-only and in place. [dataDirectory] must be writable; it holds the
@@ -111,7 +115,10 @@ final class LookupGateway {
           await value.close();
           return const Unavailable('no-usable-pack');
         }
-        return Ready(LookupGateway._(value, status, logger));
+        final journal = ReviewJournal(
+          File('${dataDirectory.path}$sep${ReviewJournal.fileName}'),
+        );
+        return Ready(LookupGateway._(value, status, logger, journal));
       case Failure(:final error):
         logger.log(LogEvent.fromError(error));
         return Failed(error.message);

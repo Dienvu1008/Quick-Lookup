@@ -815,4 +815,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingNewCollection => 'New collection…';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String get statsEmpty =>
+      'Statistics start with your first review. Ratings made before this version are not counted.';
+
+  @override
+  String get statsToday => 'Today';
+
+  @override
+  String statsTodayCount(int done, int goal) {
+    return '$done of $goal cards';
+  }
+
+  @override
+  String get statsGoalMet => 'Daily goal reached.';
+
+  @override
+  String get statsGoalTitle => 'Daily goal';
+
+  @override
+  String get statsGoalSave => 'Save';
+
+  @override
+  String statsGoalInvalid(int max) {
+    return 'Enter a number from 1 to $max.';
+  }
+
+  @override
+  String get statsCurrentStreak => 'Current streak';
+
+  @override
+  String get statsLongestStreak => 'Longest streak';
+
+  @override
+  String get statsTotal => 'Cards reviewed';
+
+  @override
+  String get statsGoalDays => 'Days with the goal reached';
+
+  @override
+  String get statsAgainShare => 'Rated Again';
+
+  @override
+  String statsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsLast30Days => 'Last 30 days';
+
+  @override
+  String statsSince(String date) {
+    return 'Counted since $date.';
+  }
+
+  @override
+  String get statsCollections => 'Collections';
+
+  @override
+  String statsCollectionLine(int words, int cards, int due, int recent) {
+    return '$words words, $cards cards, $due due, $recent reviewed in 7 days';
+  }
+
+  @override
+  String statsDayBar(String date, int count) {
+    return '$date: $count reviewed';
+  }
+
+  @override
+  String get statsOpen => 'Statistics';
 }
