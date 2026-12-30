@@ -12,7 +12,7 @@ Effective date: 29 December 2026. Publisher: Điền Vũ. Contact: tgb19870810@g
 
 **What the app stores on your device**
 
-- Saved words, collections, tags and notes you create.
+- Saved words, collections, tags and notes you create, and your review cards with the ratings you give them (for the review schedule and your statistics).
 - Lookup history (the word and, for a word tapped or selected in a text, that sentence). You can switch history off and clear it in the app.
 - Settings (Windows: the hotkey and how the selection is read).
 - A diagnostic log of app events, without any looked-up text, notes or clipboard content. It is never sent anywhere.

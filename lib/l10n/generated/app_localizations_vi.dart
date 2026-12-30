@@ -784,4 +784,82 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get readingNewCollection => 'Bộ sưu tập mới…';
+
+  @override
+  String get statsTitle => 'Thống kê';
+
+  @override
+  String get statsEmpty =>
+      'Thống kê bắt đầu từ lần ôn đầu tiên. Các lần ôn trước phiên bản này không được tính.';
+
+  @override
+  String get statsToday => 'Hôm nay';
+
+  @override
+  String statsTodayCount(int done, int goal) {
+    return '$done / $goal thẻ';
+  }
+
+  @override
+  String get statsGoalMet => 'Đã đạt mục tiêu hôm nay.';
+
+  @override
+  String get statsGoalTitle => 'Mục tiêu mỗi ngày';
+
+  @override
+  String get statsGoalSave => 'Lưu';
+
+  @override
+  String statsGoalInvalid(int max) {
+    return 'Hãy nhập một số từ 1 đến $max.';
+  }
+
+  @override
+  String get statsCurrentStreak => 'Chuỗi hiện tại';
+
+  @override
+  String get statsLongestStreak => 'Chuỗi dài nhất';
+
+  @override
+  String get statsTotal => 'Số thẻ đã ôn';
+
+  @override
+  String get statsGoalDays => 'Số ngày đạt mục tiêu';
+
+  @override
+  String get statsAgainShare => 'Tỉ lệ chọn Quên';
+
+  @override
+  String statsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsLast30Days => '30 ngày qua';
+
+  @override
+  String statsSince(String date) {
+    return 'Tính từ $date.';
+  }
+
+  @override
+  String get statsCollections => 'Bộ sưu tập';
+
+  @override
+  String statsCollectionLine(int words, int cards, int due, int recent) {
+    return '$words từ, $cards thẻ, $due đến hạn, $recent lần ôn trong 7 ngày';
+  }
+
+  @override
+  String statsDayBar(String date, int count) {
+    return '$date: ôn $count thẻ';
+  }
+
+  @override
+  String get statsOpen => 'Thống kê';
 }

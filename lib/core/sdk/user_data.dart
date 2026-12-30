@@ -2,16 +2,22 @@ import 'dart:typed_data';
 
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 
+import '../storage/backup_bundle.dart';
+import '../storage/review_journal.dart';
 import 'outcome.dart';
 import 'views.dart';
 
 /// Saved words, collections, tags, notes, lookup history and backup, all in
 /// the SDK's User Database (ADR 0003). Created by `LookupGateway`.
 final class UserData {
-  UserData(this._sdk, this._logger);
+  UserData(this._sdk, this._logger, {this.journal});
 
   final LexiconSdk _sdk;
   final LkpLogger _logger;
+
+  /// Carried in backups next to the User Database; null in tools that
+  /// open the SDK without the app's data folder.
+  final ReviewJournal? journal;
 
   SdkLearning get _l => _sdk.learning;
 
@@ -239,15 +245,47 @@ final class UserData {
 
   // --- Backup ----------------------------------------------------------------------
 
-  /// The whole User Database as one file image.
-  Future<Outcome<Uint8List>> exportBackup() async =>
-      _out(await _l.exportBackup());
+  /// The whole user data as one file (backup format 2, ADR 0008): the User
+  /// Database and the review journal.
+  Future<Outcome<Uint8List>> exportBackup() async {
+    final db = _out(await _l.exportBackup());
+    if (db is! Ready<Uint8List>) return db;
+    final j = journal;
+    return Ready(
+      BackupBundle.pack(
+        BackupParts(
+          userDatabase: db.value,
+          reviewJournal: j == null ? null : await j.bytes(),
+        ),
+      ),
+    );
+  }
 
   /// Replaces all user data with [data]. `Unavailable('bad-backup')` for a
   /// file that is not a backup or is newer than this app; nothing changes
-  /// then.
-  Future<Outcome<void>> restoreBackup(Uint8List data) async =>
-      _done(await _l.restoreBackup(data));
+  /// then. A backup of format 1 (before the review journal) keeps the
+  /// current journal: it records ratings that were really made.
+  Future<Outcome<void>> restoreBackup(Uint8List data) async {
+    final BackupParts parts;
+    try {
+      parts = BackupBundle.unpack(data);
+    } on FormatException {
+      return const Unavailable('bad-backup');
+    }
+    final j = journal;
+    final staged = j == null || parts.reviewJournal == null
+        ? null
+        : await j.stageReplacement(parts.reviewJournal!);
+    final r = _done(await _l.restoreBackup(parts.userDatabase));
+    if (staged != null) {
+      if (r is Ready) {
+        await j!.commitReplacement(staged);
+      } else if (staged.existsSync()) {
+        await staged.delete();
+      }
+    }
+    return r;
+  }
 }
 
 extension on Outcome<Object?> {

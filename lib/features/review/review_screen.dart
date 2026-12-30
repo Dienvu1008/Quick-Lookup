@@ -47,6 +47,14 @@ class ReviewScreen extends ConsumerWidget {
         title: Text(
           collection == null ? l.reviewTitle : l.reviewOf(collection.name),
         ),
+        actions: [
+          IconButton(
+            key: const Key('open-stats'),
+            tooltip: l.statsOpen,
+            icon: const Icon(Icons.insights_outlined),
+            onPressed: () => context.push('/stats'),
+          ),
+        ],
       ),
       body: DictionaryGate(
         builder: (context, gateway) => _ReviewBody(
@@ -94,11 +102,15 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
             Ready(:final value) => value,
             _ => const [],
           },
-      rate: (card, grade, now) async =>
-          switch (await _reviews.rate(card.id, grade, now)) {
-            Ready(:final value) => value,
-            _ => null,
-          },
+      rate: (card, grade, now) async => switch (await _reviews.rate(
+        card.id,
+        grade,
+        now,
+        collectionId: widget.collectionId,
+      )) {
+        Ready(:final value) => value,
+        _ => null,
+      },
     )..start();
     // A clicked button takes the focus and is then removed with its card;
     // take the focus back so that Space and 1 to 4 keep working.

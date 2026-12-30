@@ -42,7 +42,7 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 |---|---|---|
 | 1. Review of saved words (FSRS through the SDK, review screen, due badge, add one or all saved words, keyboard: Space and 1 to 4) | Tested; checked by hand on Windows 2026-12-30 (add, due badge, question, answer, waiting state) | `test/core/reviews_test.dart` (8), `test/features/review_session_test.dart` (9), `test/features/review_test.dart` (3); [ADR 0007](decisions/adr-0007-flashcards-fsrs.md) |
 | 1b. Review one collection (custom deck): the collection page starts a review of its words only | Tested | 	est/core/reviews_test.dart (collection case) |
-| 2. Review statistics, daily goal, streak | Blocked on LKP L13 (no read access to review history) | [SDK integration §6](architecture/sdk-integration.md) |
+| 2. Review statistics, daily goal, streaks, per-collection progress, from an app review journal; backup format 2 | Tested | 	est/features/review_stats_test.dart (7), 	est/core/review_journal_test.dart (7), 	est/features/stats_test.dart (1); [ADR 0008](decisions/adr-0008-review-journal.md). Counts start with the journal; LKP L13 would add the earlier history |
 | 3. Remove a card, end a session, review intensity | Blocked on LKP L14 and L15 | same |
 | 4. Word families, collocations, synonyms | Blocked on data: the dataset has no word relations (`wordRelation = 0`, LKP L6) | [roadmap](planning/roadmap.md) |
 | 5. Vocabulary export as CSV | Tested | `test/features/vocabulary_csv_test.dart` (6), `test/features/vocabulary_test.dart` (export case) |
