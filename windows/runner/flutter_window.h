@@ -10,6 +10,7 @@
 #include <memory>
 #include <string>
 
+#include "ocr.h"
 #include "selection_capture.h"
 #include "win32_window.h"
 
@@ -57,6 +58,7 @@ class FlutterWindow : public Win32Window {
   flutter::DartProject project_;
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> channel_;
+  std::unique_ptr<OcrService> ocr_;
 
   bool start_in_background_;
   Mode mode_ = Mode::kStarting;

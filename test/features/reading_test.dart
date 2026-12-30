@@ -1,7 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quicklookup/core/platform/ocr.dart';
 import 'package:quicklookup/core/storage/app_paths.dart';
 
+import '../support/fakes.dart';
 import '../support/sample_packs.dart';
 import '../support/widget_helpers.dart';
 
@@ -128,6 +132,100 @@ void main() {
     await pumpUntil(tester, find.byKey(const Key('collection-Reading')));
     expect(find.text('1 word'), findsOneWidget);
 
+    await closeScope(tester);
+  });
+
+  testWidgets('text from an image is shown for checking, then read', (
+    tester,
+  ) async {
+    final bundle = await _bundle(tester);
+    final ocr = FakeTextRecognizer(
+      installed: const ['en-US', 'vi'],
+      outcome: const OcrText('We have a small\nhouse.', 'en-US'),
+    );
+    await tester.pumpWidget(
+      testApp(
+        _paths(bundle),
+        ocr: ocr,
+        images: FakeImageFiles(Uint8List.fromList([1, 2, 3])),
+      ),
+    );
+    await tapWhenThere(tester, find.byKey(const Key('open-reading')));
+    await pumpUntil(tester, find.byKey(const Key('reading-ocr-file')));
+
+    // No image on the clipboard: explained.
+    await tester.tap(find.byKey(const Key('reading-ocr-clipboard')));
+    await io(tester);
+    expect(find.textContaining('The clipboard holds no image'), findsOneWidget);
+
+    // English chosen: the English OCR language is asked for.
+    await tester.tap(find.byKey(const Key('reading-lang-en')));
+    await tester.tap(find.byKey(const Key('reading-ocr-file')));
+    await io(tester);
+    await pumpUntil(tester, find.byKey(const Key('reading-ocr-preview')));
+    expect(ocr.requests, ['en-US']);
+    // OCR lines of one paragraph are one line, ready for checking.
+    expect(find.text('We have a small house.'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('reading-start')));
+    await io(tester);
+    await pumpUntil(tester, find.byKey(const Key('reading-text')));
+    await tester.tapOnText(find.textRange.ofSubstring('house'));
+    await io(tester);
+    await pumpUntil(tester, find.byKey(const Key('reading-candidate-house')));
+    expect(find.byKey(const Key('reading-candidate-house')), findsOneWidget);
+
+    await closeScope(tester);
+  });
+
+  testWidgets('no OCR language for the chosen language: told, profile used', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final bundle = await _bundle(tester);
+    final ocr = FakeTextRecognizer(
+      installed: const ['en-US'],
+      outcome: const OcrText('Tôi ở nhà.', 'en-US'),
+    );
+    await tester.pumpWidget(
+      testApp(
+        _paths(bundle),
+        ocr: ocr,
+        images: FakeImageFiles(Uint8List.fromList([1])),
+      ),
+    );
+    await tapWhenThere(tester, find.byKey(const Key('open-reading')));
+    await pumpUntil(tester, find.byKey(const Key('reading-lang-vi')));
+    await tester.tap(find.byKey(const Key('reading-lang-vi')));
+    await tester.tap(find.byKey(const Key('reading-ocr-file')));
+    await io(tester);
+    await pumpUntil(tester, find.byKey(const Key('reading-ocr-preview')));
+    expect(ocr.requests, [null]);
+    expect(
+      find.textContaining('Windows has no text recognition for Vietnamese'),
+      findsOneWidget,
+    );
+
+    // Removing the image clears its text too.
+    await tester.tap(find.byKey(const Key('reading-ocr-clear')));
+    await settle(tester);
+    expect(find.byKey(const Key('reading-ocr-preview')), findsNothing);
+    expect(find.text('Tôi ở nhà.'), findsNothing);
+
+    await closeScope(tester);
+  });
+
+  testWidgets('without OCR on the platform there are no image buttons', (
+    tester,
+  ) async {
+    final bundle = await _bundle(tester);
+    await tester.pumpWidget(testApp(_paths(bundle)));
+    await tapWhenThere(tester, find.byKey(const Key('open-reading')));
+    await pumpUntil(tester, find.byKey(const Key('reading-input')));
+    expect(find.byKey(const Key('reading-ocr-file')), findsNothing);
+    expect(find.byKey(const Key('reading-ocr-clipboard')), findsNothing);
     await closeScope(tester);
   });
 

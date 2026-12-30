@@ -54,7 +54,9 @@ Open Phase 01 items: WACK on the 1.0.0 package (needs administrator rights, owne
 |---|---|---|
 | Reading mode, Words tab: distinct words of the passage with translation, context sentence, saved and not-found marks, filter, save one, selected or all into a collection | Tested | 	est/features/reading_vocabulary_test.dart (4), 	est/features/reading_test.dart (Words tab case) |
 | Reading mode: paste a text, tap any word or phrase, meaning in its sentence's context; language guessed from the script; offline; the text is not stored | Tested; checked by hand on Windows 2026-12-30 | 	est/features/reading_text_test.dart (10), 	est/features/reading_test.dart (2) |
-| OCR, subtitles | Not started | Needs an OCR engine choice per platform (roadmap) |
+| OCR on Windows (image file, copied image; Windows.Media.Ocr, offline) into reading mode | Tested; verified on Windows 2026-12-30 with a dev build on a separate data folder (test image recognized exactly) | 	est/core/ocr_test.dart (11), 	est/features/reading_test.dart (3 OCR cases); [ADR 0009](decisions/adr-0009-on-device-ocr.md) |
+| OCR on Android | Foundation complete, provider deferred: ML Kit needs the owner's acceptance of Google's terms; Tesseract is the open-source fallback | [ADR 0009](decisions/adr-0009-on-device-ocr.md) |
+| Subtitles, transcripts | Not started | |
 | AI explanations | Not started | Needs a provider decision with cost and privacy; the SDK has interfaces only. Off by default when built |
 | Speech recognition, pronunciation assessment | Not started | Same; the SDK has interfaces only |
 | More languages (fr, ja, ko) | Not started | Needs new LKP Dataset Releases with their language strategies |

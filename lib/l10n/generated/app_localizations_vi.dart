@@ -862,4 +862,45 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get statsOpen => 'Thống kê';
+
+  @override
+  String get ocrFromFile => 'Lấy chữ từ ảnh';
+
+  @override
+  String get ocrFromClipboard => 'Lấy chữ từ ảnh đã sao chép';
+
+  @override
+  String get ocrWorking => 'Đang nhận dạng chữ trên thiết bị…';
+
+  @override
+  String get ocrCheckText =>
+      'Chữ được nhận dạng từ ảnh. Hãy kiểm tra và sửa trước khi đọc; nhận dạng có thể sai chữ hoặc dấu. Ảnh không được lưu.';
+
+  @override
+  String get ocrImageLabel => 'Ảnh dùng để nhận dạng chữ';
+
+  @override
+  String get ocrClear => 'Bỏ ảnh và chữ của nó';
+
+  @override
+  String get ocrNoText => 'Không tìm thấy chữ trong ảnh.';
+
+  @override
+  String get ocrNoClipboardImage =>
+      'Bộ nhớ tạm không có ảnh. Hãy sao chép một ảnh hoặc chụp màn hình (Win+Shift+S) rồi thử lại.';
+
+  @override
+  String ocrNoLanguage(String language) {
+    return 'Windows chưa có nhận dạng chữ cho $language. Hãy thêm ngôn ngữ đó trong Settings, Time & language, Language & region, kèm tính năng nhận dạng ký tự quang học (OCR); đã dùng các ngôn ngữ của người dùng thay thế.';
+  }
+
+  @override
+  String get ocrBadImage => 'Tệp này không phải ảnh đọc được.';
+
+  @override
+  String get ocrFailed => 'Không nhận dạng được chữ.';
+
+  @override
+  String get ocrNoEngine =>
+      'Windows chưa cài ngôn ngữ nhận dạng chữ nào. Hãy thêm một ngôn ngữ kèm tính năng nhận dạng ký tự quang học (OCR) trong Settings, Time & language, Language & region.';
 }

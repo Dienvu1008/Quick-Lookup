@@ -6,11 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quicklookup/app.dart';
 import 'package:quicklookup/core/platform/desktop.dart';
 import 'package:quicklookup/core/platform/intake.dart';
+import 'package:quicklookup/core/platform/ocr.dart';
 import 'package:quicklookup/core/providers.dart';
 import 'package:quicklookup/core/sdk/lookup_gateway.dart';
 import 'package:quicklookup/core/speech/device_voice.dart';
 import 'package:quicklookup/core/storage/app_paths.dart';
 import 'package:quicklookup/core/storage/backup_files.dart';
+import 'package:quicklookup/core/storage/image_files.dart';
 
 import 'fakes.dart';
 
@@ -35,6 +37,8 @@ Widget testApp(
   BackupFiles? backup,
   DesktopIntegration? desktop,
   Intake? intake,
+  TextRecognizer? ocr,
+  ImageFiles? images,
 }) => ProviderScope(
   overrides: [
     appPathsProvider.overrideWith((ref) async => paths),
@@ -44,6 +48,8 @@ Widget testApp(
     if (backup != null) backupFilesProvider.overrideWithValue(backup),
     desktopProvider.overrideWithValue(desktop ?? const NoDesktop()),
     intakeProvider.overrideWithValue(intake ?? const NoIntake()),
+    textRecognizerProvider.overrideWithValue(ocr ?? const NoTextRecognizer()),
+    if (images != null) imageFilesProvider.overrideWithValue(images),
   ],
   child: const QuickLookupApp(),
 );

@@ -2,13 +2,14 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-
 import 'package:lexicon_sdk/lexicon_sdk.dart';
 import 'package:quicklookup/core/datasets/pack_delivery.dart';
 import 'package:quicklookup/core/platform/desktop.dart';
 import 'package:quicklookup/core/platform/intake.dart';
+import 'package:quicklookup/core/platform/ocr.dart';
 import 'package:quicklookup/core/settings/app_settings.dart';
 import 'package:quicklookup/core/speech/device_voice.dart';
+import 'package:quicklookup/core/storage/image_files.dart';
 
 /// A device voice engine that records calls. [available] lists the locales
 /// it has a voice for; null means "cannot tell".
@@ -166,4 +167,42 @@ final class FakeIntake implements Intake {
   Stream<IntakeRequest> get requests => controller.stream;
   @override
   Future<void> toCaller() async => toCallerCalls++;
+}
+
+/// A text recognizer that answers from a script, for widget tests.
+final class FakeTextRecognizer implements TextRecognizer {
+  FakeTextRecognizer({
+    this.installed = const ['en-US'],
+    this.outcome = const OcrText('', 'en-US'),
+    this.clipboard,
+  });
+
+  final List<String> installed;
+  OcrOutcome outcome;
+  Uint8List? clipboard;
+  final requests = <String?>[];
+
+  @override
+  bool get isSupported => true;
+
+  @override
+  Future<List<String>> languages() async => installed;
+
+  @override
+  Future<Uint8List?> clipboardImage() async => clipboard;
+
+  @override
+  Future<OcrOutcome> recognize(Uint8List image, {String? language}) async {
+    requests.add(language);
+    return outcome;
+  }
+}
+
+/// An image picker that returns fixed bytes.
+final class FakeImageFiles implements ImageFiles {
+  FakeImageFiles(this.bytes);
+  final Uint8List? bytes;
+
+  @override
+  Future<Uint8List?> pickImage() async => bytes;
 }

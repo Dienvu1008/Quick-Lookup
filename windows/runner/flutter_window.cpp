@@ -143,6 +143,8 @@ bool FlutterWindow::OnCreate() {
         HandleCall(call, std::move(result));
       });
 
+  ocr_ = std::make_unique<OcrService>(
+      flutter_controller_->engine()->messenger(), GetHandle());
   flutter_controller_->engine()->SetNextFrameCallback([this]() {
     if (start_in_background_) {
       EnterResident();
@@ -164,6 +166,7 @@ void FlutterWindow::OnDestroy() {
   if (hotkey_registered_) UnregisterHotKey(GetHandle(), kHotkeyId);
   RemoveTrayIcon();
   ShutdownSelectionCapture();
+  ocr_ = nullptr;
   channel_ = nullptr;
   flutter_controller_ = nullptr;
   Win32Window::OnDestroy();
@@ -542,6 +545,9 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
     return 0;
   }
   switch (message) {
+    case kOcrDoneMessage:
+      if (ocr_) ocr_->Complete(static_cast<int>(wparam));
+      return 0;
     case WM_HOTKEY:
       if (wparam == kHotkeyId) ShowPopup(capture_);
       return 0;
