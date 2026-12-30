@@ -38,29 +38,35 @@ final class Reviews {
     };
   }
 
-  /// Creates flashcards for every saved item that has none. Returns how many
-  /// were created.
-  Future<Outcome<int>> enableAll() async {
+  /// Creates flashcards for every saved item that has none, or only for the
+  /// items in [only]. Returns how many were created.
+  Future<Outcome<int>> enableAll({Set<String>? only}) async {
     final items = await _l.listSavedItems();
     if (items case Failure()) {
       return outcomeOfResult(items, _logger).castTo();
     }
     var created = 0;
     for (final item in items.valueOrNull!) {
+      if (only != null && !only.contains(item.id.value)) continue;
       if (await hasCard(item.id.value)) continue;
       if ((await _l.enableFlashcard(item.id)) is Success) created++;
     }
     return Ready(created);
   }
 
-  /// Cards due at [now], earliest first. At most [limit] when it is above 0.
+  /// Cards due at [now], earliest first. At most [limit] when it is above 0;
+  /// only the cards of the saved items in [only] when given.
   Future<Outcome<List<FlashcardView>>> due(
     DateTime now, {
     int limit = 0,
+    Set<String>? only,
   }) async {
     final r = await _l.getDueFlashcards(now);
     if (r case Failure()) return outcomeOfResult(r, _logger).castTo();
-    final cards = r.valueOrNull!;
+    final cards = [
+      for (final c in r.valueOrNull!)
+        if (only == null || only.contains(c.savedItemId.value)) c,
+    ];
     final taken = limit > 0 ? cards.take(limit) : cards;
     return Ready([for (final c in taken) await _view(c)]);
   }

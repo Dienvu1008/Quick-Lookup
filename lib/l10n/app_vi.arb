@@ -179,5 +179,7 @@
   "importWordList": "Nhập danh sách từ (CSV)",
   "wordListImported": "Đã thêm {added} từ, {updated} từ đã có, {skipped} từ không có trong từ điển đã cài.",
   "@wordListImported": {"placeholders": {"added": {"type": "int"}, "updated": {"type": "int"}, "skipped": {"type": "int"}}},
-  "notAWordList": "Tệp này không phải danh sách từ của Quick Lookup (cần cột sense_id)."
+  "notAWordList": "Tệp này không phải danh sách từ của Quick Lookup (cần cột sense_id).",
+  "reviewOf": "Ôn tập: {name}",
+  "@reviewOf": {"placeholders": {"name": {"type": "String"}}}
 }

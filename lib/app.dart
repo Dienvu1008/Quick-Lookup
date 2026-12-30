@@ -49,7 +49,12 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: 'credits', builder: (_, _) => const CreditsScreen()),
         GoRoute(path: 'languages', builder: (_, _) => const LanguagesScreen()),
         GoRoute(path: 'history', builder: (_, _) => const HistoryScreen()),
-        GoRoute(path: 'review', builder: (_, _) => const ReviewScreen()),
+        GoRoute(
+          path: 'review',
+          builder: (_, state) => ReviewScreen(
+            collectionId: state.uri.queryParameters['collection'],
+          ),
+        ),
         GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
         GoRoute(
           path: 'lookup',

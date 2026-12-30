@@ -61,6 +61,16 @@ class CollectionScreen extends ConsumerWidget {
         title: Text(collection.name),
         actions: [
           IconButton(
+            key: const Key('review-collection'),
+            tooltip: l.reviewTitle,
+            icon: const Icon(Icons.school_outlined),
+            onPressed: inside.isEmpty
+                ? null
+                : () => context.push(
+                    '/review?collection=${Uri.encodeQueryComponent(collection.id)}',
+                  ),
+          ),
+          IconButton(
             key: const Key('rename-collection'),
             tooltip: l.rename,
             icon: const Icon(Icons.edit_outlined),

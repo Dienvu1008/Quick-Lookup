@@ -205,5 +205,7 @@
   "importWordList": "Import word list (CSV)",
   "wordListImported": "{added, plural, =1{1 word added} other{{added} words added}}, {updated} already saved, {skipped} not found in the installed dictionary.",
   "@wordListImported": {"placeholders": {"added": {"type": "int"}, "updated": {"type": "int"}, "skipped": {"type": "int"}}},
-  "notAWordList": "This file is not a Quick Lookup word list (it needs a sense_id column)."
+  "notAWordList": "This file is not a Quick Lookup word list (it needs a sense_id column).",
+  "reviewOf": "Review: {name}",
+  "@reviewOf": {"placeholders": {"name": {"type": "String"}}}
 }

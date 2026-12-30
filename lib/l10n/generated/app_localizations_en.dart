@@ -705,4 +705,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notAWordList =>
       'This file is not a Quick Lookup word list (it needs a sense_id column).';
+
+  @override
+  String reviewOf(String name) {
+    return 'Review: $name';
+  }
 }

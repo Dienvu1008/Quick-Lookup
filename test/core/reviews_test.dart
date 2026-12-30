@@ -140,6 +140,23 @@ void main() {
     expect(_ready(await gw.reviews.enableAll()), 0);
   });
 
+  test('a collection reviews only its own words', () async {
+    final gw = await _open(bundle.packs, bundle.data);
+    addTearDown(gw.close);
+    final house = _ready(await gw.userData.save(Sample.houseSense));
+    final look = _ready(await gw.userData.save(Sample.lookSense));
+
+    // Adding cards for the collection leaves the other word alone.
+    expect(_ready(await gw.reviews.enableAll(only: {house})), 1);
+    expect(await gw.reviews.hasCard(look), isFalse);
+
+    _ready(await gw.reviews.enable(look));
+    expect(_ready(await gw.reviews.due(t0)), hasLength(2));
+    final onlyHouse = _ready(await gw.reviews.due(t0, only: {house}));
+    expect(onlyHouse.single.savedItemId, house);
+    expect(_ready(await gw.reviews.due(t0, only: {})), isEmpty);
+  });
+
   test('bad ids are reported, not thrown', () async {
     final gw = await _open(bundle.packs, bundle.data);
     addTearDown(gw.close);

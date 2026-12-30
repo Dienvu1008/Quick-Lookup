@@ -1135,6 +1135,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This file is not a Quick Lookup word list (it needs a sense_id column).'**
   String get notAWordList;
+
+  /// No description provided for @reviewOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Review: {name}'**
+  String reviewOf(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -676,4 +676,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get notAWordList =>
       'Tệp này không phải danh sách từ của Quick Lookup (cần cột sense_id).';
+
+  @override
+  String reviewOf(String name) {
+    return 'Ôn tập: $name';
+  }
 }

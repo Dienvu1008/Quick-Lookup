@@ -15,27 +15,50 @@ import '../common/dictionary_gate.dart';
 import '../vocabulary/user_data_providers.dart';
 import 'review_session.dart';
 
-/// Review of the cards that are due: question, answer, four ratings.
-class ReviewScreen extends StatelessWidget {
-  const ReviewScreen({super.key});
+/// Review of the cards that are due: question, answer, four ratings. With
+/// [collectionId], only the words of that collection.
+class ReviewScreen extends ConsumerWidget {
+  const ReviewScreen({super.key, this.collectionId});
+
+  final String? collectionId;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final collection = collectionId == null
+        ? null
+        : ref
+              .watch(collectionsProvider)
+              .value
+              ?.where((c) => c.id == collectionId)
+              .firstOrNull;
+    if (collectionId != null && collection == null) {
+      return Scaffold(appBar: AppBar(title: Text(l.reviewTitle)));
+    }
     return Scaffold(
-      appBar: AppBar(title: Text(l.reviewTitle)),
+      appBar: AppBar(
+        title: Text(
+          collection == null ? l.reviewTitle : l.reviewOf(collection.name),
+        ),
+      ),
       body: DictionaryGate(
-        builder: (context, gateway) =>
-            _ReviewBody(key: ValueKey(gateway), gateway: gateway),
+        builder: (context, gateway) => _ReviewBody(
+          key: ValueKey(gateway),
+          gateway: gateway,
+          only: collection?.itemIds,
+        ),
       ),
     );
   }
 }
 
 class _ReviewBody extends ConsumerStatefulWidget {
-  const _ReviewBody({super.key, required this.gateway});
+  const _ReviewBody({super.key, required this.gateway, this.only});
 
   final LookupGateway gateway;
+
+  /// Saved item ids of the collection being reviewed; null for all.
+  final Set<String>? only;
 
   @override
   ConsumerState<_ReviewBody> createState() => _ReviewBodyState();
@@ -52,7 +75,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
     super.initState();
     _session = ReviewSessionController(
       loadDue: (now, limit) async =>
-          switch (await _reviews.due(now, limit: limit)) {
+          switch (await _reviews.due(now, limit: limit, only: widget.only)) {
             Ready(:final value) => value,
             _ => const [],
           },
@@ -76,7 +99,7 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
 
   Future<void> _addAll() async {
     final l = AppLocalizations.of(context);
-    final r = await _reviews.enableAll();
+    final r = await _reviews.enableAll(only: widget.only);
     if (!mounted) return;
     if (r case Ready(:final value)) {
       showMessage(context, l.reviewAdded(value));
@@ -126,7 +149,11 @@ class _ReviewBodyState extends ConsumerState<_ReviewBody> {
           gateway: widget.gateway,
         ),
         ReviewPhase.waiting => _Waiting(session: _session),
-        ReviewPhase.done => _Done(session: _session, onAddAll: _addAll),
+        ReviewPhase.done => _Done(
+          session: _session,
+          onAddAll: _addAll,
+          only: widget.only,
+        ),
       },
     ),
   );
@@ -279,16 +306,20 @@ class _Waiting extends StatelessWidget {
 }
 
 class _Done extends ConsumerWidget {
-  const _Done({required this.session, required this.onAddAll});
+  const _Done({required this.session, required this.onAddAll, this.only});
 
   final ReviewSessionController session;
   final Future<void> Function() onAddAll;
+  final Set<String>? only;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final saved = ref.watch(savedItemsProvider).value ?? const [];
+    final saved = <SavedItemView>[
+      for (final i in ref.watch(savedItemsProvider).value ?? <SavedItemView>[])
+        if (only == null || only!.contains(i.id)) i,
+    ];
     final empty = session.reviewed == 0;
     return Center(
       child: ConstrainedBox(
